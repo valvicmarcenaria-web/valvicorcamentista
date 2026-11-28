@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Programação do dia — segunda, 30/11 · Valvic Marcenaria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page{ size:A3 landscape; margin:0 }
+  *,*::before,*::after{ box-sizing:border-box; margin:0; padding:0 }
+  :root{ --navy:#0E2038; --navy2:#16314f; --gold:#C2A05A; --gold-soft:#d8bd80; --gold-dk:#a9863f;
+         --cream:#FBFAF7; --ink:#1b2733; --muted:#6c7785; --line:#e8e3d8; --line2:#dfdacd;
+         --green:#2f7d4f; --amber:#c47d0e; --red:#b0413f; --blue:#2f5d8c }
+  html{ -webkit-print-color-adjust:exact; print-color-adjust:exact }
+  body{ font-family:'Inter',Arial,sans-serif; color:var(--ink); background:#d9dde3; font-size:11.5px; line-height:1.42 }
+  .sheet{ width:420mm; height:297mm; background:var(--cream); margin:16px auto; overflow:hidden;
+    box-shadow:0 10px 40px rgba(11,22,40,.22); display:flex; flex-direction:column;
+    padding:7mm 10mm 5mm; page-break-after:always }
+  .sheet:last-child{ page-break-after:auto }
+  @media print{ body{ background:#fff } .sheet{ margin:0; box-shadow:none } .btn{ display:none } }
+
+  .topo{ display:flex; justify-content:space-between; align-items:flex-end;
+    border-bottom:2.5px solid var(--navy); padding-bottom:4px; margin-bottom:3.6mm }
+  .marca{ font-family:'Cormorant Garamond',serif; font-size:27px; font-weight:700; color:var(--navy); line-height:1 }
+  .marca small{ display:block; font-family:'Inter',sans-serif; font-size:8px; font-weight:600;
+    letter-spacing:2.6px; text-transform:uppercase; color:var(--gold); margin-top:3px }
+  .doc{ text-align:right }
+  .doc h1{ margin:0; font-family:'Cormorant Garamond',serif; font-size:25px; font-weight:600; color:var(--navy) }
+  .doc .meta{ font-size:9px; color:var(--muted); letter-spacing:.5px; margin-top:1px }
+  .doc .dia{ font-size:9px; font-weight:700; letter-spacing:2.4px; text-transform:uppercase; color:var(--gold) }
+
+  .faixa{ background:var(--navy); color:var(--gold-soft); font-size:9.6px; font-weight:700;
+    letter-spacing:2.2px; text-transform:uppercase; padding:1.5mm 3mm; border-radius:2px; margin-bottom:2.2mm;
+    display:flex; align-items:center; gap:3mm }
+  .faixa span{ color:#9fb0c6; font-weight:500; letter-spacing:.3px; text-transform:none; font-size:9.6px }
+
+  .grade{ display:grid; gap:2.6mm; margin-bottom:3.4mm }
+  .g3{ grid-template-columns:repeat(3,1fr) } .g4{ grid-template-columns:repeat(4,1fr) }
+  .g2{ grid-template-columns:1fr 1fr }
+
+  .frente{ border:1px solid var(--line); border-top:3px solid var(--cor,#6c7785); border-radius:4px;
+    background:#fff; padding:2.4mm 3mm; display:flex; flex-direction:column }
+  .frente .quem{ font-size:14.5px; font-weight:800; color:var(--navy); line-height:1.15 }
+  .frente .papel{ font-size:9.6px; color:var(--muted); margin-top:.5mm }
+  .frente .onde{ display:inline-block; font-size:8.8px; font-weight:700; letter-spacing:.8px;
+    text-transform:uppercase; color:#fff; background:var(--cor,#6c7785); border-radius:9px;
+    padding:.8mm 2.4mm; margin-top:1.5mm; align-self:flex-start }
+  .frente ul{ list-style:none; margin-top:1.8mm }
+  .frente li{ display:flex; gap:2mm; align-items:flex-start; font-size:11.4px; line-height:1.35;
+    padding:1.2mm 0; border-bottom:1px dotted var(--line2) }
+  .frente li:last-child{ border-bottom:none }
+  .cb{ display:inline-block; width:3.4mm; height:3.4mm; border:.4mm solid var(--navy2); border-radius:.6mm;
+    flex:0 0 auto; margin-top:.4mm; background:#fff }
+  .frente li b{ color:var(--navy) }
+  .nota{ margin-top:auto; padding-top:1.6mm; font-size:9.6px; color:var(--muted); font-style:italic }
+  .nota.alerta{ color:var(--red); font-style:normal; font-weight:600 }
+
+  .amarras{ border:1.4px solid var(--gold); border-radius:4px; background:#fffaf0; padding:2.4mm 3.4mm; margin-top:auto }
+  .amarras .h{ font-size:9.4px; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+    color:var(--gold-dk); margin-bottom:2mm }
+  .amarras .lista{ display:grid; grid-template-columns:repeat(5,1fr); gap:3.5mm }
+  .amarras .it{ display:flex; gap:2.5mm; align-items:flex-start }
+  .amarras .n{ width:5mm; height:5mm; flex:0 0 auto; border-radius:50%; background:var(--navy);
+    color:var(--gold-soft); font-size:8.5px; font-weight:700; display:flex; align-items:center; justify-content:center }
+  .amarras .tx{ font-size:10.2px; line-height:1.4; color:#4a3f28 }
+  .amarras .tx b{ color:var(--navy) }
+
+  /* ── folha 2 ── */
+  table{ width:100%; border-collapse:collapse; table-layout:fixed }
+  th{ background:var(--navy2); color:#fff; font-size:8.8px; font-weight:700; letter-spacing:.5px;
+    text-transform:uppercase; padding:1.3mm 2.2mm; text-align:left; border:1px solid var(--navy) }
+  th.c{ text-align:center }
+  td{ border:1px solid var(--line); padding:.35mm 1.8mm; font-size:9.6px; vertical-align:middle; height:3.5mm }
+  td.c{ text-align:center }
+  tr:nth-child(even) td{ background:#f7f5ef }
+  td.quem{ font-weight:700; color:var(--navy); font-size:11.2px }
+  td.quem small{ display:block; font-weight:400; color:var(--muted); font-size:9.4px }
+  td.tarefa b{ color:var(--navy) }
+  .bx{ display:inline-block; width:4mm; height:4mm; border:.4mm solid var(--navy2); border-radius:.6mm; background:#fff }
+  .bx.ok{ border-color:var(--green) } .bx.pc{ border-color:var(--amber) } .bx.no{ border-color:var(--red) }
+  .grp td{ border-top:1.6px solid var(--gold) }
+  td.cor{ width:2mm; padding:0; border-left:none; border-right:none }
+
+    .fecho{ display:flex; gap:3mm; margin-top:2.6mm; align-items:stretch }
+  .fecho .kpi{ width:52mm; flex:0 0 auto }
+  .fecho .linhas{ flex:1; margin-top:0 }
+  .kpi .de{ font-size:11px; color:var(--muted) }
+  .kpi{ border:1px solid var(--line); border-radius:4px; background:#fff; padding:1.8mm 2.6mm }
+  .kpi .r{ font-size:8.8px; letter-spacing:1.6px; text-transform:uppercase; color:var(--muted); font-weight:700 }
+  .kpi .cx{ display:flex; gap:2mm; align-items:baseline; margin-top:1mm }
+  .kpi .ln{ border-bottom:1px solid var(--navy2); flex:1; height:4mm }
+  .kpi .o{ font-size:9.4px; color:var(--muted); margin-top:1mm; line-height:1.3 }
+
+  .linhas{ border:1px solid var(--line); border-radius:4px; background:#fff; padding:2mm 3.4mm }
+  .linhas .h{ font-size:9.4px; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+    color:var(--navy); margin-bottom:2mm }
+  .linhas .ln{ border-bottom:1px solid var(--line2); height:5.4mm }
+
+  .pf{ border-top:1px solid var(--line2); padding-top:2mm; margin-top:auto; display:flex;
+    justify-content:space-between; font-size:7.5px; color:var(--muted); letter-spacing:.5px; text-transform:uppercase }
+  .pf .r{ color:var(--navy); font-weight:700 }
+  .sinal{ border:1.4px dashed var(--gold); border-radius:4px; background:#fffdf7;
+    padding:2.2mm 3.4mm; margin-top:2.4mm }
+  .sinal .h{ font-size:9.4px; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+    color:var(--gold-dk); margin-bottom:1.6mm }
+  .sinal .lista{ display:grid; grid-template-columns:1fr 1fr; gap:3.5mm }
+  .sinal .it{ display:flex; gap:2.5mm; align-items:flex-start }
+  .sinal .n{ width:5mm; height:5mm; flex:0 0 auto; border-radius:50%; background:var(--gold-dk);
+    color:#fff; font-size:8.5px; font-weight:700; display:flex; align-items:center; justify-content:center }
+  .sinal .tx{ font-size:10.2px; line-height:1.4; color:#4a3f28 }
+  .sinal .tx b{ color:var(--navy) }
+  .btn{ position:fixed; top:16px; right:16px; z-index:99; background:var(--navy); color:#fff;
+    border:1px solid var(--gold); padding:10px 18px; border-radius:6px; font-size:12px; cursor:pointer }
+</style>
+</head>
+<body>
+<button class="btn" onclick="window.print()">⤓ Exportar PDF</button>
+<div id="app"></div>
+
+<script>
+/* ═══ os projetos e suas cores ═══ */
+const P = {
+  nadia:    {n:'Nádia',          c:'#0E2038'},
+  daniel:   {n:'Daniel',         c:'#B0413F'},
+  shelf:    {n:'Shelf',          c:'#8C3F63'},
+  graciene: {n:'Graciene',       c:'#A8562E'},
+  anacarol: {n:'Ana Carolina',   c:'#2f5d8c'},
+  leonardo: {n:'Leonardo',       c:'#2f7d4f'},
+  interno:  {n:'Interno',        c:'#6c7785'},
+};
+
+/* ═══ a programação de quinta, 11 de setembro ═══ */
+const FRENTES = [
+  { bloco:'obra', quem:'Ronald, Bruno, Joelson e Yan', papel:'Descarregamento · 9h às 12h', proj:'nadia',
+    onde:'Obra · Nádia',
+    tarefas:['Descarregar o material da obra, <b>das 9h às 12h</b>',
+             '<b>Alocar as peças nos respectivos ambientes</b> — não concentrar tudo num cômodo só',
+             '<b>Ronald e Bruno</b> seguem depois para a obra da <b>Shelf</b>',
+             '<b>Joelson e Yan</b> voltam para a <b>fábrica</b>'],
+    nota:'Supervisão da Bruna no local, do início ao fim. Joelson e Yan vão de Uber.', alerta:true },
+
+  { bloco:'obra', quem:'Ramon e Davi', papel:'Instalação · saveiro', proj:'daniel',
+    onde:'Obra · Daniel',
+    tarefas:['<b>Armário do banheiro ficou com muito recuo</b> — providenciar material de afastamento da parede',
+             'Deixar <b>1 cm de pingadeira</b>',
+             'Se sobrar tempo: <b>mover o móvel verde para a esquerda</b>'],
+    nota:'O recuo do armário é o ponto do dia nesta obra. A Bruna orienta o Ramon antes de ele sair da fábrica.',
+    alerta:true },
+
+  { bloco:'obra', quem:'Cezar, Wallace e Rafael', papel:'Montagem · mobi', proj:'graciene',
+    onde:'Obra · Graciene',
+    tarefas:['Montagem na obra da Graciene',
+             'Ao fechar, <b>dar suporte na montagem da Shelf</b>'],
+    nota:'' },
+
+  { bloco:'obra', quem:'Ronald e Bruno', papel:'Montagem · depois da Nádia', proj:'shelf',
+    onde:'Obra · Shelf',
+    tarefas:['Montagem na Shelf, <b>após o descarregamento da Nádia</b>',
+             'Reforço de <b>Cezar, Wallace e Rafael</b> quando a Graciene fechar',
+             '<b>Conferência de entrega</b> com a Bruna'],
+    nota:'Depende de carreto. A Karla precisa agendar — sem o agendamento, a frente não sai.', alerta:true },
+
+  { bloco:'fabrica', quem:'Joelson', papel:'Corte e CNC · depois da Nádia', proj:'anacarol',
+    onde:'Fábrica',
+    tarefas:['<b>Corte das demandas da produção</b>',
+             '<b>Gaveteiros da Ana Carolina</b> — havendo material: cortar, fitar e demandar a montagem ao Yan',
+             '<b>Rouparia da Nádia</b> — cortar, caso liberada pelos projetistas'],
+    nota:'As duas últimas são condicionais: dependem de material disponível e de liberação do projeto.',
+    alerta:true },
+
+  { bloco:'fabrica', quem:'Yan', papel:'Marcenaria · depois da Nádia', proj:'leonardo',
+    onde:'Fábrica',
+    tarefas:['<b>Duas prateleiras</b> da obra do Leonardo',
+             '<b>Montagem dos gaveteiros</b> da Ana Carolina, quando o Joelson liberar',
+             'Atender as <b>demais demandas direcionadas</b>'],
+    nota:'' },
+
+  { bloco:'fabrica', quem:'Bruna', papel:'Gestão de projetos', proj:'interno',
+    onde:'Fábrica e obra',
+    tarefas:['<b>Antes de sair:</b> demandar à Karla a <b>medida do espelho da Ana Carolina</b> — é a prioridade do dia',
+             '<b>Antes de sair:</b> orientar o <b>Ramon</b> sobre a obra do Daniel',
+             '<b>Orientar todo o processo na Nádia</b>, in loco',
+             'Preencher e <b>atualizar as etapas</b> de cada projeto em andamento',
+             '<b>Alinhar as demandas com os projetistas</b>',
+             '<b>Conferir a medida do armário da rouparia</b>, se ainda não foi resolvida',
+             '<b>Alinhar a montagem do Orlando</b> com o marceneiro parceiro',
+             '<b>Conferência de entrega na Shelf</b>'],
+    nota:'A medida do espelho sai antes de ela ir para a Nádia — é ela que destrava o pedido da Karla.',
+    alerta:true },
+
+  { bloco:'fabrica', quem:'Karla', papel:'Administrativo, compras e logística', proj:'interno',
+    onde:'Fábrica',
+    tarefas:['<b>Agendar os carretos</b> e dar suporte aos Ubers',
+             '<b>Pedido do espelho da Ana Carolina</b>, sob orientação da Bruna',
+             '<b>Portas da rouparia:</b> verificar a disponibilidade das medidas e fazer o pedido — não havendo, alinhar com a Bruna',
+             '<b>Ferragens da Nádia:</b> conferir e separar, se necessário, com suporte dos projetistas',
+             '<b>Mapeamento de possíveis ausências</b>',
+             'Demandas administrativas do dia'],
+    nota:'O carreto da Shelf é o primeiro da fila: sem ele, Ronald e Bruno param depois do descarregamento.',
+    alerta:true },
+];
+
+const AMARRAS = [
+  'O <b>carreto da Shelf</b> (Karla) destrava Ronald e Bruno depois do descarregamento. Sem agendamento, a frente não sai.',
+  'A <b>medida do espelho da Ana Carolina</b> sai da Bruna <b>antes</b> de ela ir para a Nádia — sem ela, a Karla não faz o pedido.',
+  'O <b>corte dos gaveteiros</b> (Joelson) é o que libera a <b>montagem do Yan</b>.',
+  'A <b>rouparia da Nádia</b> só é cortada com a <b>liberação dos projetistas</b>, e a medida depende da conferência da Bruna.',
+  '<b>Cezar, Wallace e Rafael</b> só vão para a Shelf <b>depois</b> de fechar a Graciene.',
+];
+
+const SINALIZADOS = [
+  '<b>Pré-montagem:</b> exigir do profissional responsável a <b>instalação dos articuladores na fábrica</b>, e não na obra. (Bruna)',
+  '<b>Obra da Ana Carolina:</b> mapear com o <b>Ronald</b> todas as questões pendentes e <b>alinhar com o Jonathan</b>. (Bruna)',
+];
+
+/* ═══ montagem ═══ */
+const esc = s => s;
+const cartao = f => `
+  <div class="frente" style="--cor:${P[f.proj].c}">
+    <div class="quem">${f.quem}</div>
+    <div class="papel">${f.papel}</div>
+    <div class="onde">${f.onde}</div>
+    <ul>${f.tarefas.map(t=>`<li><span class="cb"></span><span>${t}</span></li>`).join('')}</ul>
+    ${f.nota?`<div class="nota${f.alerta?' alerta':''}">${f.nota}</div>`:''}
+  </div>`;
+
+const bloco = (rot, sub, chave, cols) => `
+  <div class="faixa">${rot}<span>${sub}</span></div>
+  <div class="grade g${cols}">${FRENTES.filter(f=>f.bloco===chave).map(cartao).join('')}</div>`;
+
+const topo = (h1, kx) => `
+  <div class="topo">
+    <div class="marca">valvic<small>Marcenaria</small></div>
+    <div class="doc"><div class="dia">Segunda-feira · 30 de novembro de 2026</div>
+      <h1>${h1}</h1><div class="meta">${kx}</div></div>
+  </div>`;
+
+/* ── folha 1 · programação ── */
+const folha1 = `
+<section class="sheet">
+  ${topo('Programação do Dia','Vargas Decor Ltda · marque cada tarefa ao concluir')}
+  ${bloco('Obra','quatro frentes fora da fábrica','obra',4)}
+  ${bloco('Fábrica, coordenação e apoio','o que acontece na casa depois do descarregamento','fabrica',4)}
+  <div class="amarras">
+    <div class="h">As cinco amarras do dia — o que trava as outras frentes</div>
+    <div class="lista">${AMARRAS.map((a,i)=>`
+      <div class="it"><span class="n">${i+1}</span><span class="tx">${a}</span></div>`).join('')}</div>
+  </div>
+  <div class="sinal">
+    <div class="h">Fica sinalizado — não é só de segunda</div>
+    <div class="lista">${SINALIZADOS.map((a,i)=>`
+      <div class="it"><span class="n">${i+1}</span><span class="tx">${a}</span></div>`).join('')}</div>
+  </div>
+  <div class="pf"><span>Programação do Dia · Valvic Marcenaria — Vargas Decor Ltda</span>
+    <span class="r">30/11 · SEGUNDA</span></div>
+</section>`;
+
+/* ── folha 2 · acompanhamento ── */
+const linhasResultado = FRENTES.map(f=>{
+  const n = f.tarefas.length;
+  return f.tarefas.map((t,k)=>`
+    <tr class="${k===0?'grp':''}">
+      ${k===0?`<td class="cor" rowspan="${n}" style="background:${P[f.proj].c}"></td>
+        <td class="quem" rowspan="${n}">${f.quem}<small>${P[f.proj].n}</small></td>`:''}
+      <td class="tarefa">${t}</td>
+      <td class="c"><span class="bx ok"></span></td>
+      <td class="c"><span class="bx pc"></span></td>
+      <td class="c"><span class="bx no"></span></td>
+      <td></td><td></td>
+    </tr>`).join('');
+}).join('');
+
+const folha2 = `
+<section class="sheet">
+  ${topo('Resultado do Dia','o que foi planejado × o que aconteceu')}
+  <div class="faixa">Frente a frente<span>marque uma das três colunas em cada tarefa — e escreva o porquê quando não fechar</span></div>
+  <table>
+    <thead><tr><th class="cor" style="width:2mm;padding:0"></th>
+      <th style="width:30mm">Quem</th><th>Tarefa planejada</th>
+      <th class="c" style="width:14mm">Feito</th><th class="c" style="width:14mm">Parcial</th>
+      <th class="c" style="width:14mm">Não feito</th>
+      <th style="width:50mm">Por quê — se não fechou</th>
+      <th style="width:38mm">Fica para quando</th></tr></thead>
+    <tbody>${linhasResultado}</tbody>
+  </table>
+
+  <div class="fecho">
+    <div class="kpi"><div class="r">Frentes que fecharam</div>
+      <div class="cx"><span class="ln"></span><span class="de">de ${FRENTES.length}</span></div></div>
+    <div class="kpi"><div class="r">Tarefas feitas</div>
+      <div class="cx"><span class="ln"></span><span class="de">de ${FRENTES.reduce((n,f)=>n+f.tarefas.length,0)}</span></div></div>
+    <div class="linhas">
+      <div class="h">O que travou — e o que muda na programação de amanhã</div>
+      <div class="ln"></div>
+    </div>
+  </div>
+
+  <div class="pf"><span>Resultado do Dia · Valvic Marcenaria — preencher no fim do expediente e entregar à coordenação</span>
+    <span class="r">30/11 · SEGUNDA</span></div>
+</section>`;
+
+document.getElementById('app').innerHTML = folha1 + folha2;
+</script>
+</body>
+</html>
