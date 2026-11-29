@@ -114,33 +114,33 @@
     border:1px solid var(--gold); padding:10px 18px; border-radius:6px; font-size:12px; cursor:pointer }
 
   /* ── densidade do dia 30/11: dez frentes numa folha ── */
-  .frente{ padding:2mm 2.4mm }
-  .frente .quem{ font-size:12px }
-  .frente .papel{ font-size:8.8px }
+  .frente{ padding:1.7mm 2.2mm }
+  .frente .quem{ font-size:11.4px }
+  .frente .papel{ font-size:8.3px }
   .frente .onde{ font-size:8px; padding:.55mm 2mm; margin-top:1mm }
   .frente ul{ margin-top:1.3mm }
-  .frente li{ font-size:9.3px; padding:.58mm 0; line-height:1.22; gap:1.4mm }
+  .frente li{ font-size:8.9px; padding:.46mm 0; line-height:1.2; gap:1.3mm }
   .cb{ width:2.8mm; height:2.8mm }
   .tn{ flex:0 0 auto; min-width:4.6mm; text-align:right; font-size:7.6px; font-weight:800;
     color:var(--gold-dk); font-variant-numeric:tabular-nums; margin-top:.25mm }
   td.num{ text-align:center; font-weight:800; color:var(--navy); font-variant-numeric:tabular-nums;
     font-size:9px; background:#faf8f2 }
   tr:nth-child(even) td.num{ background:#f2efe6 }
-  .nota{ font-size:8.4px; padding-top:1mm }
+  .nota{ font-size:8px; padding-top:.8mm }
   .grade{ gap:2mm; margin-bottom:2.4mm }
   .faixa{ padding:1.1mm 3mm; margin-bottom:1.8mm; font-size:9.2px }
   .faixa span{ font-size:9.2px }
   .amarras{ padding:1.8mm 3mm }
   .amarras .h{ margin-bottom:1.4mm }
   .amarras .lista{ grid-template-columns:repeat(6,1fr); gap:2.4mm }
-  .amarras .tx{ font-size:8.6px; line-height:1.26 }
+  .amarras .tx{ font-size:8.3px; line-height:1.24 }
   .amarras .n{ width:4.4mm; height:4.4mm; font-size:8px }
   .sinal{ padding:1.6mm 3mm; margin-top:1.6mm }
   .sinal .h{ margin-bottom:1.2mm }
-  .sinal .tx{ font-size:8.6px; line-height:1.26 }
+  .sinal .tx{ font-size:8.3px; line-height:1.24 }
   .sinal .n{ width:4.4mm; height:4.4mm; font-size:8px }
-  th{ padding:.7mm 1.8mm; font-size:7.8px }
-  td{ height:2mm; padding:.08mm 1.3mm; font-size:8.1px; line-height:1.18 }
+  th{ padding:.6mm 1.6mm; font-size:7.5px }
+  td{ height:1.75mm; padding:.05mm 1.2mm; font-size:7.8px; line-height:1.15 }
   td.quem{ font-size:9.4px } td.quem small{ font-size:8px }
   .bx{ width:3mm; height:3mm }
   .fecho{ margin-top:1.4mm } .kpi{ padding:1.2mm 2mm } .linhas{ padding:1.4mm 2.6mm }
@@ -182,7 +182,7 @@ const FRENTES = [
     tarefas:['Carregar na fábrica e <b>descarregar na obra, das 9h às 12h</b>',
              '<b>Alocar as peças nos respectivos ambientes</b> — não concentrar tudo num cômodo só',
              'Depois, <b>todos voltam para a fábrica</b>'],
-    nota:'Supervisão da Bruna no local, do início ao fim. Vão de Uber.', alerta:true },
+    nota:'Supervisão da Bruna no local, do início ao fim. Vão de Uber. No carregamento há apoio do Bruno e do Rafael.', alerta:true },
 
   { bloco:'obra', quem:'Ramon e Davi', papel:'Instalação · saveiro', proj:'daniel',
     onde:'Obra · Daniel',
@@ -195,17 +195,18 @@ const FRENTES = [
 
   { bloco:'obra', quem:'Cezar, Wallace e Rafael', papel:'Montagem · mobi', proj:'graciene',
     onde:'Obra · Graciene',
-    tarefas:['Montagem na obra da Graciene',
-             'Ao fechar: <b>César segue para o Leonardo</b>, concluir as pendências',
+    tarefas:['<b>Rafael:</b> antes de subir, apoiar o <b>carregamento da Nádia</b> na fábrica',
+             'Montagem na obra da Graciene',
+             'Ao fechar: <b>César e Rafael seguem para o Leonardo</b>, concluir as pendências',
              'Ao fechar: <b>Wallace sobe de Uber para a Shelf</b> — é o único que vai dar suporte lá'],
-    nota:'O César só sobe depois de entregar as prateleiras e a separação na fábrica.' },
+    nota:'O César só sobe depois de entregar as prateleiras e a separação na fábrica. O Rafael acompanha o César o dia todo.' },
 
   { bloco:'fabrica', quem:'César', papel:'Fábrica · antes de subir para a Graciene', proj:'leonardo',
     onde:'Fábrica · depois obra',
     tarefas:['Produzir as <b>duas prateleiras</b> do serviço do <b>Leonardo</b> — informação com o Ronald ou com a Lorrana',
              'Separar: <b>tapa-furo cinza cristal</b>, <b>guia-cabo branco</b> grande e pequeno, <b>uma fechadura de gaveta</b>',
              '<b>Alinhar com o Ronald</b> sobre essas demandas, antes de ele sair para a Shelf',
-             'Depois da Graciene: <b>ir ao Leonardo</b> e concluir as pendências',
+             'Depois da Graciene: <b>ir ao Leonardo com o Rafael</b> e concluir as pendências',
              'Havendo tempo e necessidade: <b>suporte na Shelf</b>'],
     nota:'Tudo isso antes de subir. A prateleira é peça de obra do Leonardo — sai da fábrica com ele.',
     alerta:true },
@@ -253,8 +254,9 @@ const FRENTES = [
 
   { bloco:'apoio', quem:'Karla', papel:'Produção de manhã · administrativo à tarde', proj:'interno',
     onde:'Fábrica',
-    tarefas:['<b>Manhã dedicada a subsidiar o fluxo da produção</b> — o administrativo fica para a tarde',
-             '<b>Agendar o carreto da Shelf</b> — primeira coisa do dia',
+    tarefas:['<b>PRIORIDADE MÁXIMA · ligar na loja da Otton de Carvalho</b>, onde foi comprado o material elétrico da nova fábrica: pedir para <b>segurar a separação do material e, com ela, a entrega</b> — pode haver recálculo do volumétrico de cabos',
+             '<b>Agendar o carreto da Shelf</b> — com a ligação acima, são as duas primeiras coisas do dia',
+             '<b>Manhã dedicada a subsidiar o fluxo da produção</b> — o administrativo fica para a tarde',
              '<b>Pedido do espelho da Ana Carolina</b>, com o desenho que a Bruna entregar',
              'Montar o <b>checklist de separação de ferragens</b> pedido pelo Joelson',
              '<b>Insumos:</b> fita de borda da Cristiane e rodízios dos gaveteiros, junto com o Joelson',
@@ -282,6 +284,7 @@ const AMARRAS = [
   'A <b>rouparia da Nádia</b> só é cortada com <b>liberação dos projetistas</b>.',
   'O <b>Wallace</b> é o único reforço da Shelf, e só depois da Graciene. Vai de Uber.',
   'Tudo do <b>Orlando vai para o Lennon</b>: portas de vidro, prateleiras e a montagem da Bruna. De Uber, e <b>só vale completo</b>.',
+  '<b>Material elétrico da nova fábrica:</b> a ligação para segurar a separação é cedo. Depois de separado e despachado, recalcular cabo vira devolução.',
 ];
 
 const SINALIZADOS = [
@@ -326,7 +329,7 @@ const folha1 = `
   ${bloco('Coordenação e direção','gestão de projetos, apoio e a nova fábrica','apoio',3)}
   <div class="amarras">
     <div class="h">As amarras do dia — o que trava as outras frentes</div>
-    <div class="lista" style="grid-template-columns:repeat(${AMARRAS.length},1fr)">${AMARRAS.map((a,i)=>`
+    <div class="lista" style="grid-template-columns:repeat(5,1fr)">${AMARRAS.map((a,i)=>`
       <div class="it"><span class="n">${i+1}</span><span class="tx">${a}</span></div>`).join('')}</div>
   </div>
   <div class="sinal">
