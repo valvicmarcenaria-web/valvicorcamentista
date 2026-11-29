@@ -119,7 +119,7 @@
   .frente .papel{ font-size:8.3px }
   .frente .onde{ font-size:8px; padding:.55mm 2mm; margin-top:1mm }
   .frente ul{ margin-top:1.3mm }
-  .frente li{ font-size:8.9px; padding:.46mm 0; line-height:1.2; gap:1.3mm }
+  .frente li{ font-size:8.9px; padding:.42mm 0; line-height:1.19; gap:1.3mm }
   .cb{ width:2.8mm; height:2.8mm }
   .tn{ flex:0 0 auto; min-width:4.6mm; text-align:right; font-size:7.6px; font-weight:800;
     color:var(--gold-dk); font-variant-numeric:tabular-nums; margin-top:.25mm }
@@ -248,7 +248,8 @@ const FRENTES = [
              '<b>Alinhar as demandas com os projetistas</b>',
              '<b>Conferir a medida do armário da rouparia</b>, se ainda não foi resolvida',
              '<b>Alinhar a montagem do Orlando</b> com o <b>Lennon</b>, o marceneiro parceiro',
-             '<b>Conferência de entrega na Shelf</b>'],
+             '<b>Conferência de entrega na Shelf</b>',
+             '<b>Com a Karla:</b> validar e preencher a folha de resultado <b>ao longo do dia</b>, conforme cada tarefa fecha'],
     nota:'O desenho do espelho é dela, não da Karla: sem o desenho com o furo, o pedido não sai.',
     alerta:true },
 
@@ -264,7 +265,8 @@ const FRENTES = [
              '<b>Ferragens da Nádia:</b> conferir e separar, com suporte dos projetistas',
              '<b>Orlando · portas de vidro:</b> conferir com o fornecedor se as <b>duas portas do armário do banheiro</b> estão prontas e <b>enviar ao Lennon</b>',
              '<b>Orlando · duas prateleiras</b> que ficaram erradas ou faltantes: <b>demandar ao Joelson, ao Yan</b> ou a quem estiver livre, e enviar ao Lennon',
-             '<b>Mapeamento de possíveis ausências</b>'],
+             '<b>Mapeamento de possíveis ausências</b>',
+             '<b>Com a Bruna:</b> validar e preencher a folha de resultado <b>ao longo do dia</b>, conforme cada tarefa fecha'],
     nota:'O envio ao Lennon sai de Uber. Só vale se for completo: porta e prateleira juntas, senão a montagem dele para de novo.',
     alerta:true },
 
@@ -359,8 +361,8 @@ const linhasResultado = FRENTES.map(f=>{
 
 const folha2 = `
 <section class="sheet">
-  ${topo('Resultado do Dia','o que foi planejado × o que aconteceu')}
-  <div class="faixa">Frente a frente<span>cada tarefa tem um número fixo, o mesmo da folha 1 — marque uma das três colunas, escreva o porquê quando não fechar, e reporte pelo número</span></div>
+  ${topo('Resultado do Dia','o que foi planejado × o que aconteceu  ·  preenchimento da Bruna e da Karla, em conjunto')}
+  <div class="faixa">Frente a frente<span>Bruna e Karla validam e preenchem ao longo do dia, não no fim — cada tarefa tem um número fixo, o mesmo da folha 1; marque uma das três colunas, escreva o porquê quando não fechar, e reporte pelo número</span></div>
   <table>
     <thead><tr><th class="cor" style="width:2mm;padding:0"></th>
       <th style="width:28mm">Quem</th><th class="c" style="width:9mm">Nº</th><th>Tarefa planejada</th>
@@ -382,7 +384,7 @@ const folha2 = `
     </div>
   </div>
 
-  <div class="pf"><span>Resultado do Dia · Valvic Marcenaria — preencher no fim do expediente e entregar à coordenação</span>
+  <div class="pf"><span>Resultado do Dia · Valvic Marcenaria — Bruna e Karla preenchem ao longo do dia; fechar e entregar à direção no fim do expediente</span>
     <span class="r">30/11 · SEGUNDA</span></div>
 </section>`;
 
