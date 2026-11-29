@@ -121,6 +121,11 @@
   .frente ul{ margin-top:1.3mm }
   .frente li{ font-size:9.3px; padding:.58mm 0; line-height:1.22; gap:1.4mm }
   .cb{ width:2.8mm; height:2.8mm }
+  .tn{ flex:0 0 auto; min-width:4.6mm; text-align:right; font-size:7.6px; font-weight:800;
+    color:var(--gold-dk); font-variant-numeric:tabular-nums; margin-top:.25mm }
+  td.num{ text-align:center; font-weight:800; color:var(--navy); font-variant-numeric:tabular-nums;
+    font-size:9px; background:#faf8f2 }
+  tr:nth-child(even) td.num{ background:#f2efe6 }
   .nota{ font-size:8.4px; padding-top:1mm }
   .grade{ gap:2mm; margin-bottom:2.4mm }
   .faixa{ padding:1.1mm 3mm; margin-bottom:1.8mm; font-size:9.2px }
@@ -284,13 +289,18 @@ const SINALIZADOS = [
 ];
 
 /* ═══ montagem ═══ */
+/* numeracao sequencial unica: a mesma tarefa tem o mesmo numero nas duas folhas */
+let SEQ = 0;
+FRENTES.forEach(f => { f.nums = f.tarefas.map(() => ++SEQ); });
+const TOTAL_TAREFAS = SEQ;
+
 const esc = s => s;
 const cartao = f => `
   <div class="frente" style="--cor:${P[f.proj].c}">
     <div class="quem">${f.quem}</div>
     <div class="papel">${f.papel}</div>
     <div class="onde">${f.onde}</div>
-    <ul>${f.tarefas.map(t=>`<li><span class="cb"></span><span>${t}</span></li>`).join('')}</ul>
+    <ul>${f.tarefas.map((t,i)=>`<li><span class="tn">${f.nums[i]}</span><span class="cb"></span><span>${t}</span></li>`).join('')}</ul>
     ${f.nota?`<div class="nota${f.alerta?' alerta':''}">${f.nota}</div>`:''}
   </div>`;
 
@@ -333,6 +343,7 @@ const linhasResultado = FRENTES.map(f=>{
     <tr class="${k===0?'grp':''}">
       ${k===0?`<td class="cor" rowspan="${n}" style="background:${P[f.proj].c}"></td>
         <td class="quem" rowspan="${n}">${f.quem}<small>${P[f.proj].n}</small></td>`:''}
+      <td class="num">${f.nums[k]}</td>
       <td class="tarefa">${t}</td>
       <td class="c"><span class="bx ok"></span></td>
       <td class="c"><span class="bx pc"></span></td>
@@ -344,10 +355,10 @@ const linhasResultado = FRENTES.map(f=>{
 const folha2 = `
 <section class="sheet">
   ${topo('Resultado do Dia','o que foi planejado × o que aconteceu')}
-  <div class="faixa">Frente a frente<span>marque uma das três colunas em cada tarefa — e escreva o porquê quando não fechar</span></div>
+  <div class="faixa">Frente a frente<span>cada tarefa tem um número fixo, o mesmo da folha 1 — marque uma das três colunas, escreva o porquê quando não fechar, e reporte pelo número</span></div>
   <table>
     <thead><tr><th class="cor" style="width:2mm;padding:0"></th>
-      <th style="width:30mm">Quem</th><th>Tarefa planejada</th>
+      <th style="width:28mm">Quem</th><th class="c" style="width:9mm">Nº</th><th>Tarefa planejada</th>
       <th class="c" style="width:14mm">Feito</th><th class="c" style="width:14mm">Parcial</th>
       <th class="c" style="width:14mm">Não feito</th>
       <th style="width:50mm">Por quê — se não fechou</th>
@@ -359,9 +370,9 @@ const folha2 = `
     <div class="kpi"><div class="r">Frentes que fecharam</div>
       <div class="cx"><span class="ln"></span><span class="de">de ${FRENTES.length}</span></div></div>
     <div class="kpi"><div class="r">Tarefas feitas</div>
-      <div class="cx"><span class="ln"></span><span class="de">de ${FRENTES.reduce((n,f)=>n+f.tarefas.length,0)}</span></div></div>
+      <div class="cx"><span class="ln"></span><span class="de">de ${TOTAL_TAREFAS}</span></div></div>
     <div class="linhas">
-      <div class="h">O que travou — e o que muda na programação de amanhã</div>
+      <div class="h">O que travou — e o que muda na programação de amanhã &nbsp;·&nbsp; cite o nº da tarefa</div>
       <div class="ln"></div>
     </div>
   </div>
