@@ -115,24 +115,24 @@
 
   /* ── densidade do dia 30/11: dez frentes numa folha ── */
   .frente{ padding:2mm 2.4mm }
-  .frente .quem{ font-size:12.6px }
+  .frente .quem{ font-size:12px }
   .frente .papel{ font-size:8.8px }
   .frente .onde{ font-size:8px; padding:.55mm 2mm; margin-top:1mm }
   .frente ul{ margin-top:1.3mm }
-  .frente li{ font-size:10px; padding:.8mm 0; line-height:1.26; gap:1.6mm }
-  .cb{ width:3mm; height:3mm }
-  .nota{ font-size:8.8px; padding-top:1.2mm }
+  .frente li{ font-size:9.3px; padding:.58mm 0; line-height:1.22; gap:1.4mm }
+  .cb{ width:2.8mm; height:2.8mm }
+  .nota{ font-size:8.4px; padding-top:1mm }
   .grade{ gap:2mm; margin-bottom:2.4mm }
   .faixa{ padding:1.1mm 3mm; margin-bottom:1.8mm; font-size:9.2px }
   .faixa span{ font-size:9.2px }
   .amarras{ padding:1.8mm 3mm }
   .amarras .h{ margin-bottom:1.4mm }
   .amarras .lista{ grid-template-columns:repeat(6,1fr); gap:2.4mm }
-  .amarras .tx{ font-size:9.2px; line-height:1.3 }
+  .amarras .tx{ font-size:8.6px; line-height:1.26 }
   .amarras .n{ width:4.4mm; height:4.4mm; font-size:8px }
   .sinal{ padding:1.6mm 3mm; margin-top:1.6mm }
   .sinal .h{ margin-bottom:1.2mm }
-  .sinal .tx{ font-size:9.2px; line-height:1.3 }
+  .sinal .tx{ font-size:8.6px; line-height:1.26 }
   .sinal .n{ width:4.4mm; height:4.4mm; font-size:8px }
   th{ padding:.7mm 1.8mm; font-size:7.8px }
   td{ height:2.2mm; padding:.1mm 1.4mm; font-size:8.3px; line-height:1.2 }
@@ -220,7 +220,7 @@ const FRENTES = [
     onde:'Fábrica',
     tarefas:['<b>Antes de tudo:</b> limpeza e <b>organização inicial da fábrica</b>',
              'Apoio na <b>carga e descarga da Nádia</b>',
-             'Na volta: apoio ao <b>Joelson</b> na <b>separação e embalagem do ambiente</b> que vai para o <b>marceneiro parceiro</b>',
+             'Na volta: apoio ao <b>Joelson</b> na <b>separação e embalagem do ambiente</b> que vai para o <b>Lennon</b>, o marceneiro parceiro',
              '<b>Continuidade da limpeza e organização do galpão</b>',
              'Havendo tempo: <b>corte de garras</b>, conforme o padrão da empresa'],
     nota:'' },
@@ -228,6 +228,7 @@ const FRENTES = [
   { bloco:'fabrica', quem:'Yan', papel:'Marcenaria · depois da Nádia', proj:'anacarol',
     onde:'Fábrica',
     tarefas:['<b>Montagem dos gaveteiros</b> da Ana Carolina, quando o Joelson liberar',
+             '<b>Duas prateleiras do armário do Orlando</b>, se a Karla direcionar para você — seguem ao Lennon',
              'Atender as <b>demais demandas direcionadas</b>'],
     nota:'As prateleiras do Leonardo saíram da sua lista: passaram para o César, que as leva na ida.' },
 
@@ -239,7 +240,7 @@ const FRENTES = [
              'Preencher e <b>atualizar as etapas</b> de cada projeto em andamento',
              '<b>Alinhar as demandas com os projetistas</b>',
              '<b>Conferir a medida do armário da rouparia</b>, se ainda não foi resolvida',
-             '<b>Alinhar a montagem do Orlando</b> com o marceneiro parceiro',
+             '<b>Alinhar a montagem do Orlando</b> com o <b>Lennon</b>, o marceneiro parceiro',
              '<b>Conferência de entrega na Shelf</b>'],
     nota:'O desenho do espelho é dela, não da Karla: sem o desenho com o furo, o pedido não sai.',
     alerta:true },
@@ -253,8 +254,10 @@ const FRENTES = [
              '<b>Insumos:</b> fita de borda da Cristiane e rodízios dos gaveteiros, junto com o Joelson',
              '<b>Portas da rouparia:</b> verificar as medidas e fazer o pedido — não havendo, alinhar com a Bruna',
              '<b>Ferragens da Nádia:</b> conferir e separar, com suporte dos projetistas',
+             '<b>Orlando · portas de vidro:</b> conferir com o fornecedor se as <b>duas portas do armário do banheiro</b> estão prontas e <b>enviar ao Lennon</b>',
+             '<b>Orlando · duas prateleiras</b> que ficaram erradas ou faltantes: <b>demandar ao Joelson, ao Yan</b> ou a quem estiver livre, e enviar ao Lennon',
              '<b>Mapeamento de possíveis ausências</b>'],
-    nota:'Dar suporte aos Ubers. As demandas administrativas do dia ficam para o período da tarde.',
+    nota:'O envio ao Lennon sai de Uber. Só vale se for completo: porta e prateleira juntas, senão a montagem dele para de novo.',
     alerta:true },
 
   { bloco:'apoio', quem:'Jonathan e Otávio', papel:'Direção', proj:'fabrica',
@@ -265,13 +268,14 @@ const FRENTES = [
 ];
 
 const AMARRAS = [
-  'O <b>carreto da Shelf</b> é a primeira demanda do dia da Karla: fechado o apoio na fábrica, Ronald e Bruno precisam sair.',
+  'O <b>carreto da Shelf</b> é a primeira demanda da Karla: fechado o apoio na fábrica, a dupla precisa sair.',
   'A <b>medida do espelho</b> sai <b>desenhada pela Bruna</b>, com o furo do projeto. Sem o desenho, a Karla não faz o pedido.',
-  'As <b>prateleiras do Leonardo</b> e a separação saem com o <b>César</b>, e ele alinha com o <b>Ronald antes</b> de a dupla sair.',
-  'O <b>checklist de separação</b> é pedido pelo Joelson e feito pela Karla — é ele que permite repassar as ferragens ao marceneiro.',
-  '<b>Fita de borda da Cristiane</b> e <b>rodízios dos gaveteiros</b>: conferidos logo após o carregamento, Joelson com a Karla.',
-  'A <b>rouparia da Nádia</b> só é cortada com <b>liberação dos projetistas</b>, e a medida depende da conferência da Bruna.',
+  'As <b>prateleiras do Leonardo</b> saem com o César, que alinha com o <b>Ronald antes</b> de a dupla sair.',
+  'O <b>checklist de separação</b> (Karla) é o que permite o Joelson repassar as ferragens ao marceneiro.',
+  '<b>Fita da Cristiane</b> e <b>rodízios dos gaveteiros</b>: conferidos logo após o carregamento, Joelson com a Karla.',
+  'A <b>rouparia da Nádia</b> só é cortada com <b>liberação dos projetistas</b>.',
   'O <b>Wallace</b> é o único reforço da Shelf, e só depois da Graciene. Vai de Uber.',
+  'Tudo do <b>Orlando vai para o Lennon</b>: portas de vidro, prateleiras e a montagem da Bruna. De Uber, e <b>só vale completo</b>.',
 ];
 
 const SINALIZADOS = [
