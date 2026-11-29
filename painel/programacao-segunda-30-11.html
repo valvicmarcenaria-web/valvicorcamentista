@@ -134,12 +134,12 @@
   .sinal .h{ margin-bottom:1.2mm }
   .sinal .tx{ font-size:9.2px; line-height:1.3 }
   .sinal .n{ width:4.4mm; height:4.4mm; font-size:8px }
-  th{ padding:.9mm 2mm; font-size:8.2px }
-  td{ height:2.7mm; padding:.15mm 1.6mm; font-size:8.8px }
-  td.quem{ font-size:10px } td.quem small{ font-size:8.4px }
-  .bx{ width:3.4mm; height:3.4mm }
-  .fecho{ margin-top:1.8mm } .kpi{ padding:1.4mm 2.2mm } .linhas{ padding:1.6mm 3mm }
-  .linhas .ln{ height:4.4mm }
+  th{ padding:.7mm 1.8mm; font-size:7.8px }
+  td{ height:2.2mm; padding:.1mm 1.4mm; font-size:8.3px; line-height:1.2 }
+  td.quem{ font-size:9.4px } td.quem small{ font-size:8px }
+  .bx{ width:3mm; height:3mm }
+  .fecho{ margin-top:1.4mm } .kpi{ padding:1.2mm 2mm } .linhas{ padding:1.4mm 2.6mm }
+  .linhas .ln{ height:4mm }
 </style>
 </head>
 <body>
@@ -162,22 +162,22 @@ const P = {
 
 /* ═══ a programação de quinta, 11 de setembro ═══ */
 const FRENTES = [
-  { bloco:'obra', quem:'Ronald e Bruno', papel:'Montagem · saem direto', proj:'shelf',
+  { bloco:'obra', quem:'Ronald e Bruno', papel:'Montagem', proj:'shelf',
     onde:'Obra · Shelf',
-    tarefas:['<b>Vão direto para a Shelf</b>, sem passar pelo descarregamento da Nádia',
+    tarefas:['<b>Bruno:</b> antes de sair, apoiar a <b>carga da Nádia</b> na fábrica',
+             '<b>Ronald:</b> antes de sair, <b>alinhamento com o César</b> sobre as demandas dele',
              'Montagem da Shelf',
-             'Reforço de <b>Wallace e Rafael</b> quando a Graciene fechar',
+             'Reforço do <b>Wallace</b>, que sobe de Uber depois da Graciene',
              '<b>Conferência de entrega</b> com a Bruna'],
-    nota:'O carreto virou a PRIMEIRA demanda do dia da Karla: como eles saem direto, sem agendamento a dupla fica parada desde cedo.',
+    nota:'O carreto é a primeira demanda do dia da Karla: assim que o apoio na fábrica fechar, a dupla precisa sair.',
     alerta:true },
 
-  { bloco:'obra', quem:'Joelson, Yan e Alex', papel:'Carga e descarga · 9h às 12h', proj:'nadia',
+  { bloco:'obra', quem:'Joelson, Yan, Alex e Jomar', papel:'Carga e descarga · 9h às 12h', proj:'nadia',
     onde:'Obra · Nádia',
-    tarefas:['<b>Alex</b> dá suporte na <b>carga e na descarga</b>',
-             'Descarregar o material, <b>das 9h às 12h</b>',
+    tarefas:['Carregar na fábrica e <b>descarregar na obra, das 9h às 12h</b>',
              '<b>Alocar as peças nos respectivos ambientes</b> — não concentrar tudo num cômodo só',
-             'Depois, <b>Joelson e Yan voltam para a fábrica</b>'],
-    nota:'Supervisão da Bruna no local, do início ao fim. Joelson e Yan vão de Uber.', alerta:true },
+             'Depois, <b>todos voltam para a fábrica</b>'],
+    nota:'Supervisão da Bruna no local, do início ao fim. Vão de Uber.', alerta:true },
 
   { bloco:'obra', quem:'Ramon e Davi', papel:'Instalação · saveiro', proj:'daniel',
     onde:'Obra · Daniel',
@@ -192,14 +192,14 @@ const FRENTES = [
     onde:'Obra · Graciene',
     tarefas:['Montagem na obra da Graciene',
              'Ao fechar: <b>César segue para o Leonardo</b>, concluir as pendências',
-             '<b>Wallace e Rafael</b> dão suporte na montagem da <b>Shelf</b>'],
+             'Ao fechar: <b>Wallace sobe de Uber para a Shelf</b> — é o único que vai dar suporte lá'],
     nota:'O César só sobe depois de entregar as prateleiras e a separação na fábrica.' },
 
   { bloco:'fabrica', quem:'César', papel:'Fábrica · antes de subir para a Graciene', proj:'leonardo',
     onde:'Fábrica · depois obra',
     tarefas:['Produzir as <b>duas prateleiras</b> do serviço do <b>Leonardo</b> — informação com o Ronald ou com a Lorrana',
              'Separar: <b>tapa-furo cinza cristal</b>, <b>guia-cabo branco</b> grande e pequeno, <b>uma fechadura de gaveta</b>',
-             '<b>Alinhar com o Ronald</b> sobre essas demandas',
+             '<b>Alinhar com o Ronald</b> sobre essas demandas, antes de ele sair para a Shelf',
              'Depois da Graciene: <b>ir ao Leonardo</b> e concluir as pendências',
              'Havendo tempo e necessidade: <b>suporte na Shelf</b>'],
     nota:'Tudo isso antes de subir. A prateleira é peça de obra do Leonardo — sai da fábrica com ele.',
@@ -216,15 +216,24 @@ const FRENTES = [
     nota:'Trabalhar junto com a Karla nas demandas de insumos: o que faltar hoje vira obra parada depois.',
     alerta:true },
 
+  { bloco:'fabrica', quem:'Jomar', papel:'Galpão, apoio e corte', proj:'interno',
+    onde:'Fábrica',
+    tarefas:['<b>Antes de tudo:</b> limpeza e <b>organização inicial da fábrica</b>',
+             'Apoio na <b>carga e descarga da Nádia</b>',
+             'Na volta: apoio ao <b>Joelson</b> na <b>separação e embalagem do ambiente</b> que vai para o <b>marceneiro parceiro</b>',
+             '<b>Continuidade da limpeza e organização do galpão</b>',
+             'Havendo tempo: <b>corte de garras</b>, conforme o padrão da empresa'],
+    nota:'' },
+
   { bloco:'fabrica', quem:'Yan', papel:'Marcenaria · depois da Nádia', proj:'anacarol',
     onde:'Fábrica',
     tarefas:['<b>Montagem dos gaveteiros</b> da Ana Carolina, quando o Joelson liberar',
              'Atender as <b>demais demandas direcionadas</b>'],
     nota:'As prateleiras do Leonardo saíram da sua lista: passaram para o César, que as leva na ida.' },
 
-  { bloco:'fabrica', quem:'Bruna', papel:'Gestão de projetos', proj:'interno',
+  { bloco:'apoio', quem:'Bruna', papel:'Gestão de projetos', proj:'interno',
     onde:'Fábrica e obra',
-    tarefas:['<b>Antes de sair:</b> demandar à Karla a <b>medida do espelho da Ana Carolina</b> — prioridade do dia',
+    tarefas:['<b>Antes de sair:</b> passar à Karla a <b>medida do espelho da Ana Carolina, desenhada</b> — atenção ao <b>furo previsto no projeto</b>',
              '<b>Antes de sair:</b> orientar o <b>Ramon</b> — a obra do Daniel é para concluir',
              '<b>Orientar todo o processo na Nádia</b>, in loco',
              'Preencher e <b>atualizar as etapas</b> de cada projeto em andamento',
@@ -232,23 +241,23 @@ const FRENTES = [
              '<b>Conferir a medida do armário da rouparia</b>, se ainda não foi resolvida',
              '<b>Alinhar a montagem do Orlando</b> com o marceneiro parceiro',
              '<b>Conferência de entrega na Shelf</b>'],
-    nota:'A medida do espelho sai antes de ela ir para a Nádia — é ela que destrava o pedido da Karla.',
+    nota:'O desenho do espelho é dela, não da Karla: sem o desenho com o furo, o pedido não sai.',
     alerta:true },
 
-  { bloco:'fabrica', quem:'Karla', papel:'Produção de manhã · administrativo à tarde', proj:'interno',
+  { bloco:'apoio', quem:'Karla', papel:'Produção de manhã · administrativo à tarde', proj:'interno',
     onde:'Fábrica',
     tarefas:['<b>Manhã dedicada a subsidiar o fluxo da produção</b> — o administrativo fica para a tarde',
              '<b>Agendar o carreto da Shelf</b> — primeira coisa do dia',
+             '<b>Pedido do espelho da Ana Carolina</b>, com o desenho que a Bruna entregar',
              'Montar o <b>checklist de separação de ferragens</b> pedido pelo Joelson',
              '<b>Insumos:</b> fita de borda da Cristiane e rodízios dos gaveteiros, junto com o Joelson',
-             '<b>Pedido do espelho da Ana Carolina</b>, sob orientação da Bruna',
              '<b>Portas da rouparia:</b> verificar as medidas e fazer o pedido — não havendo, alinhar com a Bruna',
              '<b>Ferragens da Nádia:</b> conferir e separar, com suporte dos projetistas',
              '<b>Mapeamento de possíveis ausências</b>'],
     nota:'Dar suporte aos Ubers. As demandas administrativas do dia ficam para o período da tarde.',
     alerta:true },
 
-  { bloco:'fabrica', quem:'Jonathan e Otávio', papel:'Direção', proj:'fabrica',
+  { bloco:'apoio', quem:'Jonathan e Otávio', papel:'Direção', proj:'fabrica',
     onde:'Nova fábrica',
     tarefas:['<b>Recebimento do maquinário</b> na nova fábrica',
              '<b>Suporte macro ao fluxo de trabalho</b> do dia'],
@@ -256,12 +265,13 @@ const FRENTES = [
 ];
 
 const AMARRAS = [
-  'O <b>carreto da Shelf</b> é a <b>primeira demanda do dia</b> da Karla: Ronald e Bruno saem direto para lá e ficam parados sem ele.',
-  'A <b>medida do espelho da Ana Carolina</b> sai da Bruna <b>antes</b> de ela ir para a Nádia — sem ela, a Karla não faz o pedido.',
-  'As <b>prateleiras do Leonardo</b> e a separação saem com o <b>César antes</b> de ele subir para a Graciene.',
+  'O <b>carreto da Shelf</b> é a primeira demanda do dia da Karla: fechado o apoio na fábrica, Ronald e Bruno precisam sair.',
+  'A <b>medida do espelho</b> sai <b>desenhada pela Bruna</b>, com o furo do projeto. Sem o desenho, a Karla não faz o pedido.',
+  'As <b>prateleiras do Leonardo</b> e a separação saem com o <b>César</b>, e ele alinha com o <b>Ronald antes</b> de a dupla sair.',
   'O <b>checklist de separação</b> é pedido pelo Joelson e feito pela Karla — é ele que permite repassar as ferragens ao marceneiro.',
   '<b>Fita de borda da Cristiane</b> e <b>rodízios dos gaveteiros</b>: conferidos logo após o carregamento, Joelson com a Karla.',
   'A <b>rouparia da Nádia</b> só é cortada com <b>liberação dos projetistas</b>, e a medida depende da conferência da Bruna.',
+  'O <b>Wallace</b> é o único reforço da Shelf, e só depois da Graciene. Vai de Uber.',
 ];
 
 const SINALIZADOS = [
@@ -296,10 +306,11 @@ const folha1 = `
 <section class="sheet">
   ${topo('Programação do Dia','Vargas Decor Ltda · marque cada tarefa ao concluir')}
   ${bloco('Obra','quatro frentes fora da fábrica','obra',4)}
-  ${bloco('Fábrica, coordenação e direção','o que acontece na casa e na nova fábrica','fabrica',3)}
+  ${bloco('Fábrica','o que acontece na casa durante e depois do descarregamento','fabrica',4)}
+  ${bloco('Coordenação e direção','gestão de projetos, apoio e a nova fábrica','apoio',3)}
   <div class="amarras">
     <div class="h">As amarras do dia — o que trava as outras frentes</div>
-    <div class="lista">${AMARRAS.map((a,i)=>`
+    <div class="lista" style="grid-template-columns:repeat(${AMARRAS.length},1fr)">${AMARRAS.map((a,i)=>`
       <div class="it"><span class="n">${i+1}</span><span class="tx">${a}</span></div>`).join('')}</div>
   </div>
   <div class="sinal">
