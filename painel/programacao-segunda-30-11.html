@@ -104,7 +104,7 @@
     padding:2.2mm 3.4mm; margin-top:2.4mm }
   .sinal .h{ font-size:9.4px; font-weight:700; letter-spacing:2px; text-transform:uppercase;
     color:var(--gold-dk); margin-bottom:1.6mm }
-  .sinal .lista{ display:grid; grid-template-columns:1fr 1fr; gap:3.5mm }
+  .sinal .lista{ display:grid; grid-template-columns:1fr 1fr; gap:3mm }
   .sinal .it{ display:flex; gap:2.5mm; align-items:flex-start }
   .sinal .n{ width:5mm; height:5mm; flex:0 0 auto; border-radius:50%; background:var(--gold-dk);
     color:#fff; font-size:8.5px; font-weight:700; display:flex; align-items:center; justify-content:center }
@@ -140,7 +140,7 @@
   .sinal .tx{ font-size:8.6px; line-height:1.26 }
   .sinal .n{ width:4.4mm; height:4.4mm; font-size:8px }
   th{ padding:.7mm 1.8mm; font-size:7.8px }
-  td{ height:2.2mm; padding:.1mm 1.4mm; font-size:8.3px; line-height:1.2 }
+  td{ height:2mm; padding:.08mm 1.3mm; font-size:8.1px; line-height:1.18 }
   td.quem{ font-size:9.4px } td.quem small{ font-size:8px }
   .bx{ width:3mm; height:3mm }
   .fecho{ margin-top:1.4mm } .kpi{ padding:1.2mm 2mm } .linhas{ padding:1.4mm 2.6mm }
@@ -243,6 +243,7 @@ const FRENTES = [
              '<b>Antes de sair:</b> orientar o <b>Ramon</b> — a obra do Daniel é para concluir',
              '<b>Orientar todo o processo na Nádia</b>, in loco',
              'Preencher e <b>atualizar as etapas</b> de cada projeto em andamento',
+             '<b>Mapeamento das demandas da semana:</b> levantar tudo que precisa de <b>montagem</b> e de <b>fabricação</b> — o levantamento é hoje',
              '<b>Alinhar as demandas com os projetistas</b>',
              '<b>Conferir a medida do armário da rouparia</b>, se ainda não foi resolvida',
              '<b>Alinhar a montagem do Orlando</b> com o <b>Lennon</b>, o marceneiro parceiro',
@@ -286,6 +287,7 @@ const AMARRAS = [
 const SINALIZADOS = [
   '<b>Pré-montagem:</b> exigir do profissional responsável a <b>instalação dos articuladores na fábrica</b>, e não na obra. (Bruna)',
   '<b>Obra da Ana Carolina:</b> mapear com o <b>Ronald</b> todas as questões pendentes e <b>alinhar com o Jonathan</b>. (Bruna)',
+  '<b>Alinhamento da semana com o Jonathan</b>, em cima do mapeamento levantado hoje — provavelmente na <b>terça</b>. O levantamento é que não pode esperar. (Bruna)',
 ];
 
 /* ═══ montagem ═══ */
@@ -329,7 +331,7 @@ const folha1 = `
   </div>
   <div class="sinal">
     <div class="h">Fica sinalizado — não é só de segunda</div>
-    <div class="lista">${SINALIZADOS.map((a,i)=>`
+    <div class="lista" style="grid-template-columns:repeat(${SINALIZADOS.length},1fr)">${SINALIZADOS.map((a,i)=>`
       <div class="it"><span class="n">${i+1}</span><span class="tx">${a}</span></div>`).join('')}</div>
   </div>
   <div class="pf"><span>Programação do Dia · Valvic Marcenaria — Vargas Decor Ltda</span>
