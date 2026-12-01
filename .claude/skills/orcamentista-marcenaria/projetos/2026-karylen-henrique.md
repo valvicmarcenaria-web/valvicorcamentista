@@ -783,25 +783,37 @@ Complexo 20).
 4. **Custo fixo mensal e DIAS DE PROJETO** — bloco *O LUCRO DO PROJETO* do Painel
 5. **Divergência da adega** (3D × detalhamento) — mensagem de WhatsApp já redigida, aguardando a arquiteta
 
-### ⭐ O PADRÃO VISUAL DA CASA — como as abas de ambiente têm de ficar
+### ⭐ O PADRÃO VISUAL DA CASA — o das PLANILHAS DE GESTÃO
 
-É o padrão da aba **00 Ambiente (modelo)**, e não se inventa outro
-[Jonathan, 01/12/2026]:
+⛔ O padrão é o da **N.GESTAO 1 · Gestão** (pasta `Valvic · Gestão` no Drive),
+não o da aba `00 Ambiente (modelo)` [Jonathan, 01/12/2026]. As cores foram
+tiradas por amostragem de pixel do PDF da própria N.GESTAO:
 
-- **linha 1**: faixa preta de B até K, texto branco em negrito 12
-- **linha 2**: fundo branco, cinza 8 — é a legenda da obra
-- **títulos de seção** (①..⑤): em **B**, negrito 10, **sem fundo**, com um filete
-  preto fino embaixo. ⛔ Não em A, e não em faixa colorida.
-- **linhas de cabeçalho de tabela** (MATERIAL / ITEM): cinza bem claro, negrito
-  cinza-escuro. ⛔ Nunca fundo escuro com letra branca.
-- **TOTAL DO ITEM** e **EMBALAGEM**: só negrito, sem fundo
-- **CUSTO DIRETO DO AMBIENTE**: negrito com um **filete âmbar em cima**
-- **amarelo é só célula que se DIGITA** — as QTD de frete e diária (regra 14)
-- **verde/vermelho pálido** só nas três células de conferência do ⑤
-- as regras de cabeçalho, total e item são **condicionais**: linha inserida no
-  meio de um bloco já entra formatada
+| elemento | cor |
+|---|---|
+| faixa de título (linha 1) e **cabeçalho de tabela** | **#0E2038** · navy escuro, texto branco em negrito |
+| **faixa de seção** | **#16314F** · navy um tom acima, texto branco em negrito 9 |
+| **linha de nota**, logo abaixo do título | **#F6EDD6** · creme, itálico 8 cinza-escuro |
+| **grade das tabelas** | **#D6DBE2** · filete fino nos quatro lados de cada célula |
+| **célula que se DIGITA** | **#FFF2CC** · amarelo (QTD de frete e diária, regra 14) |
+| sub-cabeçalho de item | **#DCE3EC** · azul-acinzentado claro, negrito |
 
-⛔ A primeira versão saiu com faixas azul-marinho, cabeçalhos escuros e fundos
-coloridos em todo bloco — o Jonathan rejeitou na hora. O padrão da casa é
-quase monocromático: filete no lugar de fundo, e cor só onde ela significa
-alguma coisa.
+A organização, igual à da gestão:
+
+1. **linha 1** — faixa navy de B a K: `VALVIC MARCENARIA` + o nome da aba
+2. **linha 2** — faixa creme com a legenda da obra
+3. **cada bloco** abre com uma **faixa de seção navy** de ponta a ponta
+4. **cabeçalho de tabela** navy com texto branco; dados em branco com grade
+5. **linha de total** (TOTAL DO ITEM, EMBALAGEM, CUSTO DIRETO, MC) em **navy
+   com texto branco**, igual à linha `Total` das planilhas de gestão
+6. **KPI em caixas** no topo do Painel: rótulo pequeno em cima, número grande
+   embaixo, cada um numa caixa de duas colunas
+7. **verde/vermelho pálido** só nas células de conferência
+8. tudo mora de **B a K**; a coluna A é só goteira
+
+As regras de cabeçalho, total e sub-item são **condicionais**: linha inserida
+no meio de um bloco já entra formatada.
+
+⛔ Duas versões foram rejeitadas antes desta: a primeira com faixas
+azul-marinho inventadas, a segunda copiando o `00 Ambiente (modelo)`. O que
+vale é o padrão das planilhas de gestão.
