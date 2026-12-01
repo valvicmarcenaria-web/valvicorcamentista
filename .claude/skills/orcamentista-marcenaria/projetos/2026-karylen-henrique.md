@@ -782,3 +782,26 @@ Complexo 20).
 3. **Báscula Blum HK-S a R$ 390** — estimativa minha, falta cotação
 4. **Custo fixo mensal e DIAS DE PROJETO** — bloco *O LUCRO DO PROJETO* do Painel
 5. **Divergência da adega** (3D × detalhamento) — mensagem de WhatsApp já redigida, aguardando a arquiteta
+
+### ⭐ O PADRÃO VISUAL DA CASA — como as abas de ambiente têm de ficar
+
+É o padrão da aba **00 Ambiente (modelo)**, e não se inventa outro
+[Jonathan, 01/12/2026]:
+
+- **linha 1**: faixa preta de B até K, texto branco em negrito 12
+- **linha 2**: fundo branco, cinza 8 — é a legenda da obra
+- **títulos de seção** (①..⑤): em **B**, negrito 10, **sem fundo**, com um filete
+  preto fino embaixo. ⛔ Não em A, e não em faixa colorida.
+- **linhas de cabeçalho de tabela** (MATERIAL / ITEM): cinza bem claro, negrito
+  cinza-escuro. ⛔ Nunca fundo escuro com letra branca.
+- **TOTAL DO ITEM** e **EMBALAGEM**: só negrito, sem fundo
+- **CUSTO DIRETO DO AMBIENTE**: negrito com um **filete âmbar em cima**
+- **amarelo é só célula que se DIGITA** — as QTD de frete e diária (regra 14)
+- **verde/vermelho pálido** só nas três células de conferência do ⑤
+- as regras de cabeçalho, total e item são **condicionais**: linha inserida no
+  meio de um bloco já entra formatada
+
+⛔ A primeira versão saiu com faixas azul-marinho, cabeçalhos escuros e fundos
+coloridos em todo bloco — o Jonathan rejeitou na hora. O padrão da casa é
+quase monocromático: filete no lugar de fundo, e cor só onde ela significa
+alguma coisa.
