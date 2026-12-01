@@ -147,13 +147,14 @@ const off=(t)=>`<div class="card off"><div class="p" style="color:#8b96a3">Sem f
   <div class="t" style="color:#6c7785">${t}</div></div>`;
 /* célula pode ser string (1 dia) ou {h:html, span:n} */
 const linha=(pes,fn,fr,cels,dias)=>{
-  let out='', i=0;
-  while(i<cels.length){
-    const c=cels[i], span=(c&&c.span)||1, html=(c&&c.h!==undefined)?c.h:(c||'');
-    out+=`<td class="${dias[i].fds?'fds':''}"${span>1?` colspan="${span}"`:''}>`+
+  let out='', dia=0;
+  for(const c of cels){
+    const span=(c&&c.span)||1, html=(c&&c.h!==undefined)?c.h:(c||'');
+    out+=`<td class="${dias[dia].fds?'fds':''}"${span>1?` colspan="${span}"`:''}>`+
          (html||'<div class="vazio"></div>')+'</td>';
-    i+=span;
+    dia+=span;
   }
+  if(dia!==dias.length) console.warn('LINHA '+pes+' cobre '+dia+' dias de '+dias.length);
   return `<tr><td class="pes"><div class="nm">${pes}</div><div class="fn">${fn}</div>
     ${fr?'<div class="fr">FREELANCER</div>':''}</td>${out}</tr>`;
 };
@@ -227,7 +228,7 @@ const L=[
 
  linha('Karla','Administrativo, compras e logística',0,[
    {h:card('rejane','<b>Compras para AMANHÃ:</b> pulsadores e fita de borda — a obra é na quarta, <b>a compra tem de sair hoje</b>')
-     +card('nadia','<b>Carreto da Nádia: agendar amanhã</b>, com <b>carregamento na quarta</b> — caminhão HR')
+     +card('nadia','<b>Carreto da Nádia — agendar para quarta-feira</b>, caminhão HR')
      +card('nadia','<b>Carreto da lavanderia 2 para o Lennon — prioridade</b>')
      +card('nadia','Compra do <b>puxador Firenze 7015</b> — importante, mas não segura a embalagem')
      +card('adm','Demandas administrativas<br>Montagem de pequena palestra'),span:4}],D),
