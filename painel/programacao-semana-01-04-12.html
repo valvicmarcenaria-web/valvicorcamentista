@@ -177,11 +177,10 @@ const L=[
    card('gisele','<b>Alinhar com o Jonathan o projeto novo</b>'),
    {h:card('nadia','Visita de acompanhamento da obra')
      +card('eliuton','Levar projetista para a <b>medição da obra</b>')
-     +card('gustavo','Suporte ao projeto: dúvidas técnicas e mapeamento de gargalos')
-     +card('adm','<b>Levantamento completo de ausências informacionais</b> de projeto — cores, materiais e afins'),span:2}],D),
+     +card('gustavo','Suporte ao projeto: dúvidas técnicas e mapeamento de gargalos<br><b>Levantamento completo de ausências informacionais</b> — cores, materiais e afins'),span:2}],D),
 
  linha('Ronald e Bruno','Obra · saveiro e mobi',0,[
-   card('fabrica','Deixar o <b>material elétrico</b> na fábrica nova')
+   card('fabrica','Deixar o <b>material elétrico</b> na fábrica nova, <b>às 8h</b>')
   +card('leonardo','Resolver com eficácia as demandas'),
    card('rejane','Reinstalar as <b>portas azuis laqueadas</b><br>Peça de acabamento da adega<br>Fita de borda e pulsadores do armário do banheiro — <b>sinalizar a compra para a Karla</b>'),
    card('cristiane','Reinstalação da <b>porta da cozinha</b><br>Alocação do gaveteiro<br><b>Medição para adequação do rack da sala</b> — alinhar com o Jonathan com antecedência'),
@@ -189,88 +188,62 @@ const L=[
 
  linha('Ramon','Montagem',0,[
    card('nadia','<b>Início da montagem do closet</b> — direto para a obra, às <b>8h</b>, com o Davi<br>Dúvida de projeto: pedir à Bruna o envio impresso ou digital<br>Atenção ao <b>ponto de LED dentro do armário</b>'),
-   {h:card('nadia','Continuidade da montagem do closet'),span:2},
-   card('nadia','<b>Início da montagem da cozinha</b>, com o César e o Davi')],D),
+   {h:card('nadia','Continuidade da montagem do closet, <b>com o Rafael</b>'),span:2},
+   card('nadia','<b>Início da montagem da cozinha</b>, com o César e o Wallace')],D),
 
  linha('Davi','Marcenaria júnior',0,[
    card('nadia','Montagem do closet na obra, com o Ramon'),
-   card('nadia','<b>Separar todas as ferragens</b> do projeto e apontar demandas de insumos<br><b>Início da montagem da cozinha</b>, na fábrica'),
-   card('nadia','Montagem da cozinha, na fábrica'),
-   card('nadia','<b>Início da montagem da cozinha na obra</b>, com o Ramon e o César')],D),
+   {h:card('nadia','<b>Na fábrica, atendendo as demandas da Nádia</b><br>Separar todas as ferragens do projeto e apontar demandas de insumos<br><b>Início da montagem da cozinha</b>, já na quarta'),span:3}],D),
 
  linha('César e Wallace','Fabricação e montagem',0,[
    card('nadia','<b>Concluir a fabricação da lavanderia 1</b><br>Embalar <b>mesmo sem o puxador</b> — mas passar antes pela <b>conferência da Bruna</b>'),
    {h:card('nadia','<b>Montagem da lavanderia 1</b>'),span:2},
-   card('nadia','<b>César:</b> início da montagem da cozinha, com o Ramon e o Davi')
-  +off('<b>Wallace:</b> sexta em aberto')],D),
+   card('nadia','<b>Cozinha da Nádia</b>, com o Ramon')],D),
 
  linha('Rafael','Logística e apoio · mobi',0,[
    card('adm','<b>Buscar peças no Sr. Paulo</b> — levar cobertas e <b>extremo cuidado</b><br><b>Vídeo detalhado ao Jonathan antes do carregamento</b>')
   +card('fabrica','Limpeza geral da fábrica<br>Acabamento das peças que saem da coladeira, sob orientação do Joelson<br>Apoio às demandas logísticas'),
-   {h:off('Quarta a sexta em aberto'),span:3}],D),
+   {h:card('nadia','Montagem do closet, <b>com o Ramon</b>'),span:2},
+   off('Sexta em aberto')],D),
 
  linha('Filipe e Alex','Produção · usinagens',0,[
    {h:card('fabrica','<b>Cortes gerais da produção</b>, sob direcionamento da Bruna<br><b>Filetagem somente quando o Joelson demandar</b><br><b>Antes de começar:</b> breve reunião de alinhamento com o Joelson'),span:4}],D),
 
  linha('Joelson','CNC e fabricação',0,[
    card('nadia','Fabricação e montagem do <b>painel de TV</b> — alinhar com o projetista'),
-   {h:card('nadia','Fabricação das <b>cristaleiras</b>'),span:2},
-   card('nadia','<b>Montagem do painel</b>')],D),
+   {h:card('nadia','Fabricação das <b>cristaleiras</b> — parte da cozinha'),span:2},
+   card('nadia','<b>Montagem do painel de TV da cozinha</b>')],D),
 
  linha('Yan','Marcenaria',0,[
    card('cristiane','Finalizar os <b>gaveteiros</b> — sob orientação do Joelson')
   +card('nadia','Montagem da <b>rouparia</b> — sob orientação do Lucas')
   +card('ana','Fabricação do <b>painel de espelho</b> — sob orientação do Jonathan'),
-   card('ana','Fabricar a <b>estrutura do rack</b> — corte manual, <b>ainda em definição</b><br>Fabricar o <b>complemento da lavanderia</b>')
-  +card('adm','Demandas direcionadas pelo Jonathan'),
+   card('ana','Fabricar a <b>estrutura do rack</b> — corte manual, <b>ainda em definição</b><br>Fabricar o <b>complemento da lavanderia</b>'),
    {h:off('Quinta e sexta em aberto'),span:2}],D),
 
  linha('Jomar','Fábrica',0,[
    {h:card('nadia','<b>Corte manual das sapateiras</b><br>Filetagem na coladeira<br>Montagem e instalação nos gaveteiros<br><b>Solicitar a conferência da Bruna</b>'),span:2},
-   {h:card('fabrica','Suporte ao <b>Davi</b> e ao <b>Joelson</b> nas montagens'),span:2}],D),
+   {h:card('nadia','Segue nas <b>demandas da Nádia</b>, em apoio ao Davi e ao Joelson'),span:2}],D),
 
  linha('Karla','Administrativo, compras e logística',0,[
-   {h:card('nadia','<b>Agendar o carreto da lavanderia 2 para o Lennon — prioridade</b>')
-     +card('nadia','Compra do <b>puxador Firenze 7015</b> — importante, mas <b>não segura a embalagem</b>')
-     +card('rejane','Compras das demandas da obra')
+   {h:card('rejane','<b>Compras para AMANHÃ:</b> pulsadores e fita de borda — a obra é na quarta, <b>a compra tem de sair hoje</b>')
+     +card('nadia','<b>Carreto da Nádia para amanhã, quarta — caminhão HR</b>')
+     +card('nadia','<b>Carreto da lavanderia 2 para o Lennon — prioridade</b>')
+     +card('nadia','Compra do <b>puxador Firenze 7015</b> — importante, mas não segura a embalagem')
      +card('adm','Demandas administrativas<br>Montagem de pequena palestra'),span:4}],D),
 ];
 const L1 = L.slice(0,6).join('');   /* Bruna, Ronald e Bruno, Ramon, Davi, Cesar e Wallace, Rafael */
 const L2 = L.slice(6).join('');     /* Filipe e Alex, Joelson, Yan, Jomar, Karla */
 
 const AV = [
- ['risco','A montagem das cristaleiras ficou sem dono','O Joelson sai da montagem e fica só no <b>painel</b>. A <b>fabricação</b> das cristaleiras é dele, na quarta e na quinta — mas <b>quem monta na sexta não está definido</b>.'],
- ['risco','O Ramon ficou sem dupla na quarta e na quinta','Com o Alex só nas usinagens, a <b>continuidade da montagem do closet</b> não tem segunda pessoa. O Davi está na fábrica nesses dois dias.'],
- ['risco','Seis diárias sem frente definida','Rafael de quarta a sexta, Yan na quinta e na sexta, Wallace na sexta. Diária sem dia definido não vira produção, vira custo.'],
+ ['risco','As compras da Rejane precisam sair hoje','Ronald e Bruno vão à obra da Rejane <b>amanhã</b> e precisam dos <b>pulsadores e da fita de borda</b> lá. Compra para amanhã significa <b>comprar hoje</b>.'],
+ ['risco','Três diárias sem frente definida','Rafael na sexta, Yan na quinta e na sexta. Diária sem dia definido não vira produção, vira custo.'],
  ['','O espelho da Ana Carolina passa por cinco mãos','Jonathan dá a medida &rarr; Bruna demanda &rarr; Karla compra &rarr; Yan fabrica na terça &rarr; Ronald e Bruno instalam na sexta. Atraso no começo cai inteiro na sexta.'],
- ['','A cozinha da Nádia depende da terça','Ela só desce para corte se a Bruna confirmar com o Lucas. O <b>Davi inicia a montagem já na quarta</b> — sem a confirmação de terça, a semana dele escorrega.'],
+ ['','A cozinha da Nádia depende da terça','Ela só desce para corte se a Bruna confirmar com o Lucas. O <b>Davi inicia a montagem já na quarta</b> — sem a confirmação de hoje, a semana dele escorrega.'],
 ];
 const avh = x => `<div class="aviso${x[0]?' '+x[0]:''}"><div class="h">${x[1]}</div><div class="c">${x[2]}</div></div>`;
 const AV1 = AV.slice(0,2).map(avh).join('');
 const AV2 = AV.slice(2).map(avh).join('');
-
-const PRONTO = [
- ['Projeto da cozinha da Nádia liberado para corte','Bruna, com o Lucas','Terça — o Davi monta na quarta'],
- ['Medidas das portas de vidro da rouparia','Bruna, com o Lucas','Terça, para o Yan montar'],
- ['Medidas do espelho da Ana Carolina','Jonathan &rarr; Bruna &rarr; Karla','Terça, para o Yan fabricar'],
- ['Conferência da lavanderia 1','Bruna','Antes da embalagem'],
- ['Puxador Firenze 7015','Compra da Karla','Importante — <b>não segura a embalagem</b>'],
- ['Carreto da lavanderia 2 para o Lennon','Karla','Prioridade da semana'],
- ['Projeto do rack da Ana Carolina','Bruna, com a arquiteta','Antes de quarta, para o Yan'],
- ['Aprovação do projeto da Larissa','Lorrana','Terça'],
- ['Vídeo das peças do Sr. Paulo','Rafael &rarr; Jonathan','Antes do carregamento, terça'],
- ['Compras da Rejane — fita de borda e pulsadores','Ronald e Bruno sinalizam &rarr; Karla','Quarta, na obra'],
- ['Alinhamento do Filipe e do Alex com o Joelson','Joelson','Antes de começar, terça'],
- ['Rack da sala da Cristiane — alinhar com o Jonathan','Ronald e Bruno','Antes de quinta'],
-];
-
-const DEC = [
- ['Quem monta as cristaleiras na sexta','Quinta'],
- ['Dupla do Ramon na quarta e na quinta','Terça'],
- ['Rafael: frente de quarta a sexta','Terça'],
- ['Yan: frente de quinta e sexta','Quarta'],
- ['Wallace: frente de sexta','Quinta'],
-];
 
 const topo=(tt,meta)=>`<div class="rh"><div><div class="kx">Programação da semana</div>
   <div class="tt">${tt}</div></div>
@@ -279,7 +252,7 @@ const topo=(tt,meta)=>`<div class="rh"><div><div class="kx">Programação da sem
 
 document.getElementById('app').innerHTML = `
 <section class="sheet">
-  ${topo('Gestão e obra · terça 1 a sexta 4 de dezembro','Folha 1 de 3 · frentes externas')}
+  ${topo('Gestão e obra · terça 1 a sexta 4 de dezembro','Folha 1 de 2 · frentes externas')}
   <div class="body">
     <table class="grade"><thead>${cabeca(D)}</thead><tbody>${L1}</tbody></table>
     ${legenda(['nadia','ana','cristiane','rejane','leonardo','jairo','larissa','gustavo','gisele','eliuton','fabrica','adm'])}
@@ -290,45 +263,13 @@ document.getElementById('app').innerHTML = `
 </section>
 
 <section class="sheet">
-  ${topo('Fábrica · terça 1 a sexta 4 de dezembro','Folha 2 de 3 · frentes na casa')}
+  ${topo('Fábrica · terça 1 a sexta 4 de dezembro','Folha 2 de 2 · frentes na casa')}
   <div class="body">
     <table class="grade"><thead>${cabeca(D)}</thead><tbody>${L2}</tbody></table>
     ${legenda(['nadia','ana','cristiane','rejane','fabrica','adm'])}
     <div class="avisos">${AV2}</div>
   </div>
   <div class="rf"><span>Programação da semana · fábrica</span>
-    <span>01 a 04 de dezembro de 2026</span></div>
-</section>
-
-<section class="sheet">
-  ${topo('O que trava a semana','Folha 3 de 3 · dependências e decisões')}
-  <div class="body">
-    <div class="cols">
-      <div class="col" style="flex:1.5">
-        <div class="box" style="flex:1"><div class="h">O que precisa estar pronto antes</div>
-          <div class="c" style="padding:2mm">
-            <table class="tb"><thead><tr><th>Item</th><th style="width:62mm">De onde vem</th>
-              <th style="width:48mm">Quando é exigido</th><th style="width:16mm">Pronto</th></tr></thead>
-              <tbody>${PRONTO.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td>
-                <td class="c"><b>${r[2]}</b></td><td class="c"><span class="cx2"></span></td></tr>`).join('')}</tbody></table>
-          </div></div>
-      </div>
-      <div class="col">
-        <div class="box"><div class="h">Decisões que faltam — e até quando</div>
-          <div class="c" style="padding:2mm">
-            <table class="tb"><thead><tr><th>Decisão</th><th style="width:26mm">Até</th>
-              <th style="width:16mm">OK</th></tr></thead>
-              <tbody>${DEC.map(d=>`<tr><td>${d[0]}</td><td class="c"><b>${d[1]}</b></td>
-                <td class="c"><span class="cx2"></span></td></tr>`).join('')}</tbody></table>
-          </div></div>
-        <div class="box" style="margin-top:4mm;flex:1"><div class="h">O que travou na semana — anotar e trazer para a próxima</div>
-          <div class="c" style="padding:3mm">
-            ${Array(9).fill('<div style="border-bottom:.3mm solid #dfdacd;height:7mm"></div>').join('')}
-          </div></div>
-      </div>
-    </div>
-  </div>
-  <div class="rf"><span>Dependências e decisões · preencher ao longo da semana</span>
     <span>01 a 04 de dezembro de 2026</span></div>
 </section>`;
 </script></body></html>
