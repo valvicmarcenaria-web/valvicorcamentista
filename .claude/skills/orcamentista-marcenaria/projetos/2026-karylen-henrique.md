@@ -724,3 +724,61 @@ bancada é pórtico de pedra, nós fazemos o que vai embaixo).
 > A segunda pesa: **Tauari é maciço de verdade** (é o piso da casa) e custa bem acima do MDF
 > melamínico. A prancha se contradiz sozinha — não é divergência com o 3D. **Perguntar.**
 
+
+---
+
+## ✅ FECHAMENTO DO LANÇAMENTO — 01/12/2026
+
+As **15 abas de ambiente** estão gravadas na planilha, com o Painel e a aba
+Preço e Comissões ligados nelas, e formatadas.
+
+| | |
+|---|---|
+| ambientes | **15** |
+| itens de móvel | **64** |
+| peças lançadas | **265** |
+| chapas de MDF | **153** |
+| **custo direto** | **R$ 196.373,14** |
+
+### A abertura do custo direto
+
+| linha | R$ | % |
+|---|---:|---:|
+| MDF — chapa | 74.126,70 | 37,7% |
+| fita e filetagem | 7.174,20 | 3,7% |
+| ferragem, terceiros e iluminação | 88.786,37 | 45,2% |
+| frete e diárias de terceiro | 9.030,00 | 4,6% |
+| corte, consumíveis e embalagem | 17.255,87 | 8,8% |
+
+### As conferências — todas em ZERO
+
+- **45 conferências das abas somadas = 0** (3 por aba: linha órfã, peça sem preço, custo direto)
+- **linhas com chave e R$ 0,00 em todo o projeto = 0** — nenhum buraco de preço restou
+- **custo direto do quadro ④ × Painel = 0**
+- **preço − custo − encargos − margem = 0**
+
+Duas conferências VIVAS ficaram no Painel (logo abaixo de *O QUE AINDA NÃO TEM
+PREÇO*), com fundo verde enquanto derem zero e vermelho assim que não derem.
+
+### O preço
+
+A cascata está com **nota fiscal 9%**, sem cartão, sem RT e sem vendedor →
+**base de 81,18%**. Cada ambiente leva a MC alvo **mais os pontos de
+complexidade ponderados pelo custo dos seus itens** (Médio 5, Difícil 10,
+Complexo 20).
+
+| MC alvo (D7) | preço de venda | MC média realizada |
+|---|---:|---:|
+| 35% (piso da casa) | R$ 535.924,96 | 44,5% |
+| 50% (como está hoje) | R$ 916.696,01 | 59,8% |
+
+> ⚠ **A MC alvo é ESCOLHA do Jonathan.** A planilha está em 50%, acima da
+> faixa ideal da casa (35 a 40%). Mudar a célula D7 move o preço inteiro.
+
+### O que ainda depende de decisão
+
+1. **MC alvo** — D7 da aba Preço e Comissões
+2. **Corrediça Blum Movento a R$ 400** — a Base da casa traz `Corrediça` a R$ 300 **por gaveta**; são ~120 gavetas no projeto
+3. **Báscula Blum HK-S a R$ 390** — estimativa minha, falta cotação
+4. **Custo fixo mensal e DIAS DE PROJETO** — bloco *O LUCRO DO PROJETO* do Painel
+5. **Divergência da adega** (3D × detalhamento) — mensagem de WhatsApp já redigida, aguardando a arquiteta

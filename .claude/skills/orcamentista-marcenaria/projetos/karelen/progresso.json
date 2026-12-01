@@ -1,23 +1,37 @@
 {
- "gravadas_ok": [
-  "01 Apoio",
-  "03 Banho social",
-  "08 Sala de jantar",
-  "10 Banho 01",
-  "13 Lavabo"
- ],
- "regravar": [
-  "12 Banho 02"
- ],
- "pendentes": [
-  "02 Área de serviço",
-  "04 Cozinha",
-  "05 Escritório",
-  "06 Quarto de hóspedes",
-  "07 Sala de estar",
-  "09 Suíte 01 (menina)",
-  "11 Suíte 02 (menino)",
-  "14 Suíte master",
-  "15 Banho da suíte master"
- ]
+  "projeto": "Residência Henrique e Karylen · Brisas da Pampulha",
+  "planilha": "1jp17ADCCQo4Rt2mIzI3Q9uMsB7ye8wseb9TlQ7ulVLs",
+  "situacao": "LANÇAMENTO COMPLETO — 15/15 abas gravadas, Painel e Preço e Comissões ligados, formatação aplicada",
+  "data": "2026-12-01",
+  "numeros": {
+    "ambientes": 15,
+    "itens": 64,
+    "pecas": 265,
+    "chapas": 153,
+    "custo_direto": 196373.14,
+    "base_do_modelo": 0.8118,
+    "mc_alvo_na_planilha": "ESCOLHA DO JONATHAN · célula D7 da aba Preço e Comissões",
+    "preco_a_mc_35": 535924.96,
+    "preco_a_mc_50": 916696.01
+  },
+  "abas": {
+    "300": "01 Apoio", "301": "02 Área de serviço", "302": "03 Banho social",
+    "303": "04 Cozinha", "304": "05 Escritório", "305": "06 Quarto de hóspedes",
+    "306": "07 Sala de estar", "307": "08 Sala de jantar", "308": "09 Suíte 01 (menina)",
+    "309": "10 Banho 01", "310": "11 Suíte 02 (menino)", "311": "12 Banho 02",
+    "312": "13 Lavabo", "313": "14 Suíte master", "314": "15 Banho da suíte master"
+  },
+  "conferencias": {
+    "45_conferencias_das_abas_somadas": 0,
+    "linhas_com_chave_e_preco_zero": 0,
+    "custo_direto_preco_x_painel": 0,
+    "preco_menos_custo_encargos_e_margem": 0
+  },
+  "decisoes_pendentes_do_jonathan": [
+    "MC alvo do projeto (D7 de Preço e Comissões) — está em 50%; piso da casa 35%, faixa ideal 35 a 40%",
+    "Corrediça Blum Movento a R$ 400 — a Base da casa traz Corrediça a R$ 300 por gaveta",
+    "Báscula Blum HK-S a R$ 390 — estimativa minha, falta cotação",
+    "Custo fixo mensal e DIAS DE PROJETO no bloco O LUCRO DO PROJETO do Painel",
+    "Divergência da adega (3D x detalhamento) — mensagem de WhatsApp já redigida, aguardando a arquiteta"
+  ]
 }
