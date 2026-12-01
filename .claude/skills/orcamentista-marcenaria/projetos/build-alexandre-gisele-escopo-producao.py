@@ -1,13 +1,10 @@
 # -*- coding: utf-8 -*-
-"""ALEXANDRE E GISELE — ESCOPO DE PRODUÇÃO (o escopo de venda sem valores)  [01/12/2026]
+"""ALEXANDRE E GISELE — ESCOPO DE PRODUÇÃO, EM UMA PÁGINA  [01/12/2026]
 
-⭐ [Jonathan, 01/12/2026] sobre o `Valvic_Escopo_Venda_Gisele.pdf`: "mantenha apenas informações
-   técnicas que influenciam a produção, sem valores".
-⭐ SAEM: preço, número do orçamento, pagamento, garantia, a troca de valor pela cor, o endereço de
-   cadastro e quem assina o contrato.
-⭐ FICAM: obra, projeto e pranchas, prazos de medição e de entrega, os pontos de atenção, os itens
-   com medida e ferragem, a estrutura, o que não fabricamos e o que falta definir.
-⭐ Documento INTERNO, para a gestão e a produção: leva medida e especificação, nunca preço.
+⭐ [Jonathan, 01/12/2026] 1ª rodada: "mantenha apenas informações técnicas que influenciam a produção, sem valores".
+⭐ [Jonathan, 01/12/2026] 2ª rodada — o que o documento TEM de ter, e só isso: "cliente, arquiteto, projeto,
+   linha, prazo, itens sem descrever minuciosamente, puxadores conforme projeto".
+⛔ Sem preço, pagamento, garantia, medidas detalhadas, ferragem peça a peça, fora do escopo ou lista a definir.
 """
 import pathlib, subprocess, os, re, html
 
@@ -15,67 +12,21 @@ P = pathlib.Path(__file__).resolve().parent
 E = lambda t: html.escape(str(t))
 
 CLIENTE = 'Alexandre e Gisele'
-OBRA = 'Alameda das Braúnas, 929 · Cond. Retiro do Chalé'
-PROJETO = 'Arq. Ionah Pinho · Bancada gourmet Rev. 01 (out/26) · Lavanderia Rev. 00 (nov/26)'
-LOCAL = 'Alexandre e Gisele · Reforma residência · Cond. Retiro do Chalé'
+ARQUITETO = 'Arq. Ionah Pinho'
+PROJETO = 'Bancada gourmet Rev. 01 (out/26) · Lavanderia Rev. 00 (nov/26)'
+PRANCHAS = 'MARCENARIA_ARM PISCINA 01 e 02 R01 · MARCENARIA_ARM LAVANDERIA R00'
+LINHA = 'Hettich'
+LOCAL = 'Alexandre e Gisele · Cond. Retiro do Chalé'
 RODAPE = 'ESCOPO DE PRODUÇÃO · RETIRO DO CHALÉ · ALEXANDRE E GISELE'
-ASSINATURA = '26/11/2026'
-
-LEITURA = ('Leia cruzando com as pranchas da Arq. Ionah Pinho (MARCENARIA_ARM PISCINA 01 e 02 R01; '
-           'MARCENARIA_ARM LAVANDERIA R00). <b>Onde esta lista divergir do projeto, não libere a produção:</b> '
-           'registre e devolva ao comercial. Alteração de projeto só vale por escrito.')
-ATENCAO = [
- ('Lavanderia toda em Frapê', 'Lavanderia inteira em <b>Frapê Matt, externo e interno</b>, definido com a cliente em '
-  '26/11. A chamada da prancha ainda diz Cafelatte — <b>vale o Frapê</b>.'),
- ('Entrega conjunta', 'A lavanderia é fabricada e instalada <b>junto com o gourmet, na mesma data</b>. Não separar as cargas.'),
- ('Pedra é de terceiro', 'Bancadas de granito Branco Siena (gourmet e tanques), meia parede e apoio vertical em pedra são '
-  'da marmoraria. Alinhar com ela a sequência: medição dos armários × instalação da pedra.'),
-]
+PRAZOS = [('Medição técnica', 'Até 7 dias corridos após a assinatura', 'Contrato assinado em 26/11/2026.'),
+          ('Entrega', '60 dias corridos da medição', 'Gourmet e lavanderia na mesma entrega.')]
 ITENS = [
- ('GOURMET', '01 · Armário em L sob a bancada gourmet', 'Ao lado da churrasqueira existente.', True),
- ('GOURMET', 'Medidas gerais', 'Em L: lado da meia parede 186 cm × 50 cm de profundidade; lado da cuba 165 cm × 60 cm. '
-  'Altura do móvel 65 cm + sóculo 10 cm (85 cm com a pedra). Tudo confere na medição.', False),
- ('GOURMET', 'Gaveteiro (corte aa)', 'Módulo de 80 cm: dois gavetões de 25 cm + uma gaveta de 15 cm, corrediça oculta '
-  'Hettich com amortecimento.', False),
- ('GOURMET', 'Canto do L', 'Portas de giro do canto com dobradiça 180° (módulo de 46 cm no corte aa e 25 + 50 cm no '
-  'corte bb), prateleira interna.', False),
- ('GOURMET', 'Gavetão superior', 'Gavetão no módulo de 60 cm junto à meia parede, com prateleira abaixo (prancha 02, '
-  'corte aa). Conferir interferência com o sifão da cuba.', False),
- ('GOURMET', 'Sob a cuba', 'Módulo de 90 cm: gaveta superior e porta basculante sob a cuba (32,5 + 32,5 cm). Recorte '
-  'para sifão e registro.', False),
- ('GOURMET', 'Acabamento', 'Frentes MDF Cafelatte Matt (Arauco); caixaria e interno Frapê Matt (Arauco). Puxador cava '
-  'com perfil de alumínio bronze em todas as frentes. Sóculo 10 cm.', False),
- ('LAVANDERIA', '02 · Armário sob a bancada da lavanderia', 'Fabricado e instalado junto com o gourmet.', True),
- ('LAVANDERIA', 'Medidas gerais', '166 cm × 60 cm (58 cm de caixa) · altura 68 cm + sóculo 10 cm (83 cm com a pedra). '
-  'Dois módulos de 80 cm.', False),
- ('LAVANDERIA', 'Portas e interno', 'Quatro portas de giro de 41,5 cm, dobradiça Hettich com amortecimento · prateleira '
-  'interna removível em cada módulo · passagem para o sifão dos dois tanques.', False),
- ('LAVANDERIA', 'Acabamento', 'Inteiro em MDF Frapê Matt (Arauco), externo e interno. Mesmo puxador cava com perfil '
-  'bronze do gourmet.', False),
+ ('GOURMET', 'Armário em L sob a bancada gourmet',
+  'Gaveteiro, portas de canto, gavetão e báscula sob a cuba · frentes Cafelatte Matt, caixaria e interno Frapê Matt (Arauco).'),
+ ('LAVANDERIA', 'Armário sob a bancada da lavanderia',
+  'Portas de giro com prateleira interna · todo em Frapê Matt (Arauco), externo e interno.'),
 ]
-FERRAGENS = ('<b>Linha Hettich</b> · corrediça oculta com amortecimento e extração total nos gavetões e gavetas · '
-             'dobradiça com amortecimento nas portas de giro · dobradiça 180° nas portas de canto do gourmet · '
-             'articulador para a báscula sob a cuba · puxador cava com perfil de alumínio bronze (modelo da prancha: '
-             'acaba a borda e fecha a lateral da frente).')
-ESTRUTURA = ('MDF Arauco · <b>Cafelatte Matt</b> nas frentes do gourmet · <b>Frapê Matt</b> em caixaria e interno do '
-             'gourmet e na lavanderia inteira (externo e interno) · caixaria 15 mm, fundos 6 mm, portas, frentes e '
-             'prateleiras com vão acima de 70 cm em 18 mm · fita de borda no padrão de cada face · sóculo 10 cm. '
-             '<b>Área molhada:</b> vedar bordas junto à cuba e aos tanques.')
-FORA = ('<b>Pedra:</b> bancadas de granito Branco Siena (gourmet e lavanderia), meia parede e apoio vertical da bancada — '
-        'marmoraria. <b>Metais e obra:</b> cuba, tanques, torneiras e metais, a churrasqueira existente, elétrica, '
-        'hidráulica, iluminação, gesso e pintura. <b>Eletrodomésticos:</b> máquina e secadora da lavanderia.')
-DEFINIR = [
- ('Cor da lavanderia', 'Definida: Frapê Matt externo e interno. Pedir à arquiteta a correção da chamada na prancha, '
-  'que ainda indica Cafelatte.', '26/11/2026'),
- ('Executivo de marcenaria', 'O executivo é da Valvic e precisa ser aprovado pela cliente e pela Arq. Ionah Pinho antes do corte.', None),
- ('Pedra × marcenaria', 'Combinar com a marmoraria se a pedra entra antes ou depois dos armários, e o apoio vertical da '
-  'bancada gourmet (em pedra) junto ao gaveteiro.', None),
- ('Hidráulica sob a cuba e tanques', 'Posição dos sifões, registros e esgoto na medição: define recortes do módulo da '
-  'báscula e das prateleiras da lavanderia.', None),
- ('Dobradiça 180° no canto', 'Confirmar o modelo Hettich e o giro livre das portas de canto com o gaveteiro e o gavetão ao lado.', None),
- ('Medidas que fecham na medição', 'Comprimentos dos dois lados do L, altura sob a pedra (prancha: 75 cm do piso à pedra no '
-  'gourmet; 78 cm na lavanderia), folga para a churrasqueira e vão entre paredes da lavanderia (166 cm).', None),
-]
+PUXADOR = 'Conforme projeto: puxador cava com perfil de alumínio bronze, em todas as frentes dos dois armários.'
 CSS = """
 @page{size:A4;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -151,82 +102,45 @@ tr.fim td.dt:not(.dd){font-weight:400}
 """
 
 CSS += """
-.lei{margin-top:2.6mm;border:1px solid var(--line);border-left:3px solid var(--gold);padding:2mm 3.4mm;font-size:7.2pt;color:var(--soft)}
-.lei b{color:var(--ink)}
-.att{margin-top:2.6mm;border:1.5px solid var(--gold);border-radius:3px;background:var(--paper);padding:2mm 3.4mm}
-.att .e{font-size:5.8pt;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:1.2mm}
-.att .l{display:grid;grid-template-columns:34mm 1fr;gap:3mm;padding:1.1mm 0;border-top:1px solid var(--line);font-size:7.2pt;color:var(--soft)}
-.att .l:first-of-type{border-top:none}
-.att .l b{color:var(--ink)}
-.prz{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm;margin-top:2.6mm}
-.prz>div{background:var(--navy);color:#fff;border-radius:3px;padding:2.4mm 4mm}
+.page{height:auto;min-height:297mm}
+.prz{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm;margin-top:2.8mm}
+.prz>div{background:var(--navy);color:#fff;border-radius:3px;padding:2.8mm 4.4mm}
 .prz .k{color:var(--gold-lt)}
-.prz .v{font-family:'Cormorant Garamond',Georgia,serif;font-size:15pt;font-weight:700;line-height:1.1;margin-top:.8mm}
-.prz .s{font-size:6.8pt;color:#D5D9E0;margin-top:.6mm}
-.page>.ft:last-child{margin-top:auto}
-tr.cab td{background:var(--cream)!important;font-weight:700}
+.prz .v{font-family:'Cormorant Garamond',Georgia,serif;font-size:17pt;font-weight:700;line-height:1.1;margin-top:.8mm}
+.prz .s{font-size:7pt;color:#D5D9E0;margin-top:.8mm}
+.pux{margin-top:2.4mm;border:1px solid var(--line);border-left:3px solid var(--gold);padding:2.6mm 3.6mm;font-size:8pt}
+.pux b{display:block;font-size:5.6pt;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:.8mm}
+td{font-size:7.8pt;padding:2.2mm 2.4mm}
+.ft{margin-top:auto}
 """
 BOX = '<span class="box"></span>'
-DATA_V = '___/___/______'
-itens = ''.join((f'<tr class="cab"><td class="amb">{E(a)}</td><td colspan="2">{E(i)} <span style="font-weight:400;color:var(--soft)">· {E(s)}</span></td>'
-                 f'<td class="ok">{BOX}</td></tr>') if cab else
-                (f'<tr><td class="amb">{E(a)}</td><td class="it">{E(i)}</td><td class="sp">{E(s)}</td>'
-                 f'<td class="ok">{BOX}</td></tr>') for a, i, s, cab in ITENS)
-att = ''.join(f'<div class="l"><b>{E(k)}</b><div>{d}</div></div>' for k, d in ATENCAO)
-defs = ''.join(f'<tr><td class="ok">{BOX}</td><td class="it">{E(k)}</td><td class="sp">{E(d)}</td>'
-               f'<td class="def">{E(q) if q else DATA_V}</td></tr>' for k, d, q in DEFINIR)
-n_amb = len({a for a, *_ in ITENS}); n_it = sum(1 for *_, c in ITENS if c)
-
-def cab(folha):
-    return (f'<div class="hd"><div class="lg">valvic<small>MARCENARIA</small></div>'
-            f'<div class="r"><div class="t">Escopo de Produção</div><div class="s">{E(LOCAL)} · folha {folha} de 2</div></div></div>')
-FT = f'<div class="ft"><span>Valvic Marcenaria · Vargas Decor LTDA</span><span>{E(RODAPE)}</span></div>'
-
+cards = [('Cliente', CLIENTE), ('Arquiteto', ARQUITETO), ('Projeto', PROJETO), ('Linha', LINHA)]
+cards = ''.join(f'<div><div class="k">{E(k)}</div><div class="v">{E(v)}</div></div>' for k, v in cards)
+prz = ''.join(f'<div><div class="k">{E(k)}</div><div class="v">{E(v)}</div><div class="s">{E(s)}</div></div>' for k, v, s in PRAZOS)
+itens = ''.join(f'<tr><td class="amb">{E(a)}</td><td class="it">{E(i)}</td><td class="sp">{E(s)}</td><td class="ok">{BOX}</td></tr>'
+                for a, i, s in ITENS)
 HTML = f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
 <title>Escopo de Produção · {E(CLIENTE)}</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
 <div class="page">
- {cab(1)}
- <div class="cards">
-  <div><div class="k">Cliente</div><div class="v">{E(CLIENTE)}</div></div>
-  <div><div class="k">Obra</div><div class="v">{E(OBRA)}</div></div>
-  <div><div class="k">Projeto</div><div class="v">{E(PROJETO)}</div></div>
-  <div><div class="k">Escopo</div><div class="v">{n_it} itens em {n_amb} ambientes · linha Hettich</div></div>
- </div>
- <div class="lei">{LEITURA}</div>
- <div class="att"><div class="e">Atenção · antes de cortar</div>{att}</div>
- <div class="prz">
-  <div><div class="k">Medição técnica</div><div class="v">Até 7 dias corridos após a assinatura</div>
-   <div class="s">Contrato assinado em {ASSINATURA}.</div></div>
-  <div><div class="k">Entrega geral</div><div class="v">60 dias corridos da medição</div>
-   <div class="s">Contados da medição — não da assinatura. Gourmet e lavanderia juntos.</div></div>
- </div>
- <div class="sec">1 · <b>Os {n_it} itens contratados</b>, ambiente por ambiente</div>
+ <div class="hd"><div class="lg">valvic<small>MARCENARIA</small></div>
+  <div class="r"><div class="t">Escopo de Produção</div><div class="s">{E(LOCAL)} · folha 1 de 1</div></div></div>
+ <div class="cards">{cards}</div>
+ <div class="bl" style="margin-top:2.4mm"><span class="h">Pranchas.</span> {E(PRANCHAS)}</div>
+ <div class="sec">Prazo</div>
+ <div class="prz">{prz}</div>
+ <div class="sec">Os {len(ITENS)} itens</div>
  <table><tr><th>Ambiente</th><th>Item</th><th>Especificação</th><th class="ok">OK</th></tr>{itens}</table>
- {FT}
-</div>
-<div class="page">
- {cab(2)}
- <div class="sec">2 · Ferragens, estrutura e o que não fabricamos</div>
- <div class="bl"><span class="h">Ferragens.</span> {FERRAGENS}</div>
- <div class="bl"><span class="h">Estrutura e chapas.</span> {ESTRUTURA}</div>
- <div class="bl"><span class="h">Não fabricamos.</span> {FORA}</div>
- <div class="sec">3 · A definir e a alinhar antes de liberar a produção</div>
- <table><tr><th class="ok">✓</th><th>O que</th><th>Condição</th><th>Definido em</th></tr>{defs}</table>
- <div class="sig">
-  <div><div class="h">Comercial</div><div class="d">Repassado em ___/___/______</div></div>
-  <div><div class="h">Gestão</div><div class="d">Recebido e conferido em ___/___/______</div></div>
-  <div><div class="h">Produção</div><div class="d">Liberado em ___/___/______</div></div>
- </div>
- {FT}
+ <div class="pux"><b>Puxadores</b>{E(PUXADOR)}</div>
+ <div class="ft"><span>Valvic Marcenaria · Vargas Decor LTDA</span><span>{E(RODAPE)}</span></div>
 </div>
 </body></html>"""
 
 # ── as travas ───────────────────────────────────────────────────────────
 _t = re.sub(r'<[^>]+>', ' ', HTML.split('<body>')[1])
-for _p in ('R$', 'Pagamento', 'Garantia', 'Orçamento 235', '8.300', '7.500', '4.150', 'Maestro', 'não assina', 'Alvim'):
-    assert _p not in _t, f'⛔ não é informação de produção: {_p}'
+for _p in ('R$', 'Pagamento', 'Garantia', 'Orçamento', 'Maestro', 'não assina', 'Alvim', ' cm', 'A definir', 'Fora do escopo'):
+    assert _p not in _t, f'⛔ fora do que o documento leva: {_p}'
 assert not [c for c in '⭐⛔⚠' if c in _t], '⛔ marcação interna'
 R = P / 'alexandre-gisele'
 OUT = R / 'escopo-producao-alexandre-gisele.html'
@@ -235,5 +149,5 @@ PDF = R / 'Valvic_Escopo_Producao_Gisele.pdf'
 subprocess.run(['node', str(P / 'render-pdf.js'), str(OUT), str(PDF)], check=True,
                env=dict(os.environ, NODE_PATH='/opt/node22/lib/node_modules'))
 npg = int(re.search(r'Pages:\s+(\d+)', subprocess.run(['pdfinfo', str(PDF)], capture_output=True, text=True).stdout).group(1))
-assert npg == 2, f'⛔ saiu com {npg} folhas'
-print(f'{PDF.name} · {npg} folhas · {n_it} itens · {len(DEFINIR)} pontos a definir')
+assert npg == 1, f'⛔ saiu com {npg} folhas'
+print(f'{PDF.name} · 1 folha · {len(ITENS)} itens')
