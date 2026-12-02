@@ -5,7 +5,7 @@
 #
 # ⭐ A REGRA QUE O JONATHAN CRAVOU: item que não leva ferragem tem de sair com
 #    o MESMO preço nas duas versões. Para isso, três coisas ficam CONGELADAS
-#    na versão Blum (a oficial) e valem igual para a Hettich:
+#    na versão Blum (a oficial) e valem igual para a Häfele:
 #      1. a MC do ambiente — a complexidade do móvel não muda com a marca
 #         da ferragem, então a MC ponderada NÃO é recalculada
 #      2. a fatia de frete de cada item — rateada pelo custo Blum
@@ -16,14 +16,14 @@
 #   tenta excluí-la procurando a palavra "ferragem" na coluna CHAVE, mas a
 #   chave é o nome do produto). É por isso que o fator aqui é (1 + CONS).
 #
-# Preços: Corrediça Blum Movento 400 -> Corrediça Hettich 150 · Corrediça
+# Preços: Corrediça Blum Movento 400 -> Corrediça Häfele 150 · Corrediça
 # Dobradiça Blum Clip Top 50
-# -> Hettich Sensys 35 (dados/materiais.json).
+# -> Häfele Sensys 35 (dados/materiais.json).
 #
 # ⛔ FICAM BLUM NAS DUAS VERSÕES, como na proposta de referência: o articulador
 #   AVENTOS (17 básculas), o pulsador TIP-ON (5 un) e a CORREDIÇA TOUCH das 8
 #   gavetas de abertura por toque. A casa não tem báscula nem corrediça
-#   push-to-open Hettich cotadas, e gaveta não leva pulsador (regra 2), então
+#   push-to-open Häfele cotadas, e gaveta não leva pulsador (regra 2), então
 #   não se inventa preço: o que muda entre os cenários é só a dobradiça e a
 #   corrediça comum de gaveta — igual ao que a referência promete ao cliente.
 import json
@@ -81,8 +81,8 @@ l,cd,pr,mg = rodar(0.40, False, False)
 print('custo R$ %.2f  | preço R$ %.2f  | margem R$ %.2f  | MC média %.2f%%' % (cd,pr,mg,100*mg/pr))
 print('a planilha diz: custo 200428,10 | preço 616317,83 | margem 299867,90 | MC 48,7%')
 print()
-for nome,(uc,ud) in [('HETTICH · corrediça 150 + touch 250 + dobradiça Sensys 35',(True,True)),
-                     ('HETTICH · só a corrediça (dobradiça Hettich a 50, igual à Blum)',(True,False))]:
+for nome,(uc,ud) in [('HÄFELE · corrediça 150 + touch 250 + dobradiça Sensys 35',(True,True)),
+                     ('HÄFELE · só a corrediça (dobradiça Häfele a 50, igual à Blum)',(True,False))]:
     for alvo in (0.40,):
         l,cd,pr,mg = rodar(alvo, uc, ud)
         print('%s | MC alvo %.0f%%' % (nome, 100*alvo))
@@ -93,7 +93,7 @@ print('BLUM · MC alvo 50%%\n   custo R$ %.2f | preço R$ %.2f | margem R$ %.2f 
 
 print()
 print('%-10s %-6s %14s %14s %14s %8s' % ('FERRAGEM','ALVO','CUSTO','PREÇO','MARGEM','MC REAL'))
-for nome,(uc,ud) in [('Hettich',(True,True)),('Blum',(False,False))]:
+for nome,(uc,ud) in [('Häfele',(True,True)),('Blum',(False,False))]:
     for alvo in (0.35,0.40,0.45,0.50):
         l,cd,pr,mg = rodar(alvo,uc,ud)
         print('%-10s %-6s %14s %14s %14s %7.1f%%' % (nome,'%.0f%%'%(100*alvo),
@@ -111,7 +111,7 @@ def achar(uc,ud,alvo_real):
         else: hi=m
     l,cd,pr,mg=rodar((lo+hi)/2,uc,ud)
     return (lo+hi)/2,cd,pr,mg
-for nome,(uc,ud),real in [('Hettich',(True,True),0.40),('Blum',(False,False),0.50)]:
+for nome,(uc,ud),real in [('Häfele',(True,True),0.40),('Blum',(False,False),0.50)]:
     d7,cd,pr,mg=achar(uc,ud,real)
     print('%-8s MC realizada %.0f%% -> D7 = %.2f%% | custo %s | preco %s | margem %s'%(
       nome,100*real,100*d7,('%0.2f'%cd).replace('.',','),('%0.2f'%pr).replace('.',','),('%0.2f'%mg).replace('.',',')))
@@ -135,7 +135,7 @@ for amb,(cd, itens) in A.items():
         ph = (c_het + fat)*(1+EMB)/(BASE-mc_h)
         linhas.append([amb, nome, p, mc_b, round(pb), round(ph), dl>0, c, c_het, mc_h])
 
-# ---- conferencia: com MC alvo DIFERENTE por cenario (Blum 45%, Hettich 40%), o item
+# ---- conferencia: com MC alvo DIFERENTE por cenario (Blum 45%, Häfele 40%), o item
 # sem ferragem NAO sai mais pelo mesmo valor — a diferenca passa a ser de margem, nao
 # de ferragem. A conferencia abaixo mede quanto dessa diferenca e so margem.
 semf = [l for l in linhas if not l[6]]
@@ -145,10 +145,10 @@ print('itens sem ferragem: %d · diferenca que vem SO da margem: R$ %s'
 tb = sum(l[4] for l in linhas); th = sum(l[5] for l in linhas)
 print()
 print('TOTAL BLUM   R$ %s   (planilha: 616.317,83)' % format(tb,',d').replace(',','.'))
-print('TOTAL HETTICH R$ %s' % format(th,',d').replace(',','.'))
+print('TOTAL HÄFELE R$ %s' % format(th,',d').replace(',','.'))
 print('diferenca    R$ %s   = %.1f%%' % (format(tb-th,',d').replace(',','.'), 100*(tb-th)/th))
 print()
-print('%-26s %-9s %6s %12s %12s %5s' % ('AMBIENTE','ITEM','MC','BLUM','HETTICH','FERR'))
+print('%-26s %-9s %6s %12s %12s %5s' % ('AMBIENTE','ITEM','MC','BLUM','HÄFELE','FERR'))
 amb_tot = {}
 for l in linhas:
     amb_tot.setdefault(l[0],[0,0])

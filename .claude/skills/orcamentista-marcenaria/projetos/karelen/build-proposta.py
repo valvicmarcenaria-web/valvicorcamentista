@@ -9,7 +9,7 @@ Títulos em serifa, corpo em sans, eyebrows em caixa alta com tracking largo.
 Nenhum dado daquele orçamento entra aqui — só o formato.
 
 ⭐ [Jonathan, 02/12/2026] Nesta proposta: DOIS AMBIENTES POR PÁGINA, MC alvo de
-45% no cenário Blum e 40% no Hettich, prazo de 150 dias, pagamento em cinco
+45% no cenário Blum e 40% no Häfele, prazo de 150 dias, pagamento em cinco
 parcelas de 20%, e aviso explícito de que o orçamento saiu dos DETALHAMENTOS
 EXECUTIVOS, não dos renders do 3D.
 
@@ -58,7 +58,7 @@ for a in ORDEM:
         raise SystemExit('⛔ %s: %d móveis no texto x %d no orçamento'
                          % (a, len(AMB[a]['itens']), len(porAmb[a])))
 TOT_B = sum(i['preco_blum'] for i in ITENS)
-TOT_H = sum(i['preco_hettich'] for i in ITENS)
+TOT_H = sum(i['preco_hafele'] for i in ITENS)
 DIF = TOT_B - TOT_H
 
 CSS = """
@@ -237,6 +237,28 @@ table{border-collapse:collapse;width:100%}
 .kpi .n{font-family:Georgia,serif;font-size:38px;line-height:1;color:var(--ink)}
 .kpi .l{font-size:7.5px;letter-spacing:.2em;color:var(--gold);font-weight:700;margin-top:6px;
         text-transform:uppercase}
+/* folha de produto: tres colunas com imagem */
+.prod{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9mm;margin-top:6mm}
+.prod .ims{display:flex;gap:3mm;height:43mm}
+.prod .ims div{flex:1;background-size:cover;background-position:center;position:relative}
+.prod .ims div span{position:absolute;right:5px;bottom:5px;color:#fff;font-size:7px;
+     letter-spacing:.1em;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.prod .cat{font-size:7.5px;letter-spacing:.22em;color:var(--gold);font-weight:700;
+     text-transform:uppercase;margin-top:4.5mm}
+.prod .nm{font-family:Georgia,serif;font-size:14px;margin:3px 0 3.5mm}
+.prod ul{list-style:none}
+.prod li{position:relative;padding:0 0 3mm 12px;font-size:8.2px;line-height:1.5;
+     color:var(--muted)}
+.prod li::before{content:"";position:absolute;left:0;top:6px;width:4px;height:4px;
+     border:1px solid var(--goldlt);border-radius:50%}
+.prod li b{color:var(--ink);font-weight:700}
+.faixa{background:var(--dark);color:#EDE7DC;padding:5.5mm 9mm;display:grid;
+     grid-template-columns:52mm 1fr;gap:9mm;align-items:start}
+.faixa .kn{font-family:Georgia,serif;font-size:27px;color:var(--goldlt);line-height:1}
+.faixa .kl{font-size:7.5px;letter-spacing:.2em;color:var(--goldlt);font-weight:700;
+     margin-top:6px;text-transform:uppercase}
+.faixa p{color:#CFC8BC;font-size:9px;line-height:1.6}
+.faixa b{color:#F6F1E7}
 .strip{position:absolute;left:0;right:0;bottom:0;display:grid;
        grid-template-columns:repeat(3,1fr);gap:6mm;height:40mm}
 .strip div{background-size:cover;background-position:center;position:relative}
@@ -264,7 +286,7 @@ P.append(page("""<div class="cover">
   <div class="grid">
    <div><div class="k">PROJETO</div><div class="v">%s</div></div>
    <div><div class="k">LOCAL</div><div class="v">%s</div></div>
-   <div><div class="k">CENÁRIOS</div><div class="v"><b>Blum</b> · Hettich</div></div>
+   <div><div class="k">CENÁRIOS</div><div class="v"><b>Blum</b> · Häfele</div></div>
    <div><div class="k">DATA</div><div class="v">%s</div></div>
   </div>
   <div class="tag">PROPOSTA DE MARCENARIA &nbsp;·&nbsp; VALVIC · VARGAS DECOR</div>
@@ -485,8 +507,9 @@ P.append(page(hero('pg43', 'A FERRAGEM', '42%') + """
    <p style="margin-top:5mm">A comparação entre os dois é série contra série, pelo mesmo tipo de
    ensaio: ciclos de abrir e fechar na dobradiça. Comparar marca com marca não diz nada, porque
    cada fabricante tem linha de entrada e linha de topo, e o ensaio muda muito de uma para a
-   outra. Nos dois cenários desta casa entram as séries de topo. E em nenhum dos dois o
-   articulador, o pulsador e a abertura por toque da gaveta mudam: os três são <b>Blum</b>.</p>
+   outra. Nos dois cenários desta casa entram as séries de topo de cada fabricante. E o conjunto
+   não é híbrido: <b>ou a casa inteira sai com ferragem de uma, ou sai com ferragem da outra</b> —
+   dobradiça, corrediça de gaveta e articulador de báscula, tudo junto.</p>
    <p style="margin-top:5mm">A Valvic articula todas as soluções do projeto, e a ferragem é uma
    delas. Ela não é item que vocês compram à parte: sai no mesmo contrato da marcenaria, já
    instalada e regulada, e a Valvic responde por ela. Nas folhas seguintes, cada cenário com o
@@ -495,131 +518,154 @@ P.append(page(hero('pg43', 'A FERRAGEM', '42%') + """
  </div>
 </div>""", n='15'))
 
-# 16 · cenário Blum ────────────────────────────────────────────────────────────
+# 16 · Blum · a folha de produto ───────────────────────────────────────────────
 P.append(page("""<div class="badge">O CENÁRIO RECOMENDADO</div>
 <div class="pad">
- <div class="eyebrow ln">O CENÁRIO QUE A VALVIC RECOMENDA</div>
- <h1 style="margin-top:8mm">Blum. É aqui que a Valvic não abre mão.</h1>
- <div style="display:grid;grid-template-columns:58mm 62mm 1fr;gap:9mm;margin-top:10mm">
-  <div class="kpi"><div class="n">30 anos</div><div class="l">DE GARANTIA · LINHA BLUM</div></div>
-  <div class="kpi"><div class="n">200.000</div><div class="l">CICLOS DE ENSAIO NA DOBRADIÇA</div>
-   <p style="font-size:9px;margin-top:8px">São vinte anos abrindo a mesma porta mais de vinte
-   vezes por dia. É o número que a Blum publica para os ensaios de durabilidade das suas
-   dobradiças: ensaio de laboratório, sobre amostra, e não promessa de prazo.</p></div>
-  <p class="lead">A ferragem é a parte do móvel que vocês vão acionar dezenas de vezes por dia e
-  nunca olhar. É nela que a Valvic não abre mão, justamente porque aqui a diferença não aparece
-  na foto — ela aparece no terceiro ano. A Blum é austríaca, familiar, e é a marca que o cliente
-  informado pede pelo nome. O que segue é o que ela tem atrás de si.</p>
- </div>
- <div class="cols3" style="margin-top:12mm">
-  <div><h2 style="font-size:14px">O que está atrás dos 200.000 ciclos</h2>
-   <p style="margin-top:7px">O ensaio é de tipo: a dobradiça vai ao laboratório e é aberta e
-   fechada até o número publicado, com a carga da folha. Não é garantia de prazo — é o que a peça
-   aguentou em bancada, medido e publicado.</p></div>
-  <div><h2 style="font-size:14px">Áustria, 1952, e ainda da família</h2>
-   <p style="margin-top:7px">Julius Blum era ferreiro. A casa segue familiar, fabrica a própria
-   ferragem e publica os próprios ensaios de durabilidade.</p></div>
-  <div><h2 style="font-size:14px">Reposição dentro do Brasil</h2>
-   <p style="margin-top:7px">A Blum tem empresa própria no país. Peça de reposição e assistência
-   técnica não dependem de importação a cada chamado.</p></div>
- </div>
- <div class="note" style="position:absolute;left:0;right:0;bottom:0">
-  <h4>NESTA CASA, O CENÁRIO BLUM SÃO</h4>
-  <p>94 dobradiças Clip Top com amortecimento · 76 gavetas em corrediça oculta Movento de extração
-  total · 8 gavetas em corrediça de abertura por toque · 17 básculas em articulador AVENTOS ·
-  5 pulsadores TIP-ON.</p>
- </div>
-</div>""", n='16'))
-
-# 17 · o que não entra na escolha ──────────────────────────────────────────────
-P.append(page("""<div class="pad">
- <div class="eyebrow ln">O QUE NÃO ENTRA NA ESCOLHA</div>
- <h1 style="margin-top:8mm;max-width:190mm">Nos dois cenários, articulador, pulsador e abertura
- por toque são Blum.</h1>
- <div class="cols2" style="margin-top:9mm">
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:9mm">
   <div>
-   <p class="lead">Esta é a parte que a casa não negocia. O articulador é o sistema de molas que
-   levanta a frente basculante e a segura onde vocês deixaram: é a peça que recebe o peso inteiro
-   da porta, todos os dias, com vocês embaixo dela. O pulsador é a abertura por toque da porta e
-   da báscula: leva a pancada do dedo e do joelho, dezenas de vezes por dia.</p>
-   <p style="margin-top:5mm">Na gaveta, quem abre ao toque é a própria corrediça, que já vem com
-   essa função — gaveta não leva pulsador. São as ferragens que o morador aciona com mais força e
-   mais vezes, e as que, quando falham, param o móvel inteiro. Por isso não entram na comparação:
-   nos dois cenários elas são Blum. O que muda de um cenário para o outro é só a dobradiça e a
-   corrediça comum de gaveta.</p>
+   <div class="eyebrow ln">O CENÁRIO QUE A VALVIC RECOMENDA</div>
+   <h1 style="margin-top:6mm;font-size:30px"><b style="font-weight:700">Blum</b>. É aqui que a
+   Valvic não abre mão.</h1>
   </div>
-  <div class="cols3">
-   <div><div class="eyebrow">ARTICULADOR</div>
-    <h2 style="font-size:14px;margin-top:8px">AVENTOS · Blum</h2>
-    <p style="margin-top:7px">Sistema de molas. A frente sobe e para onde você deixou.
-    Dimensionado pela altura e pelo peso de cada folha, pela tabela do fabricante.</p>
-    <p style="margin-top:7px;color:#9C7A3C;font-weight:700;font-size:9px">17 básculas</p></div>
-   <div><div class="eyebrow">PULSADOR</div>
-    <h2 style="font-size:14px;margin-top:8px">TIP-ON · Blum</h2>
-    <p style="margin-top:7px">Abertura por toque, cem por cento mecânica. Sem motor, sem cabo e
-    sem nada para ligar na tomada.</p>
-    <p style="margin-top:7px;color:#9C7A3C;font-weight:700;font-size:9px">5 frentes</p></div>
-   <div><div class="eyebrow">ABERTURA POR TOQUE NA GAVETA</div>
-    <h2 style="font-size:14px;margin-top:8px">Corrediça Blum</h2>
-    <p style="margin-top:7px">A função vem dentro da própria corrediça. É o que o detalhamento
-    pede nas escrivaninhas das duas suítes.</p>
-    <p style="margin-top:7px;color:#9C7A3C;font-weight:700;font-size:9px">8 gavetas</p></div>
+  <p class="lead" style="padding-top:10mm">Cada porta, cada gaveta e cada frente basculante desta
+  casa se move sobre uma destas peças. Neste cenário, <b>todas são Blum</b> — a austríaca,
+  familiar desde 1952, que fabrica a própria ferragem e publica os próprios ensaios de
+  durabilidade.</p>
+ </div>
+ <div class="faixa" style="margin-top:7mm">
+  <div><div class="kn">30 anos</div><div class="kl">DE GARANTIA · LINHA BLUM</div></div>
+  <p><b>200.000 ciclos de ensaio na dobradiça.</b> São vinte anos abrindo a mesma porta mais de
+  vinte vezes por dia. É o número que a Blum publica para os ensaios de durabilidade das suas
+  dobradiças: ensaio de laboratório, sobre amostra, e não promessa de prazo. A Blum tem empresa
+  própria no Brasil, em Embu das Artes — peça de reposição e assistência técnica não dependem de
+  importação a cada chamado, e é isso que faz uma garantia de trinta anos ser sustentável.</p>
+ </div>
+ <div class="prod">
+  <div>
+   <div class="ims"><div style="background-image:url('%s')"></div></div>
+   <div class="cat">DOBRADIÇA</div><div class="nm">Blum Clip Top Blumotion</div>
+   <ul>
+    <li><b>Amortecimento dentro do corpo</b> da dobradiça: a porta faz o fim do curso devagar, não
+    bate, e não tem amortecedor avulso aparecendo quando você abre.</li>
+    <li><b>Clip de encaixe</b>: a porta sai e volta no calço com a mão, sem ferramenta.</li>
+    <li>Regulagem nos três eixos, que permite realinhar a frente anos depois sem desmontar nada.</li>
+    <li><b>200.000 ciclos</b> de abrir e fechar em ensaio de laboratório.</li>
+   </ul>
+  </div>
+  <div>
+   <div class="ims"><div style="background-image:url('%s')"></div></div>
+   <div class="cat">CORREDIÇA DE GAVETA</div><div class="nm">Blum Movento com Blumotion</div>
+   <ul>
+    <li><b>Oculta sob a gaveta</b>: a lateral fica limpa, sem trilho de metal à vista.</li>
+    <li>Extração total: a gaveta sai inteira e mostra o fundo.</li>
+    <li><b>Curso mais macio e maior capacidade de carga</b> — é o que se sente num gavetão cheio,
+    que é onde ferragem fraca aparece primeiro.</li>
+    <li>Nas escrivaninhas das duas suítes, a mesma corrediça com <b>abertura por toque</b>: a
+    gaveta abre com um empurrão, sem puxador à vista.</li>
+   </ul>
+  </div>
+  <div>
+   <div class="ims"><div style="background-image:url('%s')"></div></div>
+   <div class="cat">ARTICULADOR E PULSADOR</div><div class="nm">Blum AVENTOS e TIP-ON</div>
+   <ul>
+    <li><b>AVENTOS</b>: a frente inteira sobe e fica onde você deixou. É a peça que recebe o peso
+    da porta todos os dias, com vocês embaixo dela. Dimensionada pela altura e pelo peso de cada
+    folha, pela tabela do fabricante.</li>
+    <li><b>TIP-ON</b>: abertura por toque cem por cento mecânica. Sem motor, sem bateria e sem
+    nada para ligar na tomada.</li>
+    <li>Nesta casa são <b>17 básculas</b> e <b>5 frentes</b> no toque.</li>
+   </ul>
   </div>
  </div>
- <div class="note" style="position:absolute;left:0;right:0;bottom:0">
-  <h4>O QUE MUDA ENTRE OS CENÁRIOS</h4>
-  <p>Dobradiça e corrediça comum de gaveta. O projeto executivo, a fábrica, a equipe, a arquiteta
-  responsável, o prazo e o escopo de cada ambiente são os mesmos nos dois — são duas linhas do
-  mesmo projeto, com garantia e condição comercial próprias.</p>
+ <div class="note" style="margin-top:6mm">
+  <p>As imagens desta folha são renders dos ambientes desta casa, para mostrar onde cada ferragem
+  trabalha. Ferragem Blum não entra num projeto por acidente: ela entra por decisão de quem monta o
+  móvel. Quando uma marcenaria especifica <b>Blum</b> sem o cliente exigir, está dizendo onde
+  escolheu não abrir mão.</p>
  </div>
-</div>""", n='17'))
+</div>""" % (b64('pg34'), b64('pg12'), b64('pg17')), n='16'))
 
-# 18 · cenário Hettich ─────────────────────────────────────────────────────────
+# 17 · Häfele · a folha de produto ─────────────────────────────────────────────
 P.append(page("""<div class="pad">
- <div class="eyebrow ln">O SEGUNDO CENÁRIO — REFERÊNCIA EUROPEIA</div>
- <h1 style="margin-top:8mm">Hettich. Alemã, de 1888, e sem meio-termo.</h1>
- <div style="display:grid;grid-template-columns:58mm 62mm 1fr;gap:9mm;margin-top:10mm">
-  <div class="kpi"><div class="n">10 anos</div><div class="l">DE GARANTIA · LINHA HETTICH</div></div>
-  <div class="kpi"><div class="n">80.000</div><div class="l">CICLOS DE ENSAIO NA DOBRADIÇA</div>
-   <p style="font-size:9px;margin-top:8px">Vem de relatório de ensaio da própria Hettich, pela
-   DIN EN 15570 / ISO 4769, nível 3 — o nível mais alto da norma europeia. São menos ciclos que no
-   outro cenário, e é o mesmo tipo de ensaio: por isso a comparação entre os dois é justa.</p></div>
-  <p class="lead">A Hettich é a outra casa europeia de referência: carga declarada por norma,
-  amortecimento dentro da própria peça, montagem e regulagem sem ferramenta. É ferragem que a
-  Valvic especifica sem ressalva técnica e assina do mesmo jeito. O que muda neste cenário é a
-  dobradiça e a corrediça comum de gaveta — articulador, pulsador e abertura por toque continuam
-  Blum, também aqui.</p>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:9mm">
+  <div>
+   <div class="eyebrow ln">O SEGUNDO CENÁRIO — REFERÊNCIA EUROPEIA</div>
+   <h1 style="margin-top:6mm;font-size:30px"><b style="font-weight:700">Häfele</b>. Alemã, de 1923,
+   e sem meio-termo.</h1>
+  </div>
+  <p class="lead" style="padding-top:10mm">Neste cenário o conjunto inteiro muda de casa:
+  <b>dobradiça, corrediça de gaveta e articulador de báscula são Häfele</b>. É ferragem que a
+  Valvic especifica sem ressalva técnica e assina do mesmo jeito — com o prazo de garantia que
+  essa linha sustenta.</p>
  </div>
- <div class="cols3" style="margin-top:12mm">
-  <div><h2 style="font-size:14px">Alemã, familiar, desde 1888</h2>
-   <p style="margin-top:7px">Fundada em Herford. Segue familiar e fabrica a própria ferragem, com
-   ensaio publicado por norma europeia.</p></div>
-  <div><h2 style="font-size:14px">Sensys: a dobradiça</h2>
-   <p style="margin-top:7px">Amortecimento integrado ao corpo da dobradiça, sem peça aplicada, e
-   regulagem nos três eixos sem ferramenta.</p></div>
-  <div><h2 style="font-size:14px">Quadro e Actro: as corrediças</h2>
-   <p style="margin-top:7px">Corrediça oculta de extração total, com carga declarada por norma e
-   amortecimento no próprio perfil.</p></div>
+ <div style="display:grid;grid-template-columns:52mm 1fr;gap:9mm;margin-top:7mm;
+      border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:6mm 0">
+  <div class="kpi"><div class="n" style="font-size:30px">10 anos</div>
+   <div class="l">DE GARANTIA · LINHA HÄFELE</div></div>
+  <p>A Häfele é alemã, de Nagold, e fornece ferragem de móvel no mundo inteiro desde 1923. As
+  linhas que entram neste cenário são as de topo do catálogo dela, com <b>amortecimento dentro da
+  própria peça</b>, carga declarada por norma e montagem e regulagem sem ferramenta. O ensaio de
+  durabilidade da dobradiça segue a norma europeia <b>EN 15570</b> — a mesma família de ensaio do
+  outro cenário, o que torna a comparação justa. <b>Obs.:</b> o número de ciclos da linha exata que a Valvic
+  compra sai da ficha técnica do fabricante e será anexado ao contrato; por isso ele não está
+  cravado nesta folha.</p>
  </div>
- <div class="note" style="position:absolute;left:0;right:0;bottom:0">
-  <h4>NESTA CASA, O CENÁRIO HETTICH SÃO</h4>
-  <p>94 dobradiças Sensys com amortecimento · 76 gavetas em corrediça oculta Hettich de extração
-  total · e, sem mudança, as 8 gavetas de abertura por toque, as 17 básculas em articulador
-  AVENTOS e os 5 pulsadores TIP-ON, todos Blum.</p>
+ <div class="prod">
+  <div>
+   <div class="ims"><div style="background-image:url('%s')"></div></div>
+   <div class="cat">A FERRAGEM POR DENTRO</div><div class="nm">Häfele Metalla e Matrix</div>
+   <ul>
+    <li>A <b>dobradiça Metalla</b> tem o amortecimento integrado ao corpo, sem peça aplicada, e
+    regulagem nos três eixos sem ferramenta.</li>
+    <li>A <b>corrediça Matrix</b> corre por baixo da caixa da gaveta: montada, não se vê ferragem
+    nenhuma, só a madeira.</li>
+    <li>Caneco de 35 mm, o padrão da marcenaria — a mesma furação de sempre, sem adaptação.</li>
+   </ul>
+  </div>
+  <div>
+   <div class="ims"><div style="background-image:url('%s')"></div>
+    <div style="background-image:url('%s')"></div></div>
+   <div class="cat">SISTEMA DE GAVETA</div><div class="nm">Häfele Matrix Box</div>
+   <ul>
+    <li><b>Lateral fina de aço</b> e extração total: a gaveta sai inteira, mostra o fundo e abre
+    mais espaço útil dentro da mesma caixa.</li>
+    <li>Fechamento amortecido no fim do curso, silencioso e sem bater.</li>
+    <li>Aceita <b>organizador interno</b> na mesma linha — divisória de talher, de tempero e de
+    panela, como nas imagens.</li>
+   </ul>
+  </div>
+  <div>
+   <div class="ims"><div style="background-image:url('%s')"></div></div>
+   <div class="cat">ARTICULADOR DE BÁSCULA</div><div class="nm">Häfele Free Flap</div>
+   <ul>
+    <li>A frente sobe e <b>para onde você deixou</b>, sem cair e sem voltar sozinha.</li>
+    <li>Ajuste de força na própria peça, pela altura e pelo peso da folha.</li>
+    <li><b>Neste cenário o articulador também é Häfele</b> — o conjunto não é híbrido: ou é tudo
+    de uma casa, ou é tudo da outra.</li>
+   </ul>
+  </div>
  </div>
-</div>""", n='18'))
+ <div class="note" style="margin-top:6mm">
+  <p>As imagens desta folha são do catálogo da própria <b>Häfele</b>. É um cenário honesto:
+  ferragem europeia séria, a mesma mão de obra, a mesma arquiteta dedicada, a mesma fábrica. A
+  diferença entre ele e o cenário <b>Blum</b> está na margem de ensaio que cada dobradiça tem
+  atrás de si, e no prazo de garantia que cada uma sustenta. A Valvic assina os dois.</p>
+ </div>
+</div>""" % (b64('ferragem/hafele3'), b64('ferragem/hafele1'), b64('ferragem/hafele2'),
+             b64('ferragem/hafele4')), n='17'))
 
-# 19 · a garantia ──────────────────────────────────────────────────────────────
+
+# 18 · a garantia ──────────────────────────────────────────────────────────────
 P.append(page("""<div class="pad">
  <div class="eyebrow ln">A GARANTIA</div>
  <h1 style="margin-top:8mm">A garantia que vale aqui é a nossa.</h1>
  <p class="lead" style="margin-top:7mm;max-width:215mm">A Valvic dá garantia sobre a marcenaria, e
  o prazo acompanha a ferragem de movimento do projeto: trinta anos no cenário Blum, dez no cenário
- Hettich. Quem responde é a casa que desenhou, produziu e instalou o móvel. Vocês não falam com
+ Häfele. Quem responde é a casa que desenhou, produziu e instalou o móvel. Vocês não falam com
  fabricante nenhum — abrem um chamado com a Valvic, e a Valvic responde.</p>
  <div style="display:grid;grid-template-columns:48mm 48mm 1fr;gap:10mm;margin-top:13mm">
   <div class="kpi"><div class="n">30</div><div class="l">ANOS · CENÁRIO BLUM</div></div>
-  <div class="kpi"><div class="n">10</div><div class="l">ANOS · CENÁRIO HETTICH</div></div>
+  <div class="kpi"><div class="n">10</div><div class="l">ANOS · CENÁRIO HÄFELE</div></div>
   <div>
    <div class="eyebrow">O TERMO · O QUE ESTÁ ESCRITO</div>
    <p style="margin-top:9px">A garantia cobre defeito de fabricação e de montagem da marcenaria:
@@ -637,9 +683,9 @@ P.append(page("""<div class="pad">
   dia da entrega. A caixa, a chapa e a usinagem são as mesmas nos dois cenários; o que muda é
   quantos anos a porta continua fechando sozinha e a gaveta correndo macia.</p>
  </div>
-</div>""", n='19'))
+</div>""", n='18'))
 
-# 20 e 21 · investimento por cenário ───────────────────────────────────────────
+# 19 e 20 · investimento por cenário ───────────────────────────────────────────
 TIRAHTML = ''.join('<div style="background-image:url(\'%s\')"><span>%s</span></div>'
                    % (b64(i), t) for i, t in TIRA)
 
@@ -678,19 +724,20 @@ P.append(folha_investimento(
     'preco_blum', 'O investimento, ambiente a ambiente.',
     'INVESTIMENTO · CENÁRIO BLUM', '<div class="badge">O CENÁRIO RECOMENDADO</div>',
     'Trinta anos sobre a marcenaria, contra defeito de fabricação e de montagem. '
-    'Instalação e regulagem, 2 anos.', TOT_B, '20'))
+    'Instalação e regulagem, 2 anos.', TOT_B, '19'))
 P.append(folha_investimento(
-    'preco_hettich', 'O segundo cenário, ambiente a ambiente.',
-    'INVESTIMENTO · CENÁRIO HETTICH', '',
+    'preco_hafele', 'O segundo cenário, ambiente a ambiente.',
+    'INVESTIMENTO · CENÁRIO HÄFELE', '',
     'Dez anos sobre a marcenaria, contra defeito de fabricação e de montagem. '
-    'Instalação e regulagem, 2 anos.', TOT_H, '21'))
+    'Instalação e regulagem, 2 anos.', TOT_H, '20'))
 
-# 22 · a decisão ───────────────────────────────────────────────────────────────
+# 21 · a decisão ───────────────────────────────────────────────────────────────
 linhas_cmp = [
     ('Garantia sobre a marcenaria', '30 anos', '10 anos', True),
-    ('Ciclos de ensaio na dobradiça', '200.000', '80.000', False),
-    ('Articulador, pulsador e abertura por toque', 'Blum', 'Blum', False),
-    ('Dobradiça e corrediça de gaveta', 'Blum', 'Hettich', False),
+    ('Ciclos de ensaio na dobradiça', '200.000', 'ficha técnica', False),
+    ('Dobradiça', 'Clip Top', 'Metalla', False),
+    ('Corrediça de gaveta', 'Movento', 'Matrix', False),
+    ('Articulador de báscula', 'AVENTOS', 'Free Flap', False),
     ('Escopo, projeto executivo, fábrica e equipe', 'Os mesmos', 'Os mesmos', False),
     ('Prazo de execução', PRAZO, PRAZO, False),
 ]
@@ -704,7 +751,7 @@ P.append(page("""<div class="badge">O CENÁRIO RECOMENDADO</div>
  <table class="cmp" style="margin-top:9mm">
   <tr><th style="text-align:left;border-bottom:1px solid #1C1916"></th>
       <th style="background:var(--cream);border-bottom:1px solid #1C1916">CENÁRIO BLUM</th>
-      <th style="border-bottom:1px solid #1C1916">CENÁRIO HETTICH</th></tr>
+      <th style="border-bottom:1px solid #1C1916">CENÁRIO HÄFELE</th></tr>
   %s
   <tr><td class="k" style="border-bottom:0;padding-top:14px"><span class="eyebrow"
       style="color:#8E8A82">INVESTIMENTO</span></td>
@@ -713,14 +760,15 @@ P.append(page("""<div class="badge">O CENÁRIO RECOMENDADO</div>
  <div class="note" style="margin-top:10mm">
   <h4>A RECOMENDAÇÃO DA CASA</h4>
   <p>São duas linhas do mesmo projeto. O escopo é idêntico nas duas, ambiente por ambiente, móvel
-  por móvel, e o que muda na peça é a dobradiça e a corrediça de gaveta — as duas que vocês vão
-  acionar dezenas de vezes por dia durante vinte anos e nunca vão olhar. O que muda no preço é
-  isso e a condição comercial de cada linha, que acompanha a garantia: trinta anos contra dez.
-  A Valvic assina as duas; recomenda a primeira.</p>
+  por móvel: mesmo desenho, mesmo padrão de MDF, mesma usinagem, mesma fábrica, mesma equipe e a
+  mesma arquiteta responsável. O que muda é o <b>conjunto de ferragem de movimento inteiro</b> —
+  dobradiça, corrediça de gaveta e articulador de báscula — e a condição comercial de cada linha,
+  que acompanha a garantia: trinta anos contra dez. A Valvic assina as duas; recomenda a
+  primeira.</p>
  </div>
-</div>""" % (tr, brl(TOT_B), brl(TOT_H)), n='22'))
+</div>""" % (tr, brl(TOT_B), brl(TOT_H)), n='21'))
 
-# 23 · condições ───────────────────────────────────────────────────────────────
+# 22 · condições ───────────────────────────────────────────────────────────────
 pay = ''.join('<tr><td>%s</td><td class="r">%s</td></tr>' % (q, v) for q, v in PARCELAS)
 P.append(page("""<div class="pad">
  <div class="eyebrow ln">CONDIÇÕES</div>
@@ -733,7 +781,7 @@ P.append(page("""<div class="pad">
     <p>Contados da aprovação do detalhamento de execução, não da assinatura. A medição técnica
     entra antes e tem data própria no cronograma.</p></div>
    <div class="b"><div class="eyebrow">GARANTIA</div><div class="v">Conforme o cenário</div>
-    <p>Trinta anos no cenário <b>Blum</b>, dez anos no cenário <b>Hettich</b>, sobre a marcenaria.
+    <p>Trinta anos no cenário <b>Blum</b>, dez anos no cenário <b>Häfele</b>, sobre a marcenaria.
     Instalação e regulagem, dois anos. Termo assinado na entrega.</p></div>
    <div class="b"><div class="eyebrow">O QUE FOI ORÇADO</div>
     <div class="v">Os detalhamentos executivos</div>
@@ -767,9 +815,9 @@ P.append(page("""<div class="pad">
   </div>
  </div>
  <div class="sign"><div>%s</div><div>Valvic Marcenaria · Vargas Decor LTDA</div></div>
-</div>""" % (PRAZO, ARQ, ARQ, pay, CLIENTE), n='23'))
+</div>""" % (PRAZO, ARQ, ARQ, pay, CLIENTE), n='22'))
 
-# 24 · contracapa ──────────────────────────────────────────────────────────────
+# 23 · contracapa ──────────────────────────────────────────────────────────────
 P.append(page("""<div class="cover">
  <div class="txt">
   <div class="brand">VALVIC MARCENARIA</div>
@@ -779,7 +827,7 @@ P.append(page("""<div class="cover">
    <div><div class="k">PROPOSTA</div><div class="v">%s · Brisas da Pampulha</div></div>
    <div><div class="k">VALIDADE</div><div class="v">30 dias</div></div>
    <div><div class="k">CENÁRIO RECOMENDADO</div><div class="v">Blum · %s</div></div>
-   <div><div class="k">SEGUNDO CENÁRIO</div><div class="v">Hettich · %s</div></div>
+   <div><div class="k">SEGUNDO CENÁRIO</div><div class="v">Häfele · %s</div></div>
   </div>
   <div class="tag">VALVIC · VARGAS DECOR LTDA &nbsp;·&nbsp; %s</div>
  </div>
@@ -791,4 +839,4 @@ html = ('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">'
         '</body></html>') % (CSS.replace('%HERO%', '46%'), ''.join(P))
 open(SAIDA, 'w', encoding='utf-8').write(html)
 print('%s · %d páginas · %.1f MB' % (SAIDA, len(P), len(html) / 1e6))
-print('BLUM %s · HETTICH %s · diferença %s' % (brl(TOT_B), brl(TOT_H), brl(DIF)))
+print('BLUM %s · HÄFELE %s · diferença %s' % (brl(TOT_B), brl(TOT_H), brl(DIF)))

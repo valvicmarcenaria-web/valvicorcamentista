@@ -6,10 +6,10 @@
   "medida": "240 × 265 × 70 · 3 folhas de PASSAGEM de 30 mm, trilho embutido no teto",
   "complexidade": 0.1,
   "mc_blum": 0.5425,
-  "mc_hettich": 0.4925,
   "preco_blum": 35337,
-  "preco_hettich": 28093,
-  "troca_ferragem": true
+  "troca_ferragem": true,
+  "preco_hafele": 28093,
+  "mc_hafele": 0.4925
  },
  {
   "ambiente": "01 Apoio",
@@ -18,10 +18,10 @@
   "medida": "383 × 270",
   "complexidade": 0.05,
   "mc_blum": 0.5425,
-  "mc_hettich": 0.4925,
   "preco_blum": 8138,
-  "preco_hettich": 6864,
-  "troca_ferragem": false
+  "troca_ferragem": false,
+  "preco_hafele": 6864,
+  "mc_hafele": 0.4925
  },
  {
   "ambiente": "01 Apoio",
@@ -30,10 +30,10 @@
   "medida": "191,2 × 22 × 45",
   "complexidade": 0.1,
   "mc_blum": 0.5425,
-  "mc_hettich": 0.4925,
   "preco_blum": 10566,
-  "preco_hettich": 5491,
-  "troca_ferragem": true
+  "troca_ferragem": true,
+  "preco_hafele": 5491,
+  "mc_hafele": 0.4925
  },
  {
   "ambiente": "02 Área de serviço",
@@ -42,10 +42,10 @@
   "medida": "212 × 180 × 45",
   "complexidade": 0.05,
   "mc_blum": 0.5134,
-  "mc_hettich": 0.4634,
   "preco_blum": 6383,
-  "preco_hettich": 5467,
-  "troca_ferragem": false
+  "troca_ferragem": false,
+  "preco_hafele": 5467,
+  "mc_hafele": 0.4634
  },
  {
   "ambiente": "02 Área de serviço",
@@ -54,10 +54,10 @@
   "medida": "210 × 90 × 45",
   "complexidade": 0.05,
   "mc_blum": 0.5134,
-  "mc_hettich": 0.4634,
   "preco_blum": 14191,
-  "preco_hettich": 7453,
-  "troca_ferragem": true
+  "troca_ferragem": true,
+  "preco_hafele": 7453,
+  "mc_hafele": 0.4634
  },
  {
   "ambiente": "02 Área de serviço",
@@ -66,10 +66,10 @@
   "medida": "50 × 270 × 45",
   "complexidade": 0.05,
   "mc_blum": 0.5134,
-  "mc_hettich": 0.4634,
   "preco_blum": 2485,
-  "preco_hettich": 2128,
-  "troca_ferragem": false
+  "troca_ferragem": false,
+  "preco_hafele": 2128,
+  "mc_hafele": 0.4634
  },
  {
   "ambiente": "02 Área de serviço",
@@ -78,10 +78,10 @@
   "medida": "50 × 93 e 40 × 40 · inferior em cava Rometal, superior em puxador slim",
   "complexidade": 0.05,
   "mc_blum": 0.5134,
-  "mc_hettich": 0.4634,
   "preco_blum": 3773,
-  "preco_hettich": 3043,
-  "troca_ferragem": true
+  "troca_ferragem": true,
+  "preco_hafele": 3043,
+  "mc_hafele": 0.4634
  },
  {
   "ambiente": "02 Área de serviço",
@@ -90,10 +90,10 @@
   "medida": "79,9 × 209 · porta comprida, puxador Firenze",
   "complexidade": 0.1,
   "mc_blum": 0.5134,
-  "mc_hettich": 0.4634,
   "preco_blum": 3005,
-  "preco_hettich": 2574,
-  "troca_ferragem": false
+  "troca_ferragem": false,
+  "preco_hafele": 2574,
+  "mc_hafele": 0.4634
  },
  {
   "ambiente": "02 Área de serviço",
@@ -102,10 +102,10 @@
   "medida": "170 × 80 × 40 · superior, puxador slim",
   "complexidade": 0.1,
   "mc_blum": 0.5134,
-  "mc_hettich": 0.4634,
   "preco_blum": 10870,
-  "preco_hettich": 8934,
-  "troca_ferragem": true
+  "troca_ferragem": true,
+  "preco_hafele": 8934,
+  "mc_hafele": 0.4634
  },
  {
   "ambiente": "02 Área de serviço",
@@ -114,10 +114,10 @@
   "medida": "170 + 200 × 88 × 60 · inferior, cava perfil Rometal",
   "complexidade": 0.05,
   "mc_blum": 0.5134,
-  "mc_hettich": 0.4634,
   "preco_blum": 10253,
-  "preco_hettich": 8405,
-  "troca_ferragem": true
+  "troca_ferragem": true,
+  "preco_hafele": 8405,
+  "mc_hafele": 0.4634
  },
  {
   "ambiente": "02 Área de serviço",
@@ -126,10 +126,10 @@
   "medida": "40 × 80  ·  70 + 64 + 64 × 88 · superior, puxador slim",
   "complexidade": 0.05,
   "mc_blum": 0.5134,
-  "mc_hettich": 0.4634,
   "preco_blum": 6228,
-  "preco_hettich": 5146,
-  "troca_ferragem": true
+  "troca_ferragem": true,
+  "preco_hafele": 5146,
+  "mc_hafele": 0.4634
  },
  {
   "ambiente": "02 Área de serviço",
@@ -138,10 +138,10 @@
   "medida": "89,6 × 255",
   "complexidade": 0.05,
   "mc_blum": 0.5134,
-  "mc_hettich": 0.4634,
   "preco_blum": 1721,
-  "preco_hettich": 1474,
-  "troca_ferragem": false
+  "troca_ferragem": false,
+  "preco_hafele": 1474,
+  "mc_hafele": 0.4634
  },
  {
   "ambiente": "02 Área de serviço",
@@ -150,10 +150,10 @@
   "medida": "40 × 40  ·  30 · superior, puxador slim",
   "complexidade": 0.05,
   "mc_blum": 0.5134,
-  "mc_hettich": 0.4634,
   "preco_blum": 1354,
-  "preco_hettich": 1065,
-  "troca_ferragem": true
+  "troca_ferragem": true,
+  "preco_hafele": 1065,
+  "mc_hafele": 0.4634
  },
  {
   "ambiente": "02 Área de serviço",
@@ -162,10 +162,10 @@
   "medida": "80 × 209 · porta comprida, puxador Firenze",
   "complexidade": 0.1,
   "mc_blum": 0.5134,
-  "mc_hettich": 0.4634,
   "preco_blum": 3165,
-  "preco_hettich": 2710,
-  "troca_ferragem": false
+  "troca_ferragem": false,
+  "preco_hafele": 2710,
+  "mc_hafele": 0.4634
  },
  {
   "ambiente": "03 Banho social",
@@ -174,10 +174,10 @@
   "medida": "150 × 160 × 15 · 2 portas de ESPELHO PRATA em perfil de alumínio anodizado, borda infinita",
   "complexidade": 0.05,
   "mc_blum": 0.5,
-  "mc_hettich": 0.45,
   "preco_blum": 13066,
-  "preco_hettich": 11260,
-  "troca_ferragem": false
+  "troca_ferragem": false,
+  "preco_hafele": 11260,
+  "mc_hafele": 0.45
  },
  {
   "ambiente": "03 Banho social",
@@ -186,10 +186,10 @@
   "medida": "150 × 22",
   "complexidade": 0.05,
   "mc_blum": 0.5,
-  "mc_hettich": 0.45,
   "preco_blum": 453,
-  "preco_hettich": 390,
-  "troca_ferragem": false
+  "troca_ferragem": false,
+  "preco_hafele": 390,
+  "mc_hafele": 0.45
  },
  {
   "ambiente": "04 Cozinha",
@@ -198,10 +198,10 @@
   "medida": "370 × 90 × 90 · inferior, cava perfil Rometal",
   "complexidade": 0.1,
   "mc_blum": 0.5157,
-  "mc_hettich": 0.4657,
   "preco_blum": 23806,
-  "preco_hettich": 14751,
-  "troca_ferragem": true
+  "troca_ferragem": true,
+  "preco_hafele": 14751,
+  "mc_hafele": 0.4657
  },
  {
   "ambiente": "04 Cozinha",
@@ -210,10 +210,10 @@
   "medida": "elevação A, 590,5 × 270 · inferiores em cava Rometal, superiores em puxador slim",
   "complexidade": 0.05,
   "mc_blum": 0.5157,
-  "mc_hettich": 0.4657,
   "preco_blum": 52047,
-  "preco_hettich": 40142,
-  "troca_ferragem": true
+  "troca_ferragem": true,
+  "preco_hafele": 40142,
+  "mc_hafele": 0.4657
  },
  {
   "ambiente": "05 Escritório",
@@ -222,10 +222,10 @@
   "medida": "270 × 270",
   "complexidade": 0.05,
   "mc_blum": 0.5,
-  "mc_hettich": 0.45,
   "preco_blum": 8362,
-  "preco_hettich": 7207,
-  "troca_ferragem": false
+  "troca_ferragem": false,
+  "preco_hafele": 7207,
+  "mc_hafele": 0.45
  },
  {
   "ambiente": "05 Escritório",
@@ -234,10 +234,10 @@
   "medida": "2 × 260 × 20",
   "complexidade": 0.05,
   "mc_blum": 0.5,
-  "mc_hettich": 0.45,
   "preco_blum": 4618,
-  "preco_hettich": 3980,
-  "troca_ferragem": false
+  "troca_ferragem": false,
+  "preco_hafele": 3980,
+  "mc_hafele": 0.45
  },
  {
   "ambiente": "05 Escritório",
@@ -246,10 +246,10 @@
   "medida": "190,7 × 75 × 50 · puxador cava",
   "complexidade": 0.05,
   "mc_blum": 0.5,
-  "mc_hettich": 0.45,
   "preco_blum": 12889,
-  "preco_hettich": 8089,
-  "troca_ferragem": true
+  "troca_ferragem": true,
+  "preco_hafele": 8089,
+  "mc_hafele": 0.45
  },
  {
   "ambiente": "05 Escritório",
@@ -258,10 +258,10 @@
   "medida": "65 × 64,8 × 50",
   "complexidade": 0.05,
   "mc_blum": 0.5,
-  "mc_hettich": 0.45,
   "preco_blum": 1156,
-  "preco_hettich": 997,
-  "troca_ferragem": false
+  "troca_ferragem": false,
+  "preco_hafele": 997,
+  "mc_hafele": 0.45
  },
  {
   "ambiente": "06 Quarto de hóspedes",
@@ -270,10 +270,10 @@
   "medida": "347,9 × 265",
   "complexidade": 0.05,
   "mc_blum": 0.5428,
-  "mc_hettich": 0.4928,
   "preco_blum": 7307,
-  "preco_hettich": 6162,
-  "troca_ferragem": false
+  "troca_ferragem": false,
+  "preco_hafele": 6162,
+  "mc_hafele": 0.4928
  },
  {
   "ambiente": "06 Quarto de hóspedes",
@@ -282,10 +282,10 @@
   "medida": "170 × 260 × 60",
   "complexidade": 0.1,
   "mc_blum": 0.5428,
-  "mc_hettich": 0.4928,
   "preco_blum": 33963,
-  "preco_hettich": 21793,
-  "troca_ferragem": true
+  "troca_ferragem": true,
+  "preco_hafele": 21793,
+  "mc_hafele": 0.4928
  },
  {
   "ambiente": "06 Quarto de hóspedes",
@@ -294,10 +294,10 @@
   "medida": "268 × 225",
   "complexidade": 0.1,
   "mc_blum": 0.5428,
-  "mc_hettich": 0.4928,
   "preco_blum": 4865,
-  "preco_hettich": 4102,
-  "troca_ferragem": false
+  "troca_ferragem": false,
+  "preco_hafele": 4102,
+  "mc_hafele": 0.4928
  },
  {
   "ambiente": "06 Quarto de hóspedes",
@@ -306,10 +306,10 @@
   "medida": "60 × 24 × 35",
   "complexidade": 0.1,
   "mc_blum": 0.5428,
-  "mc_hettich": 0.4928,
   "preco_blum": 4395,
-  "preco_hettich": 1994,
-  "troca_ferragem": true
+  "troca_ferragem": true,
+  "preco_hafele": 1994,
+  "mc_hafele": 0.4928
  },
  {
   "ambiente": "07 Sala de estar",
@@ -318,10 +318,10 @@
   "medida": "415 × 198",
   "complexidade": 0.05,
   "mc_blum": 0.6169,
-  "mc_hettich": 0.5669,
   "preco_blum": 11533,
-  "preco_hettich": 9178,
-  "troca_ferragem": false
+  "troca_ferragem": false,
+  "preco_hafele": 9178,
+  "mc_hafele": 0.5669
  },
  {
   "ambiente": "07 Sala de estar",
@@ -330,10 +330,10 @@
   "medida": "415 × 72 × 50 · puxador cava",
   "complexidade": 0.2,
   "mc_blum": 0.6169,
-  "mc_hettich": 0.5669,
   "preco_blum": 35607,
-  "preco_hettich": 22762,
-  "troca_ferragem": true
+  "troca_ferragem": true,
+  "preco_hafele": 22762,
+  "mc_hafele": 0.5669
  },
  {
   "ambiente": "07 Sala de estar",
@@ -342,10 +342,10 @@
   "medida": "85 × 270",
   "complexidade": 0.05,
   "mc_blum": 0.6169,
-  "mc_hettich": 0.5669,
   "preco_blum": 7405,
-  "preco_hettich": 5692,
-  "troca_ferragem": true
+  "troca_ferragem": true,
+  "preco_hafele": 5692,
+  "mc_hafele": 0.5669
  },
  {
   "ambiente": "07 Sala de estar",
@@ -354,10 +354,10 @@
   "medida": "320 × 270",
   "complexidade": 0.2,
   "mc_blum": 0.6169,
-  "mc_hettich": 0.5669,
   "preco_blum": 31372,
-  "preco_hettich": 24966,
-  "troca_ferragem": false
+  "troca_ferragem": false,
+  "preco_hafele": 24966,
+  "mc_hafele": 0.5669
  },
  {
   "ambiente": "08 Sala de jantar",
@@ -366,10 +366,10 @@
   "medida": "150 × 175 × 35 · prateleiras com reforço em aço · vidro REFLECTA BRONZE em esquadria de borda infinita · LED",
   "complexidade": 0.1,
   "mc_blum": 0.5215,
-  "mc_hettich": 0.4715,
   "preco_blum": 15238,
-  "preco_hettich": 12806,
-  "troca_ferragem": true
+  "troca_ferragem": true,
+  "preco_hafele": 12806,
+  "mc_hafele": 0.4715
  },
  {
   "ambiente": "08 Sala de jantar",
@@ -378,10 +378,10 @@
   "medida": "372,5 × 87 × 40",
   "complexidade": 0.05,
   "mc_blum": 0.5215,
-  "mc_hettich": 0.4715,
   "preco_blum": 35042,
-  "preco_hettich": 17058,
-  "troca_ferragem": true
+  "troca_ferragem": true,
+  "preco_hafele": 17058,
+  "mc_hafele": 0.4715
  },
  {
   "ambiente": "08 Sala de jantar",
@@ -390,10 +390,10 @@
   "medida": "150 × 87 × 60",
   "complexidade": 0.2,
   "mc_blum": 0.5215,
-  "mc_hettich": 0.4715,
   "preco_blum": 2480,
-  "preco_hettich": 2115,
-  "troca_ferragem": false
+  "troca_ferragem": false,
+  "preco_hafele": 2115,
+  "mc_hafele": 0.4715
  },
  {
   "ambiente": "09 Suíte 01 (menina)",
@@ -402,10 +402,10 @@
   "medida": "304,5 × 110",
   "complexidade": 0.1,
   "mc_blum": 0.5322,
-  "mc_hettich": 0.4822,
   "preco_blum": 4780,
-  "preco_hettich": 4055,
-  "troca_ferragem": false
+  "troca_ferragem": false,
+  "preco_hafele": 4055,
+  "mc_hafele": 0.4822
  },
  {
   "ambiente": "09 Suíte 01 (menina)",
@@ -414,10 +414,10 @@
   "medida": "2 × 100 × 27",
   "complexidade": 0.1,
   "mc_blum": 0.5322,
-  "mc_hettich": 0.4822,
   "preco_blum": 2946,
-  "preco_hettich": 2499,
-  "troca_ferragem": false
+  "troca_ferragem": false,
+  "preco_hafele": 2499,
+  "mc_hafele": 0.4822
  },
  {
   "ambiente": "09 Suíte 01 (menina)",
@@ -426,10 +426,10 @@
   "medida": "282,5 × 50 · ALTURA FIXA",
   "complexidade": 0.1,
   "mc_blum": 0.5322,
-  "mc_hettich": 0.4822,
   "preco_blum": 11101,
-  "preco_hettich": 9417,
-  "troca_ferragem": false
+  "troca_ferragem": false,
+  "preco_hafele": 9417,
+  "mc_hafele": 0.4822
  },
  {
   "ambiente": "09 Suíte 01 (menina)",
@@ -438,10 +438,10 @@
   "medida": "437,5 × 270",
   "complexidade": 0.1,
   "mc_blum": 0.5322,
-  "mc_hettich": 0.4822,
   "preco_blum": 14939,
-  "preco_hettich": 12672,
-  "troca_ferragem": false
+  "troca_ferragem": false,
+  "preco_hafele": 12672,
+  "mc_hafele": 0.4822
  },
  {
   "ambiente": "09 Suíte 01 (menina)",
@@ -450,10 +450,10 @@
   "medida": "59,5 × 27",
   "complexidade": 0.05,
   "mc_blum": 0.5322,
-  "mc_hettich": 0.4822,
   "preco_blum": 1377,
-  "preco_hettich": 1168,
-  "troca_ferragem": false
+  "troca_ferragem": false,
+  "preco_hafele": 1168,
+  "mc_hafele": 0.4822
  },
  {
   "ambiente": "09 Suíte 01 (menina)",
@@ -462,10 +462,10 @@
   "medida": "304,5 × 110",
   "complexidade": 0.1,
   "mc_blum": 0.5322,
-  "mc_hettich": 0.4822,
   "preco_blum": 4780,
-  "preco_hettich": 4055,
-  "troca_ferragem": false
+  "troca_ferragem": false,
+  "preco_hafele": 4055,
+  "mc_hafele": 0.4822
  },
  {
   "ambiente": "09 Suíte 01 (menina)",
@@ -474,10 +474,10 @@
   "medida": "298,5 × 270 × 59,5",
   "complexidade": 0.05,
   "mc_blum": 0.5322,
-  "mc_hettich": 0.4822,
   "preco_blum": 19928,
-  "preco_hettich": 16457,
-  "troca_ferragem": true
+  "troca_ferragem": true,
+  "preco_hafele": 16457,
+  "mc_hafele": 0.4822
  },
  {
   "ambiente": "10 Banho 01",
@@ -486,10 +486,10 @@
   "medida": "58 × 270 × 35",
   "complexidade": 0.05,
   "mc_blum": 0.5,
-  "mc_hettich": 0.45,
   "preco_blum": 4323,
-  "preco_hettich": 3544,
-  "troca_ferragem": true
+  "troca_ferragem": true,
+  "preco_hafele": 3544,
+  "mc_hafele": 0.45
  },
  {
   "ambiente": "10 Banho 01",
@@ -498,10 +498,10 @@
   "medida": "123 × 61 × 45",
   "complexidade": 0.05,
   "mc_blum": 0.5,
-  "mc_hettich": 0.45,
   "preco_blum": 7786,
-  "preco_hettich": 4446,
-  "troca_ferragem": true
+  "troca_ferragem": true,
+  "preco_hafele": 4446,
+  "mc_hafele": 0.45
  },
  {
   "ambiente": "11 Suíte 02 (menino)",
@@ -510,10 +510,10 @@
   "medida": "304,5 × 120 · ripas 1×1",
   "complexidade": 0.1,
   "mc_blum": 0.5393,
-  "mc_hettich": 0.4893,
   "preco_blum": 5282,
-  "preco_hettich": 4463,
-  "troca_ferragem": false
+  "troca_ferragem": false,
+  "preco_hafele": 4463,
+  "mc_hafele": 0.4893
  },
  {
   "ambiente": "11 Suíte 02 (menino)",
@@ -522,10 +522,10 @@
   "medida": "437,5 × 260",
   "complexidade": 0.05,
   "mc_blum": 0.5393,
-  "mc_hettich": 0.4893,
   "preco_blum": 15789,
-  "preco_hettich": 13189,
-  "troca_ferragem": true
+  "troca_ferragem": true,
+  "preco_hafele": 13189,
+  "mc_hafele": 0.4893
  },
  {
   "ambiente": "11 Suíte 02 (menino)",
@@ -534,10 +534,10 @@
   "medida": "304,5 × 208 · ripas 10×2",
   "complexidade": 0.1,
   "mc_blum": 0.5393,
-  "mc_hettich": 0.4893,
   "preco_blum": 9690,
-  "preco_hettich": 8188,
-  "troca_ferragem": false
+  "troca_ferragem": false,
+  "preco_hafele": 8188,
+  "mc_hafele": 0.4893
  },
  {
   "ambiente": "11 Suíte 02 (menino)",
@@ -546,10 +546,10 @@
   "medida": "304,5 × 50 · ALTURA FIXA",
   "complexidade": 0.1,
   "mc_blum": 0.5393,
-  "mc_hettich": 0.4893,
   "preco_blum": 11459,
-  "preco_hettich": 9682,
-  "troca_ferragem": false
+  "troca_ferragem": false,
+  "preco_hafele": 9682,
+  "mc_hafele": 0.4893
  },
  {
   "ambiente": "11 Suíte 02 (menino)",
@@ -558,10 +558,10 @@
   "medida": "437,5 × 270 × 60",
   "complexidade": 0.1,
   "mc_blum": 0.5393,
-  "mc_hettich": 0.4893,
   "preco_blum": 31795,
-  "preco_hettich": 26864,
-  "troca_ferragem": false
+  "troca_ferragem": false,
+  "preco_hafele": 26864,
+  "mc_hafele": 0.4893
  },
  {
   "ambiente": "12 Banho 02",
@@ -570,10 +570,10 @@
   "medida": "110 × 61 × 45",
   "complexidade": 0.05,
   "mc_blum": 0.5,
-  "mc_hettich": 0.45,
   "preco_blum": 8194,
-  "preco_hettich": 4797,
-  "troca_ferragem": true
+  "troca_ferragem": true,
+  "preco_hafele": 4797,
+  "mc_hafele": 0.45
  },
  {
   "ambiente": "13 Lavabo",
@@ -582,10 +582,10 @@
   "medida": "100 × 50 × 45",
   "complexidade": 0.05,
   "mc_blum": 0.5212,
-  "mc_hettich": 0.4712,
   "preco_blum": 5845,
-  "preco_hettich": 3384,
-  "troca_ferragem": true
+  "troca_ferragem": true,
+  "preco_hafele": 3384,
+  "mc_hafele": 0.4712
  },
  {
   "ambiente": "13 Lavabo",
@@ -594,10 +594,10 @@
   "medida": "80 × 120",
   "complexidade": 0.1,
   "mc_blum": 0.5212,
-  "mc_hettich": 0.4712,
   "preco_blum": 4305,
-  "preco_hettich": 3673,
-  "troca_ferragem": false
+  "troca_ferragem": false,
+  "preco_hafele": 3673,
+  "mc_hafele": 0.4712
  },
  {
   "ambiente": "14 Suíte master",
@@ -606,10 +606,10 @@
   "medida": "454,5 × 217",
   "complexidade": 0.1,
   "mc_blum": 0.5357,
-  "mc_hettich": 0.4857,
   "preco_blum": 22312,
-  "preco_hettich": 18890,
-  "troca_ferragem": false
+  "troca_ferragem": false,
+  "preco_hafele": 18890,
+  "mc_hafele": 0.4857
  },
  {
   "ambiente": "14 Suíte master",
@@ -618,10 +618,10 @@
   "medida": "2 × 50 × 24 × 40",
   "complexidade": 0.1,
   "mc_blum": 0.5357,
-  "mc_hettich": 0.4857,
   "preco_blum": 7285,
-  "preco_hettich": 4493,
-  "troca_ferragem": true
+  "troca_ferragem": true,
+  "preco_hafele": 4493,
+  "mc_hafele": 0.4857
  },
  {
   "ambiente": "14 Suíte master",
@@ -630,10 +630,10 @@
   "medida": "345,1 × 255  +  porta 80 × 255",
   "complexidade": 0.05,
   "mc_blum": 0.5357,
-  "mc_hettich": 0.4857,
   "preco_blum": 15016,
-  "preco_hettich": 12563,
-  "troca_ferragem": true
+  "troca_ferragem": true,
+  "preco_hafele": 12563,
+  "mc_hafele": 0.4857
  },
  {
   "ambiente": "14 Suíte master",
@@ -642,10 +642,10 @@
   "medida": "297,5 × 75 × 50",
   "complexidade": 0.1,
   "mc_blum": 0.5357,
-  "mc_hettich": 0.4857,
   "preco_blum": 8058,
-  "preco_hettich": 6822,
-  "troca_ferragem": false
+  "troca_ferragem": false,
+  "preco_hafele": 6822,
+  "mc_hafele": 0.4857
  },
  {
   "ambiente": "15 Banho da suíte master",
@@ -654,10 +654,10 @@
   "medida": "143,4 × 270 × 60",
   "complexidade": 0.05,
   "mc_blum": 0.5286,
-  "mc_hettich": 0.4786,
   "preco_blum": 14874,
-  "preco_hettich": 12347,
-  "troca_ferragem": true
+  "troca_ferragem": true,
+  "preco_hafele": 12347,
+  "mc_hafele": 0.4786
  },
  {
   "ambiente": "15 Banho da suíte master",
@@ -666,10 +666,10 @@
   "medida": "182 × 84 × 60",
   "complexidade": 0.05,
   "mc_blum": 0.5286,
-  "mc_hettich": 0.4786,
   "preco_blum": 23727,
-  "preco_hettich": 13612,
-  "troca_ferragem": true
+  "troca_ferragem": true,
+  "preco_hafele": 13612,
+  "mc_hafele": 0.4786
  },
  {
   "ambiente": "15 Banho da suíte master",
@@ -678,10 +678,10 @@
   "medida": "192 × 160 × 20",
   "complexidade": 0.1,
   "mc_blum": 0.5286,
-  "mc_hettich": 0.4786,
   "preco_blum": 25985,
-  "preco_hettich": 22085,
-  "troca_ferragem": false
+  "troca_ferragem": false,
+  "preco_hafele": 22085,
+  "mc_hafele": 0.4786
  },
  {
   "ambiente": "15 Banho da suíte master",
@@ -690,10 +690,10 @@
   "medida": "192 × 75 × 50",
   "complexidade": 0.1,
   "mc_blum": 0.5286,
-  "mc_hettich": 0.4786,
   "preco_blum": 7966,
-  "preco_hettich": 6377,
-  "troca_ferragem": true
+  "troca_ferragem": true,
+  "preco_hafele": 6377,
+  "mc_hafele": 0.4786
  },
  {
   "ambiente": "15 Banho da suíte master",
@@ -702,9 +702,9 @@
   "medida": "87,9 e 120,3 × 200",
   "complexidade": 0.1,
   "mc_blum": 0.5286,
-  "mc_hettich": 0.4786,
   "preco_blum": 17501,
-  "preco_hettich": 14875,
-  "troca_ferragem": false
+  "troca_ferragem": false,
+  "preco_hafele": 14875,
+  "mc_hafele": 0.4786
  }
 ]

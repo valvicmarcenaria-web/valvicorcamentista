@@ -1,7 +1,7 @@
 {
   "projeto": "Residência Henrique e Karylen · Brisas da Pampulha",
   "planilha": "1jp17ADCCQo4Rt2mIzI3Q9uMsB7ye8wseb9TlQ7ulVLs",
-  "situacao": "PROPOSTA MONTADA rev. 02 — 24 páginas em A4 paisagem, dois ambientes por folha, no layout da proposta do ICA · Michel Cezar Tuler. Dois cenários de ferragem.",
+  "situacao": "PROPOSTA MONTADA rev. 03 — 23 páginas, dois ambientes por folha, as folhas de marca no layout de produto (imagens, categoria, nome e bullets) da proposta da linha Häfele do Charbel. Cenários BLUM e HÄFELE.",
   "data": "2026-12-02",
   "numeros": {
     "ambientes": 15,
@@ -143,6 +143,8 @@
     ]
   },
   "decisoes_pendentes_do_jonathan": [
+    "Imagens de produto da BLUM do catálogo do fabricante — a folha da Blum está com renders do próprio projeto, e a nota de rodapé declara isso. Com as imagens do fabricante as duas folhas ficam simétricas",
+    "Ficha técnica da linha Häfele que a Valvic compra, para cravar o número de ciclos na folha dela",
     "A MC alvo diferente por cenário quebra a paridade dos itens sem ferragem — se quiser a paridade de volta, as duas linhas precisam da mesma MC alvo",
     "Os 5 preços estimados acima — nenhum foi cotado; são o maior risco do orçamento",
     "Puxador slim nos armários superiores substituiu o pulsador das básculas (lavanderia e cozinha) — conflita com a regra 2 da casa, que mantém pulsador em porta de giro e báscula. Como o senhor especificou slim nos superiores, o slim ficou e o pulsador saiu",
@@ -161,17 +163,32 @@
       "proposta-karylen.html (gerado)",
       "proposta-karylen.pdf (gerado)"
     ],
-    "paginas": 24,
+    "paginas": 23,
     "mc_alvo_blum": 0.45,
-    "mc_alvo_hettich": 0.4,
     "preco_blum": 730116,
-    "preco_hettich": 548908,
     "diferenca": 181208,
     "prazo": "150 dias corridos",
     "pagamento": "20% na assinatura + 20% em 60, 90, 120 e 150 dias",
     "aviso_ao_cliente": "a proposta declara, na página 2 e nas condições, que o orçamento saiu dos DETALHAMENTOS EXECUTIVOS e não dos renders do 3D, e que onde os dois divergem vale o detalhamento [decisão do Jonathan, 26/11/2026]",
-    "ferragem_que_nao_muda": "articulador AVENTOS das 17 básculas, pulsador TIP-ON de 5 frentes e a corrediça de abertura por toque de 8 gavetas são Blum nos DOIS cenários",
-    "o_que_muda": "94 dobradiças e 76 corrediças de gaveta",
-    "ATENCAO": "com MC alvo diferente por cenário (45% x 40%), os 31 móveis que NÃO levam ferragem saem com preços diferentes nas duas versões: R$ 45.437 da diferença total é só margem. O texto da proposta foi ajustado para falar em DUAS LINHAS do mesmo projeto, com garantia e condição comercial próprias, em vez de prometer paridade item a item."
+    "ferragem_que_nao_muda": "NADA. [Jonathan, 02/12/2026] o conjunto se aplica a tudo, inclusive aos articuladores: ou a casa inteira sai Blum, ou sai Häfele. Dobradiça, corrediça de gaveta e articulador de báscula mudam juntos.",
+    "o_que_muda": "o conjunto de ferragem de movimento inteiro",
+    "ATENCAO": "com MC alvo diferente por cenário (45% x 40%), os 31 móveis que NÃO levam ferragem saem com preços diferentes nas duas versões: R$ 45.437 da diferença total é só margem. O texto da proposta foi ajustado para falar em DUAS LINHAS do mesmo projeto, com garantia e condição comercial próprias, em vez de prometer paridade item a item.",
+    "mc_alvo_hafele": 0.4,
+    "preco_hafele": 548908,
+    "custo_hafele": "igual ao que eu havia calculado para a Hettich — [Jonathan, 02/12/2026] \"o custo mantem, sao iguais\". O articulador e a abertura por toque passam a ser Häfele sem mudar o preço.",
+    "produtos_citados": {
+      "Blum": [
+        "Clip Top Blumotion (dobradiça)",
+        "Movento com Blumotion (corrediça)",
+        "AVENTOS (articulador)",
+        "TIP-ON (pulsador)"
+      ],
+      "Häfele": [
+        "Metalla (dobradiça)",
+        "Matrix / Matrix Box (corrediça e sistema de gaveta)",
+        "Free Flap (articulador)"
+      ]
+    },
+    "ATENCAO_CICLOS": "⛔ NÃO afirmei número de ciclos para a Häfele. A Blum publica 200.000. Para a Häfele só achei que a Metalla 310 é declarada em NÍVEL 2 da EN 15570 (≥40.000 ciclos), não os 80.000 do nível 3 que a Hettich Sensys tinha. Pôr 80.000 na Häfele seria falso. A folha diz que o número da linha exata sai da ficha técnica e será anexado ao contrato — se o Jonathan conseguir a ficha, o número entra."
   }
 }
