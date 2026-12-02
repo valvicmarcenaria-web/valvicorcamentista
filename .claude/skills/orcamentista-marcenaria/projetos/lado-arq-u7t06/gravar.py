@@ -49,8 +49,7 @@ def cond(sid, n, formula, bg, fg=None, bold=True):
 def aba(nome, d, sid):
     n, mk, tsv = d['n'], d['mk'], d['tsv']
     linhas = tsv.split('\n')
-    q = [{'updateSheetProperties': {'properties': {'sheetId': sid, 'gridProperties': {'rowCount': n + 10, 'columnCount': 11}},
-                                    'fields': 'gridProperties(rowCount,columnCount)'}},
+    q = [
          {'pasteData': {'coordinate': {'sheetId': sid, 'rowIndex': 0, 'columnIndex': 0}, 'data': tsv,
                         'delimiter': '\t', 'type': 'PASTE_NORMAL'}}]
     # as três fórmulas de H:J na 1ª linha de peça, replicadas para todos os blocos
