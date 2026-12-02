@@ -17,9 +17,15 @@
 #   chave é o nome do produto). É por isso que o fator aqui é (1 + CONS).
 #
 # Preços: Corrediça Blum Movento 400 -> Corrediça Hettich 150 · Corrediça
-# touch Blum 500 -> Hettich 150 + Pulsador 100 · Dobradiça Blum Clip Top 50
-# -> Hettich Sensys 35 (dados/materiais.json). As 17 básculas Aventos HK-S
-# ficam Blum nas DUAS versões: a casa não tem báscula Hettich cotada.
+# Dobradiça Blum Clip Top 50
+# -> Hettich Sensys 35 (dados/materiais.json).
+#
+# ⛔ FICAM BLUM NAS DUAS VERSÕES, como na proposta de referência: o articulador
+#   AVENTOS (17 básculas), o pulsador TIP-ON (5 un) e a CORREDIÇA TOUCH das 8
+#   gavetas de abertura por toque. A casa não tem báscula nem corrediça
+#   push-to-open Hettich cotadas, e gaveta não leva pulsador (regra 2), então
+#   não se inventa preço: o que muda entre os cenários é só a dobradiça e a
+#   corrediça comum de gaveta — igual ao que a referência promete ao cliente.
 import json
 # -*- coding: utf-8 -*-
 import json
@@ -59,7 +65,7 @@ def rodar(mc_alvo, usar_corr, usar_dob):
         log  = cd/(1+EMB) - soma
         novos = []
         for nome, p, c in itens:
-            dl = (d['corr'].get(nome,0.0) if usar_corr else 0.0) + (d['dob'].get(nome,0.0) if usar_dob else 0.0)
+            dl = (d['mov'].get(nome,0.0) if usar_corr else 0.0) + (d['dob'].get(nome,0.0) if usar_dob else 0.0)
             novos.append((p, round(c - dl*(1+CONS), 2)))
         s2 = sum(c for _,c in novos)
         cd2 = round((s2 + log) * (1+EMB), 2)
@@ -120,7 +126,7 @@ for amb,(cd, itens) in A.items():
     # nao muda por trocar a marca da ferragem
     mc_amb = round(ALVO + round(sum(p*c for _,p,c in itens)/soma, 4), 4)
     for nome, p, c in itens:
-        dl = d['corr'].get(nome,0.0) + d['dob'].get(nome,0.0)
+        dl = d['mov'].get(nome,0.0) + d['dob'].get(nome,0.0)
         c_het = round(c - dl*(1+CONS), 2)
         fat = frete * c/soma                      # FIXA nas duas versoes
         pb = (c     + fat)*(1+EMB)/(BASE-mc_amb)
