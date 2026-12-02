@@ -17,6 +17,15 @@ for _m in ('_lev_A', '_lev_B', '_lev_C', '_lev_D'):
     if (R / f'{_m}.py').exists():
         __import__(_m)
 ITENS = base.ITENS
+# ⭐ um nome por padrão: os quatro grupos escreveram o mesmo MDF de jeitos diferentes
+NOME = {'MDF Branco Supremo ': 'MDF Branco Supremo Arauco ', 'MDF Petra Magma ': 'MDF Petra Magma Guararapes ',
+        'MDF Tijolo ': 'MDF Tijolo Guararapes '}
+def _nome(k):
+    for a, b in NOME.items():
+        if k.startswith(a) and not k.startswith(b): return b + k[len(a):]
+    return k
+for _it in ITENS:
+    _it['pecas'] = [(n, c, l, q, _nome(k), fm) for n, c, l, q, k, fm in _it['pecas']]
 AREA, APROV = 2.75 * 1.85, 0.80
 AMBIENTES = list(dict.fromkeys(i['amb'] for i in ITENS))
 
@@ -56,6 +65,12 @@ def ferragens(amb=None):
     return dict(f)
 
 
+def num(v, d=1):
+    """número em pt-BR: inteiro sem casa, o resto com `d` casas."""
+    t = f'{v:,.0f}' if float(v).is_integer() else f'{v:,.{d}f}'
+    return t.replace(',', '@').replace('.', ',').replace('@', '.')
+
+
 def relatorio():
     L = ['# Lado Arq · U7T06 — quantitativo de material', '',
          'Sem preço. Chapa 275 × 185 a 80%, número cheio por cor × espessura em cada ambiente. '
@@ -63,14 +78,14 @@ def relatorio():
     L += ['## Resumo da casa', '', '| Material | m² de peças | Chapas |', '|---|---:|---:|']
     tot = chapas()
     for k, (m2, n) in sorted(tot.items()):
-        L.append(f'| {k} | {m2:,.1f} | {n} |')
-    L.append(f'| **Total** | **{sum(v[0] for v in tot.values()):,.1f}** | **{sum(v[1] for v in tot.values())}** |')
+        L.append(f'| {k} | {num(m2)} | {n} |')
+    L.append(f'| **Total** | **{num(sum(v[0] for v in tot.values()))}** | **{sum(v[1] for v in tot.values())}** |')
     L += ['', '| Fita de borda (padrão da face) | metros |', '|---|---:|']
     for k, v in sorted(fita().items()):
-        if v: L.append(f'| {k.replace("MDF ", "Fita ")} | {v:,.0f} |')
+        if v: L.append(f'| {k.replace("MDF ", "Fita ")} | {num(round(v))} |')
     L += ['', '| Ferragens, iluminação e terceiros | qtd |', '|---|---:|']
     for k, v in sorted(ferragens().items()):
-        L.append(f'| {k} | {v:,.2f}'.rstrip('0').rstrip(',') + ' |')
+        L.append(f'| {k} | {num(round(v, 1))} |')
     L += ['', '## Por ambiente', '']
     for a in AMBIENTES:
         its = [i for i in ITENS if i['amb'] == a]
@@ -79,11 +94,10 @@ def relatorio():
         for i in its:
             L.append(f'- {i["movel"]} — {i["medida"]}')
         L += ['', '| Material | m² | Chapas |', '|---|---:|---:|']
-        L += [f'| {k} | {m2:,.1f} | {n} |' for k, (m2, n) in sorted(ch.items())]
+        L += [f'| {k} | {num(m2)} | {n} |' for k, (m2, n) in sorted(ch.items())]
         fe = ferragens(a)
         if fe:
-            L += ['', 'Ferragens e terceiros: ' + ' · '.join(f'{k} {v:g}' if float(v).is_integer() else f'{k} {v:.1f}'
-                                                         for k, v in sorted(fe.items()))]
+            L += ['', 'Ferragens e terceiros: ' + ' · '.join(f'{k} {num(round(v, 1))}' for k, v in sorted(fe.items()))]
         L.append('')
     return '\n'.join(L)
 
