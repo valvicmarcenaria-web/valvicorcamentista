@@ -14,9 +14,11 @@ Cópia do MODELO, na pasta Orçamentos Valvic, montada em 02/12/2026 no padrão 
 Na aba Base (importada), clique em D3 e depois em PERMITIR ACESSO. Até isso ser feito, as chapas e a ferragem da casa
 ficam sem preço, e a conferência viva acusa as linhas a zero.
 
-## O número esperado depois da autorização (`python3 simular.py`)
-- Custo direto: **R$ 259.236,24**
-- Preço com MC alvo de 40%: **R$ 801.390,54**
+## O número da planilha (lido em 02/12/2026, Base já autorizada)
+- Custo direto: **R$ 259.792,43**
+- Preço com MC alvo de 40%: **R$ 803.167,40** · MC realizada 48,8% · margem R$ 392.178,72
+- As 48 conferências das 16 abas e a conferência viva dão zero.
+- `simular.py` dá R$ 801.390,54: ele não faz a troca de dobradiça e pistão da báscula pelo HK-XS (R$ 556 na Cozinha). Vale o número da planilha.
 - Ferragem na linha **Blum** (regra 17, garantia de 30 anos): dobradiça Clip Top, corrediça Blum por gaveta (R$ 300),
   pulsador Tip-on no lugar do fecho toque e articulador Aventos HK-XS nas básculas (4 no aéreo da janela e 2 na cristaleira).
   Na linha Hettich o preço seria R$ 754.945,27.
