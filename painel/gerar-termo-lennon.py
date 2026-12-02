@@ -84,7 +84,7 @@ ol.cl .t{ font-weight:700; color:var(--navy) }
 
 .decl{ border:1px solid var(--linha); border-left:3px solid var(--navy); border-radius:2px;
   padding:7px 10px; margin-top:11px; font-size:9.2px; line-height:1.5; color:var(--navy2) }
-.campos{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin-top:9px }
+.campos{ display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:9px }
 .campos .c{ border:1px solid var(--linha); border-radius:2px; padding:5px 8px }
 .campos .r{ font-size:6.5px; letter-spacing:1.2px; text-transform:uppercase; color:var(--muted) }
 .campos .v{ font-size:10px; color:#c3cad3; letter-spacing:1px; margin-top:3px }
@@ -215,7 +215,6 @@ __CLAUS__
   <div class="campos">
     <div class="c"><div class="r">Data de entrega dos materiais</div><div class="v">___/___/______</div></div>
     <div class="c"><div class="r">Prazo de conclusão do serviço</div><div class="v">___/___/______</div></div>
-    <div class="c"><div class="r">Valor combinado do serviço</div><div class="v">R$ _______________</div></div>
   </div>
 
   <div class="local">Belo Horizonte, ______ de ___________________ de __________.</div>
