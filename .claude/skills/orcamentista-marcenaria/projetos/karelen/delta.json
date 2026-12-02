@@ -1,0 +1,117 @@
+{
+ "01 Apoio": {
+  "corr": {
+   "ITEM 01": 500.0,
+   "ITEM 03": 1000.0
+  },
+  "dob": {}
+ },
+ "02 Área de serviço": {
+  "corr": {
+   "ITEM 02": 1500.0
+  },
+  "dob": {
+   "ITEM 04": 60.0,
+   "ITEM 06": 120.0,
+   "ITEM 07": 120.0,
+   "ITEM 08": 60.0,
+   "ITEM 10": 30.0
+  }
+ },
+ "03 Banho social": {
+  "corr": {},
+  "dob": {}
+ },
+ "04 Cozinha": {
+  "corr": {
+   "ITEM 01": 1750.0,
+   "ITEM 02": 1000.0
+  },
+  "dob": {
+   "ITEM 01": 30.0,
+   "ITEM 02": 390.0
+  }
+ },
+ "05 Escritório": {
+  "corr": {
+   "ITEM 03": 1000.0
+  },
+  "dob": {}
+ },
+ "06 Quarto de hóspedes": {
+  "corr": {
+   "ITEM 02": 2000.0,
+   "ITEM 04": 500.0
+  },
+  "dob": {}
+ },
+ "07 Sala de estar": {
+  "corr": {
+   "ITEM 02": 1250.0
+  },
+  "dob": {
+   "ITEM 03": 45.0
+  }
+ },
+ "08 Sala de jantar": {
+  "corr": {
+   "ITEM 02": 4000.0
+  },
+  "dob": {
+   "ITEM 01": 60.0
+  }
+ },
+ "09 Suíte 01 (menina)": {
+  "corr": {
+   "ITEM 03": 1000.0
+  },
+  "dob": {
+   "ITEM 07": 135.0
+  }
+ },
+ "10 Banho 01": {
+  "corr": {
+   "ITEM 02": 750.0
+  },
+  "dob": {
+   "ITEM 01": 60.0
+  }
+ },
+ "11 Suíte 02 (menino)": {
+  "corr": {
+   "ITEM 04": 1000.0
+  },
+  "dob": {
+   "ITEM 02": 45.0
+  }
+ },
+ "12 Banho 02": {
+  "corr": {
+   "ITEM 01": 750.0
+  },
+  "dob": {}
+ },
+ "13 Lavabo": {
+  "corr": {
+   "ITEM 01": 500.0
+  },
+  "dob": {}
+ },
+ "14 Suíte master": {
+  "corr": {
+   "ITEM 02": 500.0
+  },
+  "dob": {
+   "ITEM 03": 45.0
+  }
+ },
+ "15 Banho da suíte master": {
+  "corr": {
+   "ITEM 02": 2000.0
+  },
+  "dob": {
+   "ITEM 01": 90.0,
+   "ITEM 04": 120.0
+  }
+ }
+}
