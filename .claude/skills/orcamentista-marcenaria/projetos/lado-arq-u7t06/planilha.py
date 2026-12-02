@@ -98,10 +98,10 @@ class Aba:
 
 
 # as três fórmulas de linha de peça (idênticas em toda linha → réplica por copyPaste)
-def F_H(r): return '=IFERROR(VLOOKUP($K%d;Base;2;FALSE);0)' % r
+def F_H(r): return '=IFERROR(1*VLOOKUP($K%d;Base;2;FALSE);0)' % r
 def F_I(r): return '=ROUND(IF($J%d="";$F%d*$H%d;$J%d/ChapaM2/Aprov*$H%d);2)' % (r, r, r, r, r)
 def F_J(r): return '=IF($D%d="";"";ROUND($D%d*$E%d*$F%d/10000;4))' % (r, r, r, r)
-def PRECO(r): return '=IFERROR(VLOOKUP($K%d;Base;2;FALSE);0)' % r
+def PRECO(r): return '=IFERROR(1*VLOOKUP($K%d;Base;2;FALSE);0)' % r
 
 
 def monta(amb):
@@ -226,7 +226,8 @@ def emitir():
     for amb in L.AMBIENTES:
         A, blocos, its = monta(amb)
         rows = A.resolve()
-        tsv = '\n'.join('\t'.join('' if c is None else str(c) for c in (r + [''] * (11 - len(r)))) for r in rows)
+        cel = lambda c: '' if c is None else (('%g' % c).replace('.', ',') if isinstance(c, float) else str(c))
+        tsv = '\n'.join('\t'.join(cel(c) for c in (r + [''] * (11 - len(r)))) for r in rows)
         out[ABA[amb]] = dict(tsv=tsv, n=len(rows), blocos=blocos, mk={k: v for k, v in A.mk.items()},
                              itens=len(its))
     return out
