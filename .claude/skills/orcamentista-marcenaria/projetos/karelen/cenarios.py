@@ -115,7 +115,7 @@ for nome,(uc,ud),real in [('Hettich',(True,True),0.40),('Blum',(False,False),0.5
     d7,cd,pr,mg=achar(uc,ud,real)
     print('%-8s MC realizada %.0f%% -> D7 = %.2f%% | custo %s | preco %s | margem %s'%(
       nome,100*real,100*d7,('%0.2f'%cd).replace('.',','),('%0.2f'%pr).replace('.',','),('%0.2f'%mg).replace('.',',')))
-ALVO = 0.40
+ALVO_BLUM, ALVO_HET = 0.45, 0.40
 
 linhas = []   # (ambiente, item, descr, pontos, mc, preco_blum, preco_het, tem_ferragem)
 for amb,(cd, itens) in A.items():
@@ -124,19 +124,23 @@ for amb,(cd, itens) in A.items():
     frete = cd/(1+EMB) - soma
     # MC do ambiente: congelada na do orcamento oficial (Blum) — a complexidade do movel
     # nao muda por trocar a marca da ferragem
-    mc_amb = round(ALVO + round(sum(p*c for _,p,c in itens)/soma, 4), 4)
+    pts_amb = round(sum(p*c for _,p,c in itens)/soma, 4)
+    mc_b = round(ALVO_BLUM + pts_amb, 4)
+    mc_h = round(ALVO_HET  + pts_amb, 4)
     for nome, p, c in itens:
         dl = d['mov'].get(nome,0.0) + d['dob'].get(nome,0.0)
         c_het = round(c - dl*(1+CONS), 2)
         fat = frete * c/soma                      # FIXA nas duas versoes
-        pb = (c     + fat)*(1+EMB)/(BASE-mc_amb)
-        ph = (c_het + fat)*(1+EMB)/(BASE-mc_amb)
-        linhas.append([amb, nome, p, mc_amb, round(pb), round(ph), dl>0, c, c_het])
+        pb = (c     + fat)*(1+EMB)/(BASE-mc_b)
+        ph = (c_het + fat)*(1+EMB)/(BASE-mc_h)
+        linhas.append([amb, nome, p, mc_b, round(pb), round(ph), dl>0, c, c_het, mc_h])
 
-# ---- conferencia 1: item sem ferragem tem de ter preco IDENTICO nas duas versoes
-ruins = [l for l in linhas if not l[6] and l[4] != l[5]]
-print('itens SEM ferragem com preco diferente entre as versoes:', len(ruins))
-for l in ruins: print('  ', l[0], l[1], l[4], l[5])
+# ---- conferencia: com MC alvo DIFERENTE por cenario (Blum 45%, Hettich 40%), o item
+# sem ferragem NAO sai mais pelo mesmo valor — a diferenca passa a ser de margem, nao
+# de ferragem. A conferencia abaixo mede quanto dessa diferenca e so margem.
+semf = [l for l in linhas if not l[6]]
+print('itens sem ferragem: %d · diferenca que vem SO da margem: R$ %s'
+      % (len(semf), format(sum(l[4]-l[5] for l in semf), ',d').replace(',','.')))
 
 tb = sum(l[4] for l in linhas); th = sum(l[5] for l in linhas)
 print()

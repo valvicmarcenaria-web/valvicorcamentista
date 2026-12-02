@@ -1,7 +1,7 @@
 {
   "projeto": "Residência Henrique e Karylen · Brisas da Pampulha",
   "planilha": "1jp17ADCCQo4Rt2mIzI3Q9uMsB7ye8wseb9TlQ7ulVLs",
-  "situacao": "LANÇAMENTO COMPLETO rev. 01 — as 12 especificações do Jonathan de 01/12/2026 aplicadas; 15/15 abas gravadas e formatadas no padrão das planilhas de gestão; Painel e Preço e Comissões religados às novas linhas; as 45 conferências em zero",
+  "situacao": "PROPOSTA MONTADA rev. 02 — 24 páginas em A4 paisagem, dois ambientes por folha, no layout da proposta do ICA · Michel Cezar Tuler. Dois cenários de ferragem.",
   "data": "2026-12-02",
   "numeros": {
     "ambientes": 15,
@@ -9,38 +9,108 @@
     "linhas_de_peca": 299,
     "pecas_cortadas": 661,
     "chapas": 152,
-    "custo_direto": 200428.10,
+    "custo_direto": 200428.1,
     "encargos_percentual": 0.1883,
     "base_do_modelo": 0.8118,
-    "mc_alvo_na_planilha": 0.40,
+    "mc_alvo_na_planilha": 0.4,
     "preco_de_venda": 616317.83,
     "mc_media_realizada": 0.487,
-    "margem_reais": 299867.90
+    "margem_reais": 299867.9
   },
   "abas": {
-    "300": "01 Apoio", "301": "02 Área de serviço", "302": "03 Banho social",
-    "303": "04 Cozinha", "304": "05 Escritório", "305": "06 Quarto de hóspedes",
-    "306": "07 Sala de estar", "307": "08 Sala de jantar", "308": "09 Suíte 01 (menina)",
-    "309": "10 Banho 01", "310": "11 Suíte 02 (menino)", "311": "12 Banho 02",
-    "312": "13 Lavabo", "313": "14 Suíte master", "314": "15 Banho da suíte master"
+    "300": "01 Apoio",
+    "301": "02 Área de serviço",
+    "302": "03 Banho social",
+    "303": "04 Cozinha",
+    "304": "05 Escritório",
+    "305": "06 Quarto de hóspedes",
+    "306": "07 Sala de estar",
+    "307": "08 Sala de jantar",
+    "308": "09 Suíte 01 (menina)",
+    "309": "10 Banho 01",
+    "310": "11 Suíte 02 (menino)",
+    "311": "12 Banho 02",
+    "312": "13 Lavabo",
+    "313": "14 Suíte master",
+    "314": "15 Banho da suíte master"
   },
   "linhas_de_referencia_por_aba": {
     "comentario": "custo direto / MC / primeira linha de conferência, 1-based — o Painel e o quadro ④ do Preço apontam para cá",
-    "01 Apoio": [17, 18, 77],
-    "02 Área de serviço": [25, 26, 209],
-    "03 Banho social": [16, 17, 60],
-    "04 Cozinha": [16, 17, 85],
-    "05 Escritório": [18, 19, 81],
-    "06 Quarto de hóspedes": [18, 19, 90],
-    "07 Sala de estar": [18, 19, 96],
-    "08 Sala de jantar": [17, 18, 81],
-    "09 Suíte 01 (menina)": [21, 22, 125],
-    "10 Banho 01": [16, 17, 65],
-    "11 Suíte 02 (menino)": [19, 20, 107],
-    "12 Banho 02": [15, 16, 47],
-    "13 Lavabo": [16, 17, 56],
-    "14 Suíte master": [18, 19, 88],
-    "15 Banho da suíte master": [19, 20, 110]
+    "01 Apoio": [
+      17,
+      18,
+      77
+    ],
+    "02 Área de serviço": [
+      25,
+      26,
+      209
+    ],
+    "03 Banho social": [
+      16,
+      17,
+      60
+    ],
+    "04 Cozinha": [
+      16,
+      17,
+      85
+    ],
+    "05 Escritório": [
+      18,
+      19,
+      81
+    ],
+    "06 Quarto de hóspedes": [
+      18,
+      19,
+      90
+    ],
+    "07 Sala de estar": [
+      18,
+      19,
+      96
+    ],
+    "08 Sala de jantar": [
+      17,
+      18,
+      81
+    ],
+    "09 Suíte 01 (menina)": [
+      21,
+      22,
+      125
+    ],
+    "10 Banho 01": [
+      16,
+      17,
+      65
+    ],
+    "11 Suíte 02 (menino)": [
+      19,
+      20,
+      107
+    ],
+    "12 Banho 02": [
+      15,
+      16,
+      47
+    ],
+    "13 Lavabo": [
+      16,
+      17,
+      56
+    ],
+    "14 Suíte master": [
+      18,
+      19,
+      88
+    ],
+    "15 Banho da suíte master": [
+      19,
+      20,
+      110
+    ]
   },
   "conferencias": {
     "45_conferencias_das_abas_somadas": 0,
@@ -51,13 +121,29 @@
   },
   "precos_estimados_a_confirmar": {
     "comentario": "gravados na Base (importada) A100:B105 em 01/12/2026 por causa das especificações novas — são ESTIMATIVAS minhas, nenhuma foi cotada",
-    "Puxador cava perfil Rometal": [95.0, "m"],
-    "Puxador Firenze": [180.0, "un"],
-    "Sistema de correr embutido no teto": [1200.0, "conjunto"],
-    "Vidro reflecta bronze": [380.0, "m²"],
-    "Esquadria de alumínio borda infinita": [450.0, "folha"]
+    "Puxador cava perfil Rometal": [
+      95.0,
+      "m"
+    ],
+    "Puxador Firenze": [
+      180.0,
+      "un"
+    ],
+    "Sistema de correr embutido no teto": [
+      1200.0,
+      "conjunto"
+    ],
+    "Vidro reflecta bronze": [
+      380.0,
+      "m²"
+    ],
+    "Esquadria de alumínio borda infinita": [
+      450.0,
+      "folha"
+    ]
   },
   "decisoes_pendentes_do_jonathan": [
+    "A MC alvo diferente por cenário quebra a paridade dos itens sem ferragem — se quiser a paridade de volta, as duas linhas precisam da mesma MC alvo",
     "Os 5 preços estimados acima — nenhum foi cotado; são o maior risco do orçamento",
     "Puxador slim nos armários superiores substituiu o pulsador das básculas (lavanderia e cozinha) — conflita com a regra 2 da casa, que mantém pulsador em porta de giro e báscula. Como o senhor especificou slim nos superiores, o slim ficou e o pulsador saiu",
     "Corrediça Blum Movento a R$ 400 — a Base da casa traz Corrediça a R$ 300 por gaveta",
@@ -65,5 +151,27 @@
     "Custo fixo mensal e DIAS DE PROJETO no bloco O LUCRO DO PROJETO do Painel",
     "A adega da cozinha e a cristaleira da sala de jantar eram o MESMO móvel contado duas vezes — ficou só a cristaleira, na sala de jantar (item 01 da aba 08)"
   ],
-  "proximo_passo": "A PROPOSTA — skill closer-vendas, Brand Template do Canva por autofill"
+  "proximo_passo": "A PROPOSTA — skill closer-vendas, Brand Template do Canva por autofill",
+  "proposta": {
+    "arquivos": [
+      "karelen/build-proposta.py",
+      "karelen/texto-proposta.py",
+      "karelen/proposta-itens.json",
+      "karelen/img/",
+      "proposta-karylen.html (gerado)",
+      "proposta-karylen.pdf (gerado)"
+    ],
+    "paginas": 24,
+    "mc_alvo_blum": 0.45,
+    "mc_alvo_hettich": 0.4,
+    "preco_blum": 730116,
+    "preco_hettich": 548908,
+    "diferenca": 181208,
+    "prazo": "150 dias corridos",
+    "pagamento": "20% na assinatura + 20% em 60, 90, 120 e 150 dias",
+    "aviso_ao_cliente": "a proposta declara, na página 2 e nas condições, que o orçamento saiu dos DETALHAMENTOS EXECUTIVOS e não dos renders do 3D, e que onde os dois divergem vale o detalhamento [decisão do Jonathan, 26/11/2026]",
+    "ferragem_que_nao_muda": "articulador AVENTOS das 17 básculas, pulsador TIP-ON de 5 frentes e a corrediça de abertura por toque de 8 gavetas são Blum nos DOIS cenários",
+    "o_que_muda": "94 dobradiças e 76 corrediças de gaveta",
+    "ATENCAO": "com MC alvo diferente por cenário (45% x 40%), os 31 móveis que NÃO levam ferragem saem com preços diferentes nas duas versões: R$ 45.437 da diferença total é só margem. O texto da proposta foi ajustado para falar em DUAS LINHAS do mesmo projeto, com garantia e condição comercial próprias, em vez de prometer paridade item a item."
+  }
 }
