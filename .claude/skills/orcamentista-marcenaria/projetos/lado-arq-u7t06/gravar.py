@@ -32,7 +32,7 @@ def fmt(sid, r0, r1, c0, c1, f, campos):
 def faixa(sid, r, bg, fg='#FFFFFF', bold=True, italic=False, size=10):
     return fmt(sid, r, r, 1, 11, {'backgroundColorStyle': {'rgbColor': rgb(bg)},
                'textFormat': {'bold': bold, 'italic': italic, 'fontSize': size, 'foregroundColorStyle': {'rgbColor': rgb(fg)}}},
-               'userEnteredFormat(backgroundColorStyle,textFormat)')
+               'userEnteredFormat.backgroundColorStyle,userEnteredFormat.textFormat')
 
 
 def numfmt(sid, r0, r1, c, pat, tipo='NUMBER'):
