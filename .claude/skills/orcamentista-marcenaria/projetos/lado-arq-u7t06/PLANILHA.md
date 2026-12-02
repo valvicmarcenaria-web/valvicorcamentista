@@ -11,12 +11,15 @@ Cópia do MODELO, na pasta Orçamentos Valvic, montada em 02/12/2026 no padrão 
 - MC alvo 40% (D7). NF 9%, sem cartão, sem RT e sem vendedor: tudo a confirmar.
 
 ## ⛔ Primeiro passo
-Na aba Base (importada), clique em D3 e depois em PERMITIR ACESSO. Até isso ser feito, as chapas e a ferragem Hettich
-ficam sem preço, e a conferência viva acusa 655 linhas a zero.
+Na aba Base (importada), clique em D3 e depois em PERMITIR ACESSO. Até isso ser feito, as chapas e a ferragem da casa
+ficam sem preço, e a conferência viva acusa as linhas a zero.
 
 ## O número esperado depois da autorização (`python3 simular.py`)
-- Custo direto: **R$ 243.631,74**
-- Preço com MC alvo de 40%: **R$ 754.945,27**
+- Custo direto: **R$ 259.236,24**
+- Preço com MC alvo de 40%: **R$ 801.390,54**
+- Ferragem na linha **Blum** (regra 17, garantia de 30 anos): dobradiça Clip Top, corrediça Blum por gaveta (R$ 300),
+  pulsador Tip-on no lugar do fecho toque e articulador Aventos HK-XS nas básculas (4 no aéreo da janela e 2 na cristaleira).
+  Na linha Hettich o preço seria R$ 754.945,27.
 - MC realizada: ≈ 49%, porque cada ambiente soma os pontos de complexidade, como na Karylen.
 
 ## Gravação
@@ -24,4 +27,5 @@ ficam sem preço, e a conferência viva acusa 655 linhas a zero.
 ⛔ Três lições do conector:
 - a máscara `fields` só aceita caminhos com ponto, nunca com parênteses;
 - em planilha pt-BR, o decimal do pasteData vai com vírgula (com ponto, o número vira texto ou data);
-- addConditionalFormatRule acrescenta regra em vez de substituir. As abas 01, 07, 10, 11, 13 e 15 ficaram com as regras em dobro: isso não muda a aparência.
+- addConditionalFormatRule acrescenta regra em vez de substituir: por isso cada pedido de aba começa apagando as regras antigas e limpando a grade;
+- a coluna F (QTD) usa '#,##0' nos inteiros e '#,##0.00' nos decimais; o formato '#,##0.##' mostrava "2,".

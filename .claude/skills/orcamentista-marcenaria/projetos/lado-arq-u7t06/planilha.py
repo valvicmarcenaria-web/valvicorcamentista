@@ -23,19 +23,22 @@ R = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(R))
 import levantamento as L
 
-OBRA = 'Lado Arq · U7T06 · casa completa · pranchas de marcenaria de 02/12/2026'
+OBRA = 'Lado Arq · U7T06 · casa completa · pranchas de marcenaria de 02/12/2026 · ferragem Blum'
 DIFIC_PTS = (('Médio', 0.05), ('Difícil', 0.10), ('Complexo', 0.20))
 
 # nome da aba, na ordem do levantamento
 ABA = {a: '%02d %s' % (i, a) for i, a in enumerate(L.AMBIENTES, 1)}
 
 # ── chaves de ferragem e terceiros: o nome do levantamento → a chave da Base ─────────────
+# ⭐ [Jonathan, 02/12/2026] "considere a linha blum na cotação" — as chaves da casa na Base:
+#    Dobradiça = Blum Clip Top · Corrediça = Blum, POR GAVETA · Pulsador = Blum Tip-on · Báscula HK-XS = Aventos.
+LINHA = 'Blum'
 CHAVE = {
-    'Corrediça Hettich': 'Corrediça Hettich', 'Dobradiça Hettich': 'Dobradiça Hettich',
+    'Corrediça Hettich': 'Corrediça', 'Dobradiça Hettich': 'Dobradiça', 'Fecho toque': 'Pulsador',
     'Espelho colado': 'Espelho prata colado', 'Vidro temperado': 'Vidro temperado 8 mm',
 }
 UN = {'Cava usinada': 'm', 'LED conjunto': 'm', 'Perfil de proteção de piso': 'm',
-      'Puxador cava alumínio bronze': 'm', 'Corrediça Hettich': 'par', 'Suporte de prateleira': 'jogo',
+      'Puxador cava alumínio bronze': 'm', 'Corrediça': 'por gaveta', 'Suporte de prateleira': 'jogo',
       'Sistema de correr Dominus': 'conjunto', 'Sistema de correr leve': 'conjunto',
       'Sistema de correr 3 folhas': 'conjunto', 'Kit porta de correr de passagem': 'conjunto',
       'Usinagem de ripa': 'ripa', 'Serralheria metalon': 'conjunto'}
@@ -166,7 +169,14 @@ def monta(amb):
             if v: A.add('', 'Insumo', '%s · %s, +10%%' % (k, d), '', '', v, 'm', '', '', '', k)
         # ferragem: soma por chave dentro do item, para não repetir linha
         fer = {}
-        for nome, q, k in it['ferr']:
+        ferr = list(it['ferr'])
+        # ⭐ báscula que abre PARA CIMA (aéreo da janela, cristaleira): na linha Blum é um AVENTOS HK-XS por frente,
+        #   no lugar do par de dobradiças e do par de pistões. A que abre para baixo segue com dobradiça e pistão.
+        sobe = sum(q for n_, q, k_ in ferr if n_ in ('Dobradiça (báscula)', 'Dobradiça (básculas)'))
+        if sobe:
+            ferr = [f for f in ferr if f[0] not in ('Dobradiça (báscula)', 'Dobradiça (básculas)') and f[2] != 'Pistão com amortecimento']
+            ferr.append(('Articulador Blum Aventos HK-XS (báscula que abre para cima)', sobe // 2, 'Báscula HK-XS'))
+        for nome, q, k in ferr:
             k = CHAVE.get(k, k)
             if k in fer: fer[k][1] += q
             else: fer[k] = [nome.split(' (')[0], q]

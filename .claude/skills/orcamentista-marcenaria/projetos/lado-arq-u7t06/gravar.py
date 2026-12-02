@@ -46,10 +46,14 @@ def cond(sid, n, formula, bg, fg=None, bold=True):
             'booleanRule': {'condition': {'type': 'CUSTOM_FORMULA', 'values': [{'userEnteredValue': formula}]}, 'format': f}}}}
 
 
+ANTES = {}   # sheetId → (linhas da grade, regras condicionais que já existem) · lido da planilha antes de regravar
 def aba(nome, d, sid):
     n, mk, tsv = d['n'], d['mk'], d['tsv']
     linhas = tsv.split('\n')
-    q = [
+    grade0, ncf = ANTES.get(sid, (n + 10, 0))
+    q = [{'deleteConditionalFormatRule': {'sheetId': sid, 'index': i}} for i in range(ncf - 1, -1, -1)]
+    q.append({'repeatCell': {'range': rng(sid, 1, grade0, 0, 11), 'cell': {}, 'fields': 'userEnteredValue,userEnteredFormat'}})
+    q += [
          {'pasteData': {'coordinate': {'sheetId': sid, 'rowIndex': 0, 'columnIndex': 0}, 'data': tsv,
                         'delimiter': '\t', 'type': 'PASTE_NORMAL'}}]
     # as três fórmulas de H:J na 1ª linha de peça, replicadas para todos os blocos
@@ -81,9 +85,13 @@ def aba(nome, d, sid):
         ini = fim = i
     # números
     q += [numfmt(sid, 5, n, 7, '"R$" #,##0.00', 'CURRENCY'), numfmt(sid, 5, n, 8, '"R$" #,##0.00', 'CURRENCY'),
-          numfmt(sid, 5, n, 9, '0.0000'), numfmt(sid, 5, n, 5, '#,##0.##'),
+          numfmt(sid, 5, n, 9, '0.0000'), numfmt(sid, 5, n, 5, '#,##0'),
           numfmt(sid, mk['ite_ini'], mk['ite_fim'], 7, '0%', 'PERCENT'), numfmt(sid, mk['mc'], mk['mc'], 8, '0.00%', 'PERCENT'),
           numfmt(sid, mk['conf'] + 1, mk['conf'] + 1, 8, '0')]
+    for i, l in enumerate(linhas, 1):
+        c = (l.split('\t') + [''] * 11)[5]
+        if re.fullmatch(r'-?\d+,\d+', c) or (c.startswith('=') and ('$I$' in c or 'Fita' in c or 'Filetagem' in c)):
+            q.append(numfmt(sid, i, i, 5, '#,##0.00'))
     q.append(fmt(sid, mk['log_ini'], mk['log_fim'], 5, 6, {'backgroundColorStyle': {'rgbColor': rgb(AMARELO)}},
                  'userEnteredFormat.backgroundColorStyle'))
     # regras condicionais: cabeçalho e total em navy, sub-cabeçalho de item em azul-acinzentado
@@ -102,6 +110,8 @@ def aba(nome, d, sid):
 
 
 def main():
+    for l in open('/tmp/claude-0/-home-user-valvicorcamentista/d6bcee0b-d5b9-5039-b724-10e7042fd7d5/scratchpad/cf.txt'):
+        a, b, c = map(int, l.split()); ANTES[a] = (b, c)
     o = PL.emitir()
     nomes = list(o)
     # ── estrutura: abas novas, nomes, intervalos nomeados, Base ─────────────────────────────

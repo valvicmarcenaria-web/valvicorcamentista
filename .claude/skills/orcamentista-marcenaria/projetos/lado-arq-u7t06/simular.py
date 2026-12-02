@@ -3,7 +3,7 @@
 Serve para conferir o que a planilha deve mostrar depois que o IMPORTRANGE for autorizado."""
 import math, planilha as PL, levantamento as L
 BASE = {'MDF Branco TX 18': 400, 'MDF Branco TX 15': 350, 'MDF Branco TX 6': 250, 'Fita cor': 3, 'Fita Branco TX': 2,
-        'Filetagem automática': 2.5, 'Dobradiça Hettich': 50, 'Corrediça Hettich': 150, 'Cava usinada': 50,
+        'Filetagem automática': 2.5, 'Dobradiça': 50, 'Corrediça': 300, 'Pulsador': 100, 'Báscula HK-XS': 250, 'Cava usinada': 50,
         'Desempenador de porta': 100, 'Cabideiro': 120, 'LED conjunto': 150, 'Fonte de LED': 120,
         'Sistema de correr Dominus': 800, 'Suporte de prateleira': 6.5, 'Perfil de proteção de piso': 15,
         'Espelho prata colado': 600, 'Corte por peça': 2.5}

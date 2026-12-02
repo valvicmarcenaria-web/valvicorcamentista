@@ -9,7 +9,7 @@ R = pathlib.Path(__file__).resolve().parent
 o = PL.emitir()
 P = "'Preço e Comissões'!"
 out = {}
-out['Painel!B2'] = [['  ' + PL.OBRA + ' · 16 ambientes · ferragem Hettich · ⛔ pedra, vidro de box, eletro e '
+out['Painel!B2'] = [['  ' + PL.OBRA + ' · 16 ambientes · ⛔ pedra, vidro de box, eletro e '
                      'luminária fora · ⚠ preço é PISO enquanto a Base (importada) não for autorizada']]
 out['Painel!B7:J7'] = [['=COUNTA($B$22:$B$41)&" ambiente(s)"', '', '=$D$42&" itens"', '', '=$E$42&" chapas"', '',
                         '=$K$42', '', "=%s$E$33" % P]]
