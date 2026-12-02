@@ -33,6 +33,14 @@ TOUCH     = 500.0   # corrediça touch (regra 5) — substitui corrediça E puls
 MAOFRAN   = 300.0   # mão francesa invisível (serralheiro), por peça
 REGUL     = 900.0   # ⚠ coluna de altura regulável 50/70 — ESTIMADO, não está na Base
 CAVA, CORRER2, CORRER3, TRILHO, PIVO, CABIDE = 50.0, 700.0, 850.0, 350.0, 120.0, 60.0
+# ── [Jonathan, 01/12/2026] especificacoes que entram DESCRITAS na proposta ──
+ROMETAL   = 95.0    # ⚠ puxador cava com perfil Rometal, por METRO — ESTIMADO
+SLIM      = 35.0    # puxador slim, por unidade — ja esta na Base
+FIRENZE   = 180.0   # ⚠ puxador Firenze de porta comprida, por un — ESTIMADO
+TRILHO_T  = 1200.0  # ⚠ sistema deslizante EMBUTIDO NO TETO, conjunto — ESTIMADO
+REFLECTA  = 380.0   # ⚠ vidro reflecta bronze, m² — ESTIMADO
+ESQUADRIA = 450.0   # ⚠ esquadria de aluminio borda infinita, por folha — ESTIMADO
+PORTA_ESP = 700.0   # porta de espelho em perfil de aluminio — ja esta na Base
 
 ITENS = []          # (ambiente, nome, Item)
 
@@ -98,10 +106,12 @@ class I:
 
 # ══════════════ 01 · APOIO ════════════════════════════════════════════════
 a = '01 Apoio'
-I(a, 'Armário de portas de correr', '240 × 265 × 70') \
- .caixa(240,265,70,prat=9,div=2).frente(80,265,3) \
+I(a, 'Armário de portas de correr', '240 × 265 × 70 · 3 folhas de PASSAGEM de 30 mm, trilho embutido no teto') \
+ .caixa(240,265,70,prat=9,div=2) \
+ .frente(80,265,3,15,'folha de passagem 30 mm · 1ª camada') \
+ ._p('folha de passagem 30 mm · 2ª camada',80,265,3,15,0.0) \
  .prat(9,92).f(CORR,2,'corrediça Movento').f(CAVA,2,'cava usinada') \
- .t(CORRER3+TRILHO,'sistema de correr 3 portas')
+ .t(TRILHO_T,'sistema deslizante EMBUTIDO NO TETO · 3 folhas de passagem')
 I(a, 'Painel de TV e rodapé', '383 × 270').painel(383,270)
 I(a, 'Rack suspenso com frentes em palhinha', '191,2 × 22 × 45') \
  .caixa(191.2,22,45,fundo=False).f(CORR,4,'corrediça Movento') \
@@ -113,21 +123,22 @@ a = '02 Área de serviço'
 I(a, 'Estante aberta da despensa', '212 × 180 × 45') \
  .caixa(212,180,45,prat=4).prat(4,212)
 I(a, 'Gaveteiro da despensa', '210 × 90 × 45') \
- .caixa(210,90,45).frente(70,39,6).f(CORR,6,'corrediça Movento').f(CAVA,6,'cava usinada')
+ .caixa(210,90,45).frente(70,39,6).f(CORR,6,'corrediça Movento')\
+ .f(ROMETAL,6,'puxador cava perfil Rometal')
 I(a, 'Coluna lateral', '50 × 270 × 45').caixa(50,270,45,prat=2).prat(2,50)
-I(a, 'Armários da elevação C', '50 × 93 e 40 × 40') \
- .caixa(50,93,45).frente(50,93,1).f(DOBR,2,'dobradiça Blum') \
- .caixa(40,40,45).frente(40,40,1).f(DOBR,2,'dobradiça Blum') \
+I(a, 'Armários da elevação C', '50 × 93 e 40 × 40 · inferior em cava Rometal, superior em puxador slim') \
+ .caixa(50,93,45).frente(50,93,1).f(DOBR,2,'dobradiça Blum').f(ROMETAL,1,'puxador cava perfil Rometal') \
+ .caixa(40,40,45).frente(40,40,1).f(DOBR,2,'dobradiça Blum').f(SLIM,1,'puxador slim') \
  ._p('prateleira',50,45,3,18,3*2*(50+45)/100).prat(3,50)
-I(a, 'Porta de vidro da despensa', '79,9 × 209') \
- .t(VIDRO*79.9*209/1e4+200,'vidraceiro')
+I(a, 'Porta de vidro da despensa', '79,9 × 209 · porta comprida, puxador Firenze') \
+ .t(VIDRO*79.9*209/1e4+200,'vidraceiro').f(FIRENZE,1,'puxador Firenze')
 
 # ══════════════ 03 · BANHO SOCIAL ═════════════════════════════════════════
 a = '03 Banho social'
-I(a, 'Espelheira de correr com LED', '150 × 160 × 15') \
+I(a, 'Espelheira de correr com LED', '150 × 160 × 15 · 2 portas de ESPELHO PRATA em perfil de alumínio anodizado, borda infinita') \
  .caixa(150,160,15,prat=4).prat(4,150) \
- .t(ESPELHO*150*160/1e4*1.1,'espelho Crystal Prata 5 mm, 2 folhas') \
- .t(CORRER2,'sistema de correr 2 portas').t(LED*3.0,'iluminação LED')
+ .t(PORTA_ESP*2,'porta de espelho prata ×2 · perfil de alumínio anodizado, borda infinita') \
+ .t(TRILHO_T,'sistema deslizante EMBUTIDO').t(LED*3.0,'iluminação LED')
 I(a, 'Prateleira em Imbuia sob a bancada', '150 × 22') \
  ._p('prateleira em Imbuia',150,22,1,18,2*(150+22)/100)
 
@@ -140,26 +151,23 @@ a = '04 Cozinha'
 # VIDRO LAQUEADO. O detalhamento nao poe gavetas neste armario (so 3 folhas
 # de vidro de 132,6 / 131 / 132,9); as 16 gavetas de frente de vidro estao
 # na SALA DE JANTAR, logo abaixo da cristaleira — o laqueado foi para la.
-I(a, 'ADEGA — armário de portas de vidro', '408,5 × 60 × 35') \
- .caixa(408.5,60,35,prat=1,div=2).prat(1,131) \
- .f(DOBR,6,'dobradiça Blum') \
- .t(VIDRO*408.5*60/1e4*1.1+200,'3 folhas de vidro temperado (vidraceiro)') \
- .t(900,'serralheria: perfil metálico de moldura das 3 folhas') \
- .t(LED*4.1,'LED das prateleiras da adega')
+# ⛔ [Jonathan, 01/12/2026] A ADEGA SAIU DA COZINHA. É a CRISTALEIRA da
+# sala de jantar — estava contada duas vezes. Ver 08 Sala de jantar.
 
 # --- ILHA -----------------------------------------------------------------
-I(a, 'ILHA com chopeira', '370 × 90 × 90') \
+I(a, 'ILHA com chopeira', '370 × 90 × 90 · inferior, cava perfil Rometal') \
  .caixa(370,90,90,div=3).frente(91.5,87,1).frente(91.5,38.5,4) \
  .frente(91.5,20,2).frente(91.5,19.1,1) \
- .f(DOBR,2,'dobradiça Blum').f(CORR,7,'corrediça Movento').f(CAVA,7,'cava usinada') \
+ .f(DOBR,2,'dobradiça Blum').f(CORR,7,'corrediça Movento') \
+ .f(ROMETAL,7,'puxador cava perfil Rometal') \
  .t(300,'serralheiro: recorte e ponto da chopeira')
 
 # --- RESTANTE: tudo o mais da cozinha num item so -------------------------
-I(a, 'RESTANTE da cozinha', 'elevação A, 590,5 × 270') \
+I(a, 'RESTANTE da cozinha', 'elevação A, 590,5 × 270 · inferiores em cava Rometal, superiores em puxador slim') \
  .caixa(408,90,35,prat=1,div=4).frente(82,35,10).frente(82,20,3) \
- .f(BASC_S,13,'Aventos HK-S').f(PULS,13,'Tip-on').f(DOBR,26,'dobradiça Blum').prat(1,408) \
+ .f(BASC_S,13,'Aventos HK-S').f(SLIM,13,'puxador slim').f(DOBR,26,'dobradiça Blum').prat(1,408) \
  .caixa(408.5,80,77,div=3).frente(112.8,38.5,4) \
- .f(CORR,4,'corrediça Movento').f(CAVA,4,'cava usinada') \
+ .f(CORR,4,'corrediça Movento').f(ROMETAL,4,'puxador cava perfil Rometal') \
  .caixa(59.6,70,77,fundo=False).caixa(70,90,77,fundo=False)
 
 # ══════════════ 05 · ESCRITÓRIO ═══════════════════════════════════════════
@@ -167,7 +175,7 @@ a = '05 Escritório'
 I(a, 'Painel de parede', '270 × 270').painel(270,270)
 I(a, 'Prateleiras com mão francesa invisível', '2 × 260 × 20') \
  ._p('prateleira',260,20,2,18,2*2*(260+20)/100).t(MAOFRAN*2,'mão francesa invisível ×2')
-I(a, 'Escrivaninha com nicho e 4 gavetas', '190,7 × 75 × 50') \
+I(a, 'Escrivaninha com nicho e 4 gavetas', '190,7 × 75 × 50 · puxador cava') \
  .caixa(190.7,75,50,div=1).frente(45,17,4) \
  .f(CORR,4,'corrediça Movento').f(CAVA,4,'cava usinada')
 I(a, 'Lateral de fechamento', '65 × 64,8 × 50').caixa(65,64.8,50,fundo=False)
@@ -179,19 +187,16 @@ I(a, 'Guarda-roupa de correr em vidro canelado', '170 × 260 × 60') \
  .caixa(170,260,60,prat=2,div=1).frente(82.5,16,8).prat(2,170) \
  .f(CORR,8,'corrediça Movento').f(CAVA,8,'cava usinada').f(CABIDE,1,'cabideiro') \
  .t(VIDRO*170*260/1e4*1.1,'vidro canelado 2 folhas').t(CORRER2+TRILHO,'sistema de correr')
-I(a, 'Painel-porta de passagem', '105 × 265').painel(105,265).f(DOBR,3,'dobradiça Blum')
+# ⛔ [Jonathan, 01/12/2026] 'Painel-porta de passagem' NÃO EXISTE.
 I(a, 'Painel da cabeceira em Freijó Puro', '268 × 225').painel(268,225)
 I(a, 'Mesa de cabeceira suspensa', '60 × 24 × 35') \
  .caixa(60,24,35,fundo=False).frente(29,20,2).f(CORR,2,'corrediça Movento') \
  .t(PALHA*60*20/1e4*1.2,'palhinha das 2 frentes')
-I(a, 'Torre com gavetas em palhinha', '60 × 270 × 60') \
- .caixa(60,270,60,prat=2).frente(54,18,4).prat(2,60).f(CORR,4,'corrediça Movento') \
- .t(PALHA*54*18*4/1e4*1.2,'palhinha das 4 frentes')
-
+# ⛔ [Jonathan, 01/12/2026] 'Torre com gavetas em palhinha' NÃO EXISTE.
 # ══════════════ 07 · SALA DE ESTAR ════════════════════════════════════════
 a = '07 Sala de estar'
 I(a, 'Painel de parede acima do rack', '415 × 198').painel(415,198)
-I(a, 'Rack com básculas e gavetas em ripado vazado', '415 × 72 × 50') \
+I(a, 'Rack com básculas e gavetas em ripado vazado', '415 × 72 × 50 · puxador cava') \
  .caixa(415,72,50,prat=1,div=4).frente(82,20,5).frente(82,29,5) \
  ._p('ripa do vazado 2×2 · 2ª camada',82,20,5,18,0.0)._p('ripa do vazado 2×2 · 2ª camada',82,29,5,18,0.0) \
  .f(BASC_XS,5,'Aventos HK-xs').f(PULS,5,'Tip-on') \
@@ -204,9 +209,15 @@ I(a, 'Parede ripada com porta pivotante oculta', '320 × 270') \
 
 # ══════════════ 08 · SALA DE JANTAR ═══════════════════════════════════════
 a = '08 Sala de jantar'
-I(a, 'Cristaleira com portas de vidro', '150 × 175 × 35') \
+# ⭐ [Jonathan, 01/12/2026] É a que eu chamava de ADEGA na cozinha. O nome
+#   certo é CRISTALEIRA e ela compõe a SALA. Só a estante com as DUAS portas
+#   de vidro: prateleiras de MDF com reforço em aço, portas em VIDRO REFLECTA
+#   BRONZE com esquadria de borda infinita e LED instalado.
+I(a, 'Cristaleira com 2 portas de vidro', '150 × 175 × 35 · prateleiras com reforço em aço · vidro REFLECTA BRONZE em esquadria de borda infinita · LED') \
  .caixa(150,175,35,prat=4,div=1).prat(4,150).f(DOBR,4,'dobradiça Blum') \
- .t(VIDRO*150*175/1e4*1.1+200,'2 folhas de vidro (vidraceiro)')
+ .t(REFLECTA*150*175/1e4*1.1,'2 folhas de vidro reflecta bronze') \
+ .t(ESQUADRIA*2,'esquadria de alumínio · borda infinita, 2 folhas') \
+ .t(LED*3.0,'iluminação LED das prateleiras')
 I(a, 'Gaveteiro de 16 gavetas sob a pedra', '372,5 × 87 × 40') \
  .caixa(372.5,87,40,div=3,fundo=True) \
  .f(CORR,16,'corrediça Movento').f(CAVA,16,'cava usinada').frente(92.6,19.3,16)
@@ -277,22 +288,22 @@ def fechar():
 
 # ══════════════ 2b · ÁREA DE SERVIÇO — complemento (lavanderia) ═══════════
 a = '02 Área de serviço'
-I(a, 'Armário de básculas da lavanderia', '170 × 80 × 40') \
+I(a, 'Armário de básculas da lavanderia', '170 × 80 × 40 · superior, puxador slim') \
  .caixa(170,80,40,div=1).frente(85,37.5,4) \
- .f(BASC_S,4,'Aventos HK-S').f(PULS,4,'Tip-on').f(DOBR,8,'dobradiça Blum')
-I(a, 'Armários sob a bancada em L', '170 + 200 × 88 × 60') \
+ .f(BASC_S,4,'Aventos HK-S').f(SLIM,4,'puxador slim').f(DOBR,8,'dobradiça Blum')
+I(a, 'Armários sob a bancada em L', '170 + 200 × 88 × 60 · inferior, cava perfil Rometal') \
  .caixa(170,88,60,div=1).caixa(200,88,60,div=2) \
  .frente(63.8,88,2).frente(41,88,1).frente(60,88,1) \
- .f(DOBR,8,'dobradiça Blum').f(CAVA,4,'cava usinada').prat(1,41) \
+ .f(DOBR,8,'dobradiça Blum').f(ROMETAL,4,'puxador cava perfil Rometal').prat(1,41) \
  .f(CABIDE,1,'cabideiro inox')
-I(a, 'Armários da elevação A', '40 × 80  ·  70 + 64 + 64 × 88') \
+I(a, 'Armários da elevação A', '40 × 80  ·  70 + 64 + 64 × 88 · superior, puxador slim') \
  .caixa(40,80,40,prat=1).caixa(70,88,60).caixa(128,88,60,div=1) \
- .frente(64,78,2).f(DOBR,4,'dobradiça Blum').prat(1,40)
+ .frente(64,78,2).f(DOBR,4,'dobradiça Blum').f(SLIM,2,'puxador slim').prat(1,40)
 I(a, 'Painel de fechamento da elevação A', '89,6 × 255').painel(89.6,255)
-I(a, 'Armário alto e nicho da elevação E', '40 × 40  ·  30') \
- .caixa(40,40,40).caixa(30,30,40,fundo=False).f(DOBR,2,'dobradiça Blum')
-I(a, 'Porta de vidro da área de serviço', '80 × 209') \
- .t(VIDRO*80*209/1e4*1.1+200,'vidraceiro')
+I(a, 'Armário alto e nicho da elevação E', '40 × 40  ·  30 · superior, puxador slim') \
+ .caixa(40,40,40).caixa(30,30,40,fundo=False).f(DOBR,2,'dobradiça Blum').f(SLIM,1,'puxador slim')
+I(a, 'Porta de vidro da área de serviço', '80 × 209 · porta comprida, puxador Firenze') \
+ .t(VIDRO*80*209/1e4*1.1+200,'vidraceiro').f(FIRENZE,1,'puxador Firenze')
 
 # ══════════════ 9 · SUÍTE 01 (menina) ═════════════════════════════════════
 a = '09 Suíte 01 (menina)'
@@ -300,10 +311,10 @@ I(a, 'Painel ripado da elevação A', '304,5 × 110') \
  .painel(304.5,110,ripado=True)
 I(a, 'Prateleiras com mão francesa invisível', '2 × 100 × 27') \
  ._p('prateleira em Tauari',100,27,2,18,2*2*(100+27)/100).t(MAOFRAN*2,'mão francesa invisível ×2')
-I(a, 'Escrivaninha com altura regulável', '282,5 × 50') \
+# ⛔ [Jonathan, 01/12/2026] regulagem de altura é IMPOSSÍVEL de fazer aqui.
+I(a, 'Escrivaninha com 4 gavetas', '282,5 × 50 · ALTURA FIXA') \
  .caixa(282.5,50,50,div=3,fundo=False).frente(70,12,4) \
- .f(TOUCH,4,'corrediça TOUCH (fecho toque)') \
- .t(REGUL,'⚠ mecanismo de altura regulável 50/70 cm')
+ .f(TOUCH,4,'corrediça TOUCH (fecho toque)')
 I(a, 'Painel, porta de correr e rodapé (elev. B)', '437,5 × 270') \
  .painel(437.5,270).frente(90,260,1) \
  .t(CORRER2+TRILHO,'sistema de correr')
@@ -325,10 +336,10 @@ I(a, 'Painel e porta (elev. B)', '437,5 × 260') \
 I(a, 'Painel ripado e nichos Tauari (elev. C)', '304,5 × 208 · ripas 10×2') \
  .painel(304.5,208,ripado=True) \
  .caixa(70,20,25,fundo=True).caixa(70,20,25,fundo=True)
-I(a, 'Escrivaninha com altura regulável', '304,5 × 50') \
+# ⛔ [Jonathan, 01/12/2026] regulagem de altura é IMPOSSÍVEL de fazer aqui.
+I(a, 'Escrivaninha com 4 gavetas', '304,5 × 50 · ALTURA FIXA') \
  .caixa(304.5,50,50,div=3,fundo=False).frente(70,12,4) \
- .f(TOUCH,4,'corrediça TOUCH (fecho toque)') \
- .t(REGUL,'⚠ mecanismo de altura regulável 50/70 cm')
+ .f(TOUCH,4,'corrediça TOUCH (fecho toque)')
 I(a, 'Guarda-roupa de 3 portas de correr (elev. D)', '437,5 × 270 × 60') \
  .caixa(437.5,270,60,prat=3,div=2).frente(145.8,268,3) \
  .prat(3,145).f(CABIDE,2,'cabideiro') \
@@ -344,10 +355,7 @@ I(a, 'Torre de armário', '58 × 270 × 35') \
 I(a, 'Gaveteiro sob a bancada', '123 × 61 × 45') \
  .caixa(123,61,45,fundo=True).frente(121,20,3) \
  .f(CORR,3,'corrediça Movento').f(CAVA,3,'cava usinada')
-I(a, 'Espelho com fixação flutuante e LED', '123 × 152,5') \
- .t(ESPELHO*123*152.5/1e4*1.1,'espelho Crystal Prata 5 mm') \
- .t(LED*3.0,'iluminação LED')
-
+# ⛔ [Jonathan, 01/12/2026] o espelho NÃO EXISTE neste banho.
 # ══════════════ 12 · BANHO 02 (da suíte do menino) ════════════════════════
 # MDF GIANDUIA-LIDER. Ambiente de 235 × 270. ⛔ bancada esculpida em pietra
 # (110 × 55 × 20, cuba 60 × 35), louças e metais Mix and Match: não são nossos.
@@ -355,10 +363,7 @@ a = '12 Banho 02'
 I(a, 'Gaveteiro sob a bancada', '110 × 61 × 45') \
  .caixa(110,61,45,fundo=True).frente(108,20,3) \
  .f(CORR,3,'corrediça Movento').f(CAVA,3,'cava usinada')
-I(a, 'Espelho com fixação flutuante e LED', '110 × 150') \
- .t(ESPELHO*110*150/1e4*1.1,'espelho Crystal Prata 5 mm') \
- .t(LED*2.7,'iluminação LED')
-
+# ⛔ [Jonathan, 01/12/2026] o espelho NÃO EXISTE neste banho.
 # ══════════════ 13 · LAVABO ═══════════════════════════════════════════════
 # MDF GIANDUIA-LIDER. ⛔ bancada e cuba esculpida em pedra, espelho redondo
 # com moldura e revestimento: conferir com a prancha 02/04 a 04/04.

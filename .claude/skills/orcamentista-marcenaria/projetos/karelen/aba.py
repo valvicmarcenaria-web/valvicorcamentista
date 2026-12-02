@@ -89,6 +89,9 @@ FITA_CH, FILE_CH = 'Fita cor', 'Filetagem automática'
 #   mudou na Base de Custos, mudou aqui. As chaves abaixo são as que a aba
 #   `Base (importada)` realmente tem — conferidas uma a uma em 27/11/2026.
 CH_FER = [
+    ('rometal',          'Puxador cava perfil Rometal'),
+    ('firenze',          'Puxador Firenze'),
+    ('slim',             'Puxador slim'),
     ('corrediça touch',  'Corrediça touch Blum'),
     ('corrediça movento','Corrediça Blum Movento'),
     ('dobradiça',        'Dobradiça Blum Clip Top'),
@@ -101,6 +104,11 @@ CH_FER = [
     ('cabideiro',        'Cabideiro'),
 ]
 CH_TER = [
+    ('porta de espelho',  'Porta de espelho em alumínio'),
+    ('porta de passagem', 'Sistema de correr embutido no teto'),
+    ('embutido',          'Sistema de correr embutido no teto'),
+    ('reflecta',          'Vidro reflecta bronze'),
+    ('esquadria',         'Esquadria de alumínio borda infinita'),
     ('palhinha',          'Palhinha natural'),
     ('espelho',           'Espelho prata colado'),
     ('vidro canelado',    'Vidro canelado'),
@@ -127,6 +135,11 @@ UN_CH = {
     'Serralheria · fixação em balanço': (300.0, 'conjunto'),
     'Serralheria · perfil de moldura': (900.0, 'conjunto'),
     'Mecanismo de altura regulável': (900.0, 'un'),
+    # ── [Jonathan, 01/12/2026] ⚠ ESTIMADOS, a confirmar na Base ──────────
+    'Sistema de correr embutido no teto': (1200.0, 'conjunto'),
+    'Vidro reflecta bronze': (380.0, 'm²'),
+    'Esquadria de alumínio borda infinita': (450.0, 'folha'),
+    'Porta de espelho em alumínio': (700.0, 'folha'),
 }
 
 def chave_de(nome, tabela, default):
@@ -219,7 +232,7 @@ def pecas_e_fim(A, itens_amb):
         for nome, q, v in it.fers:
             r = len(A.ln) + 1
             k = chave_de(nome, CH_FER, 'Dobradiça')
-            un = 'm' if k == 'Cava usinada' else ('por gaveta' if 'touch' in k.lower() else 'un')
+            un = 'm' if 'cava' in k.lower() else ('por gaveta' if 'touch' in k.lower() else 'un')
             A.add('', 'Ferragem', nome, '', '', q, un, F_H(r), F_I(r), F_J(r), k)
         for nome, v in it.ters:
             r = len(A.ln) + 1

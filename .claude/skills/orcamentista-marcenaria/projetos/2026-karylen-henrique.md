@@ -817,3 +817,80 @@ no meio de um bloco já entra formatada.
 ⛔ Duas versões foram rejeitadas antes desta: a primeira com faixas
 azul-marinho inventadas, a segunda copiando o `00 Ambiente (modelo)`. O que
 vale é o padrão das planilhas de gestão.
+
+---
+
+## ⭐⭐⭐ REV. 01 — AS 12 ESPECIFICAÇÕES DO JONATHAN [01/12/2026]
+
+O senhor mandou, ambiente por ambiente, o que precisa constar **descrito** na
+proposta. Tudo entrou no levantamento (`karelen/itens.py`), foi regerado e
+regravado nas abas. O que mudou:
+
+| nº | ambiente | o que o senhor disse | o que eu fiz |
+|---|---|---|---|
+| 1 | 01 Apoio | portas deslizantes são **portas de passagem de 30 mm, trilho embutido no teto** | 3 folhas de 30 mm (duas camadas de 15) + conjunto de trilho embutido; a descrição do item diz isso |
+| 2 | 02 Despensa/Área | inferiores em **cava perfil Rometal**, superiores em **puxador slim**, portas compridas em **Firenze** | chave nova por metro nos inferiores, slim por unidade nos superiores, Firenze nas duas portas de vidro |
+| 3 | 03 Banho social | portas de **espelho prata em perfil de alumínio anodizado, borda infinita**, sistema deslizante embutido | 2 folhas de porta de espelho + trilho embutido; LED mantido |
+| 4 | 04 Cozinha | a **adega vira ambiente sala**; prateleiras de MDF com **reforço em aço metalon**, portas em **vidro reflecta bronze com esquadria de borda infinita**, com **LED** | a adega saiu da cozinha e virou a cristaleira da sala de jantar, com alma de aço, reflecta bronze, esquadria e LED |
+| 4b | 04 Cozinha | inferiores em **cava Rometal**, superiores em **slim** | ilha e inferiores em Rometal por metro; as 13 básculas da elevação A em slim |
+| 5 | 05 Escritório | puxadores em **cava** | já estava em cava usinada |
+| 6 | 06 Quarto de hóspedes | **os itens 3 e 6 não existem** | removidos o painel-porta de passagem e a torre de gavetas em palhinha; o ambiente passou de 6 para 4 itens |
+| 7 | 07 Sala de estar | **rack com puxador cava** | já estava em cava usinada |
+| 8 | 08 Sala de jantar | o que eu chamei de adega **é CRISTALEIRA** | item 01 da aba virou `Cristaleira com 2 portas de vidro` |
+| 9 | 09 Suíte 01 | a escrivaninha **não pode ter regulagem** | altura FIXA, corrediça touch nas 4 gavetas, sem motor nem coluna de regulagem |
+| 10 | 10 Banho 01 | **o item 3 não existe** | removido o espelho de fixação flutuante com LED |
+| 11 | 11 Suíte 02 | idem escrivaninha | altura FIXA |
+| 12 | 12 Banho 02 | **idem Banho 01** | removido o espelho de fixação flutuante com LED |
+
+### ⚠ Cinco preços que eu ESTIMEI — nenhum foi cotado
+
+Gravados na `Base (importada)`, linhas 100 a 105, com aviso em vermelho:
+
+| chave | preço | unidade |
+|---|---|---|
+| Puxador cava perfil Rometal | **R$ 95,00** | m |
+| Puxador Firenze | **R$ 180,00** | un |
+| Sistema de correr embutido no teto | **R$ 1.200,00** | conjunto |
+| Vidro reflecta bronze | **R$ 380,00** | m² |
+| Esquadria de alumínio borda infinita | **R$ 450,00** | folha |
+
+São o maior risco do orçamento. O Firenze e o Rometal entram em muita peça.
+
+### ⚠ Um conflito com a regra 2 da casa
+
+A **regra 2** manda manter **pulsador em porta de giro e báscula** — só gaveta
+é que não leva pulsador. O senhor especificou **slim nos superiores**, e os
+superiores da lavanderia e da cozinha são **básculas**. Eu obedeci a sua
+especificação: **o slim entrou e o pulsador saiu** dessas 17 básculas. Se a
+intenção era slim só nas portas de giro, é uma linha para desfazer.
+
+### ⭐ A adega e a cristaleira eram o MESMO móvel
+
+Estavam contadas duas vezes, uma na cozinha e uma na sala de jantar. Ficou só
+uma, na sala de jantar. Isso sozinho tirou um móvel do orçamento.
+
+## ✅ FECHAMENTO DA REV. 01 — 02/12/2026
+
+| | |
+|---|---|
+| ambientes | **15** |
+| itens | **59** (eram 64) |
+| linhas de peça | 299 |
+| peças cortadas | 661 |
+| chapas | **152** |
+| **custo direto** | **R$ 200.428,10** |
+| encargos | 18,83% → R$ 116.021,83 |
+| base | 81,18% |
+| MC alvo (D7), escolha do Jonathan | **40%** — dentro da faixa ideal da casa |
+| **preço de venda** | **R$ 616.317,83** |
+| MC média realizada | **48,7%** → R$ 299.867,90 |
+| as 45 conferências | **zero**, e a soma dos valores absolutos também é zero |
+
+⭐ A MC realizada fica acima da alvo porque cada ambiente soma os **pontos de
+complexidade** à MC do projeto. É o desenho: o ambiente difícil paga mais.
+
+⭐ Todas as 15 abas estão no **padrão das planilhas de gestão**, e o Painel e o
+quadro ④ do Preço e Comissões apontam para as linhas novas de cada aba — as
+referências estão listadas em `karelen/progresso.json`.
+
+**Próximo passo: a PROPOSTA.**
