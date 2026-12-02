@@ -492,29 +492,47 @@ for i in range(0, len(ORDEM), 2):
                       foot=False))
 
 # 15 · a ferragem ──────────────────────────────────────────────────────────────
-P.append(page(hero('pg43', 'A FERRAGEM', '42%') + """
-<div style="position:absolute;left:18mm;right:18mm;top:94mm;bottom:17mm">
- <div class="cols2">
+P.append(page("""<div class="pad">
+ <div class="eyebrow ln">A FERRAGEM — O QUE NINGUÉM VÊ E TODO MUNDO USA</div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:11mm;margin-top:8mm">
   <div>
-   <div class="eyebrow ln">A FERRAGEM — O QUE NINGUÉM VÊ E TODO MUNDO USA</div>
-   <h1 style="margin-top:8mm">A parte do móvel que vocês só descobrem no terceiro ano.</h1>
+   <h1>A parte do móvel que vocês só descobrem no terceiro ano.</h1>
+   <p class="lead" style="margin-top:8mm">Chapa, cor e puxador vocês conferem no dia da entrega.
+   Dobradiça, corrediça e articulador, não: essas vocês só descobrem no terceiro ano, quando a
+   porta começa a cair, a gaveta a raspar ou a báscula a não parar mais onde você deixou.</p>
+   <p style="margin-top:5mm">É por isso que a ferragem tem folha própria neste caderno — e dois
+   cenários abertos, para vocês decidirem com a informação na mão.</p>
   </div>
   <div>
-   <p>Chapa, cor e puxador vocês conferem no dia da entrega. Dobradiça e corrediça, não: essas
-   vocês só descobrem no terceiro ano, quando a porta começa a cair ou a gaveta a raspar. É por
-   isso que a ferragem tem folha própria neste caderno — e dois cenários abertos, para vocês
-   decidirem com a informação na mão.</p>
-   <p style="margin-top:5mm">A comparação entre os dois é série contra série, pelo mesmo tipo de
-   ensaio: ciclos de abrir e fechar na dobradiça. Comparar marca com marca não diz nada, porque
+   <p>A comparação entre os dois é <b>série contra série</b>, pelo mesmo tipo de ensaio: ciclos de
+   abrir e fechar na dobradiça, pela norma europeia. Comparar marca com marca não diz nada, porque
    cada fabricante tem linha de entrada e linha de topo, e o ensaio muda muito de uma para a
-   outra. Nos dois cenários desta casa entram as séries de topo de cada fabricante. E o conjunto
-   não é híbrido: <b>ou a casa inteira sai com ferragem de uma, ou sai com ferragem da outra</b> —
-   dobradiça, corrediça de gaveta e articulador de báscula, tudo junto.</p>
+   outra. Nos dois cenários desta casa entram as séries de topo de cada fabricante.</p>
+   <p style="margin-top:5mm">E o conjunto não é híbrido: <b>ou a casa inteira sai com ferragem de
+   uma, ou sai com ferragem da outra</b> — dobradiça, corrediça de gaveta e articulador de
+   báscula, tudo junto. Não há ferragem de uma marca escondida dentro do cenário da outra.</p>
    <p style="margin-top:5mm">A Valvic articula todas as soluções do projeto, e a ferragem é uma
    delas. Ela não é item que vocês compram à parte: sai no mesmo contrato da marcenaria, já
-   instalada e regulada, e a Valvic responde por ela. Nas folhas seguintes, cada cenário com o
-   que tem atrás de si.</p>
+   instalada e regulada, e a Valvic responde por ela. Vocês não contratam mais ninguém.</p>
   </div>
+ </div>
+ <div class="faixa" style="margin-top:11mm;grid-template-columns:1fr 1fr 1fr;gap:9mm">
+  <div><div class="kn" style="font-size:22px">A dobradiça</div>
+   <p style="margin-top:5px">Trabalha toda vez que uma porta abre. Quando cansa, a porta deixa de
+   fechar sozinha e começa a desalinhar — e nenhuma regulagem resolve de vez.</p></div>
+  <div><div class="kn" style="font-size:22px">A corrediça</div>
+   <p style="margin-top:5px">Carrega o peso da gaveta cheia. Quando cansa, a gaveta raspa, trava
+   no meio do curso e para de sair inteira.</p></div>
+  <div><div class="kn" style="font-size:22px">O articulador</div>
+   <p style="margin-top:5px">Segura a frente basculante no ar, com você embaixo dela. Quando
+   cansa, a porta deixa de parar onde você deixou.</p></div>
+ </div>
+ <div class="note" style="position:absolute;left:0;right:0;bottom:0">
+  <h4>O QUE MUDA ENTRE OS CENÁRIOS</h4>
+  <p>O conjunto de ferragem de movimento inteiro: dobradiça, corrediça de gaveta e articulador de
+  báscula. O projeto executivo, o escopo de cada ambiente, a fábrica, a equipe e a arquiteta
+  responsável são os mesmos nos dois. Nas duas folhas seguintes, cada cenário com o que tem atrás
+  de si.</p>
  </div>
 </div>""", n='15'))
 
@@ -542,8 +560,8 @@ P.append(page("""<div class="badge">O CENÁRIO RECOMENDADO</div>
  </div>
  <div class="prod">
   <div>
-   <div class="ims"><div style="background-image:url('%s')"></div></div>
-   <div class="cat">DOBRADIÇA</div><div class="nm">Blum Clip Top Blumotion</div>
+   <div class="cat" style="margin-top:0">DOBRADIÇA</div>
+   <div class="nm">Blum Clip Top Blumotion</div>
    <ul>
     <li><b>Amortecimento dentro do corpo</b> da dobradiça: a porta faz o fim do curso devagar, não
     bate, e não tem amortecedor avulso aparecendo quando você abre.</li>
@@ -553,8 +571,8 @@ P.append(page("""<div class="badge">O CENÁRIO RECOMENDADO</div>
    </ul>
   </div>
   <div>
-   <div class="ims"><div style="background-image:url('%s')"></div></div>
-   <div class="cat">CORREDIÇA DE GAVETA</div><div class="nm">Blum Movento com Blumotion</div>
+   <div class="cat" style="margin-top:0">CORREDIÇA DE GAVETA</div>
+   <div class="nm">Blum Movento com Blumotion</div>
    <ul>
     <li><b>Oculta sob a gaveta</b>: a lateral fica limpa, sem trilho de metal à vista.</li>
     <li>Extração total: a gaveta sai inteira e mostra o fundo.</li>
@@ -565,8 +583,8 @@ P.append(page("""<div class="badge">O CENÁRIO RECOMENDADO</div>
    </ul>
   </div>
   <div>
-   <div class="ims"><div style="background-image:url('%s')"></div></div>
-   <div class="cat">ARTICULADOR E PULSADOR</div><div class="nm">Blum AVENTOS e TIP-ON</div>
+   <div class="cat" style="margin-top:0">ARTICULADOR E PULSADOR</div>
+   <div class="nm">Blum AVENTOS e TIP-ON</div>
    <ul>
     <li><b>AVENTOS</b>: a frente inteira sobe e fica onde você deixou. É a peça que recebe o peso
     da porta todos os dias, com vocês embaixo dela. Dimensionada pela altura e pelo peso de cada
@@ -578,12 +596,12 @@ P.append(page("""<div class="badge">O CENÁRIO RECOMENDADO</div>
   </div>
  </div>
  <div class="note" style="margin-top:6mm">
-  <p>As imagens desta folha são renders dos ambientes desta casa, para mostrar onde cada ferragem
-  trabalha. Ferragem Blum não entra num projeto por acidente: ela entra por decisão de quem monta o
-  móvel. Quando uma marcenaria especifica <b>Blum</b> sem o cliente exigir, está dizendo onde
-  escolheu não abrir mão.</p>
+  <p>Ferragem <b>Blum</b> não entra num projeto por acidente: ela entra por decisão de quem monta
+  o móvel. Quando uma marcenaria especifica Blum sem o cliente exigir, está dizendo onde escolheu
+  não abrir mão. As três peças acima são as que se movem em cada porta, cada gaveta e cada frente
+  basculante desta casa.</p>
  </div>
-</div>""" % (b64('pg34'), b64('pg12'), b64('pg17')), n='16'))
+</div>""", n='16'))
 
 # 17 · Häfele · a folha de produto ─────────────────────────────────────────────
 P.append(page("""<div class="pad">
@@ -655,37 +673,7 @@ P.append(page("""<div class="pad">
              b64('ferragem/hafele4')), n='17'))
 
 
-# 18 · a garantia ──────────────────────────────────────────────────────────────
-P.append(page("""<div class="pad">
- <div class="eyebrow ln">A GARANTIA</div>
- <h1 style="margin-top:8mm">A garantia que vale aqui é a nossa.</h1>
- <p class="lead" style="margin-top:7mm;max-width:215mm">A Valvic dá garantia sobre a marcenaria, e
- o prazo acompanha a ferragem de movimento do projeto: trinta anos no cenário Blum, dez no cenário
- Häfele. Quem responde é a casa que desenhou, produziu e instalou o móvel. Vocês não falam com
- fabricante nenhum — abrem um chamado com a Valvic, e a Valvic responde.</p>
- <div style="display:grid;grid-template-columns:48mm 48mm 1fr;gap:10mm;margin-top:13mm">
-  <div class="kpi"><div class="n">30</div><div class="l">ANOS · CENÁRIO BLUM</div></div>
-  <div class="kpi"><div class="n">10</div><div class="l">ANOS · CENÁRIO HÄFELE</div></div>
-  <div>
-   <div class="eyebrow">O TERMO · O QUE ESTÁ ESCRITO</div>
-   <p style="margin-top:9px">A garantia cobre defeito de fabricação e de montagem da marcenaria:
-   estrutura, colagem, fita, usinagem e a ferragem de movimento que esta proposta nomeia.
-   Instalação e regulagem têm dois anos. O termo é assinado na entrega, com o número de cada
-   ambiente desta proposta.</p>
-   <p style="margin-top:7px">Não cobre mau uso, excesso de carga, umidade por vazamento ou obra,
-   nem peça trocada por terceiro. Vidro, espelho e pedra seguem a garantia do seu próprio
-   fornecedor contra defeito de fabricação — a instalação é nossa.</p>
-  </div>
- </div>
- <div class="note" style="position:absolute;left:0;right:0;bottom:0">
-  <h4>POR QUE O PRAZO ACOMPANHA A FERRAGEM</h4>
-  <p>Porque é a ferragem de movimento que define quanto tempo o móvel continua funcionando como no
-  dia da entrega. A caixa, a chapa e a usinagem são as mesmas nos dois cenários; o que muda é
-  quantos anos a porta continua fechando sozinha e a gaveta correndo macia.</p>
- </div>
-</div>""", n='18'))
-
-# 19 e 20 · investimento por cenário ───────────────────────────────────────────
+# 18 e 19 · investimento por cenário ───────────────────────────────────────────
 TIRAHTML = ''.join('<div style="background-image:url(\'%s\')"><span>%s</span></div>'
                    % (b64(i), t) for i, t in TIRA)
 
@@ -724,14 +712,14 @@ P.append(folha_investimento(
     'preco_blum', 'O investimento, ambiente a ambiente.',
     'INVESTIMENTO · CENÁRIO BLUM', '<div class="badge">O CENÁRIO RECOMENDADO</div>',
     'Trinta anos sobre a marcenaria, contra defeito de fabricação e de montagem. '
-    'Instalação e regulagem, 2 anos.', TOT_B, '19'))
+    'Instalação e regulagem, 2 anos.', TOT_B, '18'))
 P.append(folha_investimento(
     'preco_hafele', 'O segundo cenário, ambiente a ambiente.',
     'INVESTIMENTO · CENÁRIO HÄFELE', '',
     'Dez anos sobre a marcenaria, contra defeito de fabricação e de montagem. '
-    'Instalação e regulagem, 2 anos.', TOT_H, '20'))
+    'Instalação e regulagem, 2 anos.', TOT_H, '19'))
 
-# 21 · a decisão ───────────────────────────────────────────────────────────────
+# 20 · a decisão e a garantia ───────────────────────────────────────────────────────────────
 linhas_cmp = [
     ('Garantia sobre a marcenaria', '30 anos', '10 anos', True),
     ('Ciclos de ensaio na dobradiça', '200.000', 'ficha técnica', False),
@@ -746,18 +734,40 @@ tr = ''.join('<tr><td class="k">%s</td><td class="a%s">%s</td><td class="b%s">%s
              for k, va, vb, big in linhas_cmp)
 P.append(page("""<div class="badge">O CENÁRIO RECOMENDADO</div>
 <div class="pad">
- <div class="eyebrow ln">A DECISÃO</div>
- <h1 style="margin-top:8mm">Os dois cenários, lado a lado.</h1>
- <table class="cmp" style="margin-top:9mm">
-  <tr><th style="text-align:left;border-bottom:1px solid #1C1916"></th>
-      <th style="background:var(--cream);border-bottom:1px solid #1C1916">CENÁRIO BLUM</th>
-      <th style="border-bottom:1px solid #1C1916">CENÁRIO HÄFELE</th></tr>
-  %s
-  <tr><td class="k" style="border-bottom:0;padding-top:14px"><span class="eyebrow"
-      style="color:#8E8A82">INVESTIMENTO</span></td>
-   <td class="a inv">%s</td><td class="b inv">%s</td></tr>
- </table>
- <div class="note" style="margin-top:10mm">
+ <div class="eyebrow ln">A DECISÃO E A GARANTIA</div>
+ <h1 style="margin-top:7mm">Os dois cenários, lado a lado.</h1>
+ <div style="display:grid;grid-template-columns:1fr 72mm;gap:10mm;margin-top:7mm">
+  <table class="cmp">
+   <tr><th style="text-align:left;border-bottom:1px solid #1C1916"></th>
+       <th style="background:var(--cream);border-bottom:1px solid #1C1916">CENÁRIO BLUM</th>
+       <th style="border-bottom:1px solid #1C1916">CENÁRIO HÄFELE</th></tr>
+   %s
+   <tr><td class="k" style="border-bottom:0;padding-top:12px"><span class="eyebrow"
+       style="color:#8E8A82">INVESTIMENTO</span></td>
+    <td class="a inv">%s</td><td class="b inv">%s</td></tr>
+  </table>
+  <div>
+   <div class="eyebrow">A GARANTIA · O QUE ESTÁ ESCRITO NO TERMO</div>
+   <p style="margin-top:9px;font-size:9.5px">A Valvic dá garantia sobre a marcenaria, e o prazo
+   acompanha a ferragem de movimento do projeto. Quem responde é a casa que desenhou, produziu e
+   instalou o móvel: vocês não falam com fabricante nenhum — abrem um chamado com a Valvic, e a
+   Valvic responde.</p>
+   <p style="margin-top:6px;font-size:9.5px"><b>Cobre</b> defeito de fabricação e de montagem:
+   estrutura, colagem, fita, usinagem e a ferragem de movimento que esta proposta nomeia.
+   Instalação e regulagem têm dois anos. O termo é assinado na entrega, com o número de cada
+   ambiente desta proposta.</p>
+   <p style="margin-top:6px;font-size:9.5px"><b>Não cobre</b> mau uso, excesso de carga, umidade
+   por vazamento ou obra, nem peça trocada por terceiro. Vidro, espelho e pedra seguem a garantia
+   do próprio fornecedor contra defeito de fabricação — a instalação é nossa.</p>
+   <div class="note" style="margin-top:6mm">
+    <h4>POR QUE O PRAZO ACOMPANHA A FERRAGEM</h4>
+    <p>É a ferragem de movimento que define quanto tempo o móvel continua funcionando como no dia
+    da entrega. A caixa, a chapa e a usinagem são as mesmas nos dois cenários; o que muda é
+    quantos anos a porta continua fechando sozinha e a gaveta correndo macia.</p>
+   </div>
+  </div>
+ </div>
+ <div class="note" style="position:absolute;left:0;right:0;bottom:0">
   <h4>A RECOMENDAÇÃO DA CASA</h4>
   <p>São duas linhas do mesmo projeto. O escopo é idêntico nas duas, ambiente por ambiente, móvel
   por móvel: mesmo desenho, mesmo padrão de MDF, mesma usinagem, mesma fábrica, mesma equipe e a
@@ -766,9 +776,9 @@ P.append(page("""<div class="badge">O CENÁRIO RECOMENDADO</div>
   que acompanha a garantia: trinta anos contra dez. A Valvic assina as duas; recomenda a
   primeira.</p>
  </div>
-</div>""" % (tr, brl(TOT_B), brl(TOT_H)), n='21'))
+</div>""" % (tr, brl(TOT_B), brl(TOT_H)), n='20'))
 
-# 22 · condições ───────────────────────────────────────────────────────────────
+# 21 · condições ───────────────────────────────────────────────────────────────
 pay = ''.join('<tr><td>%s</td><td class="r">%s</td></tr>' % (q, v) for q, v in PARCELAS)
 P.append(page("""<div class="pad">
  <div class="eyebrow ln">CONDIÇÕES</div>
@@ -815,9 +825,9 @@ P.append(page("""<div class="pad">
   </div>
  </div>
  <div class="sign"><div>%s</div><div>Valvic Marcenaria · Vargas Decor LTDA</div></div>
-</div>""" % (PRAZO, ARQ, ARQ, pay, CLIENTE), n='22'))
+</div>""" % (PRAZO, ARQ, ARQ, pay, CLIENTE), n='21'))
 
-# 23 · contracapa ──────────────────────────────────────────────────────────────
+# 22 · contracapa ──────────────────────────────────────────────────────────────
 P.append(page("""<div class="cover">
  <div class="txt">
   <div class="brand">VALVIC MARCENARIA</div>

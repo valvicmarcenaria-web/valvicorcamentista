@@ -1,7 +1,7 @@
 {
   "projeto": "Residência Henrique e Karylen · Brisas da Pampulha",
   "planilha": "1jp17ADCCQo4Rt2mIzI3Q9uMsB7ye8wseb9TlQ7ulVLs",
-  "situacao": "PROPOSTA MONTADA rev. 03 — 23 páginas, dois ambientes por folha, as folhas de marca no layout de produto (imagens, categoria, nome e bullets) da proposta da linha Häfele do Charbel. Cenários BLUM e HÄFELE.",
+  "situacao": "PROPOSTA MONTADA rev. 04 — 22 páginas. A decisão e a garantia viraram uma folha só. Nenhum render do cliente nas folhas de ferragem.",
   "data": "2026-12-02",
   "numeros": {
     "ambientes": 15,
@@ -143,7 +143,7 @@
     ]
   },
   "decisoes_pendentes_do_jonathan": [
-    "Imagens de produto da BLUM do catálogo do fabricante — a folha da Blum está com renders do próprio projeto, e a nota de rodapé declara isso. Com as imagens do fabricante as duas folhas ficam simétricas",
+    "Imagens de produto da BLUM, do catálogo do fabricante — as folhas 15 e 16 ficam sem foto até elas chegarem",
     "Ficha técnica da linha Häfele que a Valvic compra, para cravar o número de ciclos na folha dela",
     "A MC alvo diferente por cenário quebra a paridade dos itens sem ferragem — se quiser a paridade de volta, as duas linhas precisam da mesma MC alvo",
     "Os 5 preços estimados acima — nenhum foi cotado; são o maior risco do orçamento",
@@ -163,7 +163,7 @@
       "proposta-karylen.html (gerado)",
       "proposta-karylen.pdf (gerado)"
     ],
-    "paginas": 23,
+    "paginas": 22,
     "mc_alvo_blum": 0.45,
     "preco_blum": 730116,
     "diferenca": 181208,
@@ -189,6 +189,7 @@
         "Free Flap (articulador)"
       ]
     },
-    "ATENCAO_CICLOS": "⛔ NÃO afirmei número de ciclos para a Häfele. A Blum publica 200.000. Para a Häfele só achei que a Metalla 310 é declarada em NÍVEL 2 da EN 15570 (≥40.000 ciclos), não os 80.000 do nível 3 que a Hettich Sensys tinha. Pôr 80.000 na Häfele seria falso. A folha diz que o número da linha exata sai da ficha técnica e será anexado ao contrato — se o Jonathan conseguir a ficha, o número entra."
+    "ATENCAO_CICLOS": "⛔ NÃO afirmei número de ciclos para a Häfele. A Blum publica 200.000. Para a Häfele só achei que a Metalla 310 é declarada em NÍVEL 2 da EN 15570 (≥40.000 ciclos), não os 80.000 do nível 3 que a Hettich Sensys tinha. Pôr 80.000 na Häfele seria falso. A folha diz que o número da linha exata sai da ficha técnica e será anexado ao contrato — se o Jonathan conseguir a ficha, o número entra.",
+    "PENDENCIA_IMAGENS_BLUM": "⛔ A folha da Blum (pág. 16) e a abertura da ferragem (pág. 15) estão SEM imagem. Os renders do projeto saíram de lá a pedido do Jonathan [02/12/2026]. Faltam fotos de produto do catálogo da Blum: dobradiça CLIP top BLUMOTION, corrediça MOVENTO, articulador AVENTOS HK-S e pulsador TIP-ON. Tentei baixar de blum.com e o host está fora da allowlist de rede desta sessão — o jeito é o Jonathan mandar as imagens, como fez com as da Häfele."
   }
 }
