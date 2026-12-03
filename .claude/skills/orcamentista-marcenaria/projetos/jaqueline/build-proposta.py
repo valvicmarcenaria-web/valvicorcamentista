@@ -313,7 +313,15 @@ table{border-collapse:collapse;width:100%}
 .idx.larga .row .n{font-size:17px;width:26px}
 .idx.larga .row .m{font-size:13px;width:66mm}
 .idx.larga .row .d{font-size:9.4px;line-height:1.5}
-.strip.dois{grid-template-columns:1fr 1fr;height:44mm}
+/* ⭐ [Jonathan 03/12] "o corte das imagens nao ficou legal". O .strip do
+   padrão é de três caixas iguais e bem horizontais — e as duas imagens da
+   folha 09 não são: a da cozinha é QUADRADA (báscula em cima, dobradiça ao
+   lado, gaveta embaixo: cortar na horizontal mata as três) e a do movimento
+   é uma FAIXA. Então a folha 09 ganha um strip assimétrico: caixa quase
+   quadrada para a primeira, faixa larga para a segunda, e cada arquivo foi
+   recortado na proporção da sua caixa, não da caixa do padrão.           */
+.strip.dois{grid-template-columns:74mm 1fr;height:62mm;gap:7mm}
+.strip.dois div{background-position:center}
 .tbl.big td{padding:13px 0;font-size:11px}
 .tbl.big tr.tt td{padding-top:15px;font-size:13px;border-top:1.5px solid var(--ink);
      border-bottom:0}
@@ -584,7 +592,9 @@ P.append(page("""<div class="pad">
    Dobradiça, corrediça e articulador, não: essas você só descobre no terceiro ano, quando a porta
    começa a cair, a gaveta a raspar ou a báscula a não parar mais onde você deixou.</p>
    <p style="margin-top:5mm">É por isso que a ferragem tem folha própria neste caderno — e dois
-   cenários abertos, para você decidir com a informação na mão.</p>
+   cenários abertos, para você decidir com a informação na mão. <b>O que muda entre eles é a
+   dobradiça e a corrediça de gaveta</b>; nas duas folhas seguintes, cada cenário com o que tem
+   atrás de si.</p>
   </div>
   <div>
    <p>A comparação entre os dois é <b>série contra série</b>, pelo mesmo tipo de ensaio: ciclos de
@@ -598,7 +608,7 @@ P.append(page("""<div class="pad">
    inventamos preço.</p>
   </div>
  </div>
- <div class="cols3" style="margin-top:9mm">
+ <div class="cols3" style="margin-top:8mm">
   <div><div class="eyebrow">A DOBRADIÇA</div>
    <p style="margin-top:4mm">Trabalha toda vez que uma porta abre. Quando cansa, a porta deixa de
    fechar sozinha e começa a desalinhar — e nenhuma regulagem resolve de vez. Nas doze folhas de
@@ -611,12 +621,6 @@ P.append(page("""<div class="pad">
    <p style="margin-top:4mm">Segura a frente basculante no ar, com você embaixo dela — no
    basculante da cozinha e na tampa em vidro da penteadeira. Quando cansa, a porta deixa de parar
    onde você deixou.</p></div>
- </div>
- <div class="note" style="position:absolute;left:0;right:0;bottom:46mm">
-  <h4>O QUE MUDA ENTRE OS CENÁRIOS</h4>
-  <p>A dobradiça e a corrediça de gaveta. O projeto executivo, o escopo de cada ambiente, o padrão
-  de MDF, a fábrica, a equipe e a arquiteta responsável são os mesmos nos dois. Nas duas folhas
-  seguintes, cada cenário com o que tem atrás de si.</p>
  </div>
  <div class="strip dois">%s</div>
 </div>""" % ''.join(

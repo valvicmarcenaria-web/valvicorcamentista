@@ -77,3 +77,26 @@ articulador saíssem da folha de venda.
 ⭐ **Nenhuma imagem se repete entre as duas folhas.** Por isso o strip da folha
 09 é de duas colunas e não de três: a corrediça em destaque laranja é a estrela
 da folha seguinte, e repeti-la enfraqueceria as duas.
+
+### ⚠ O corte das duas imagens da folha 09
+
+O `.strip` do padrão é de três caixas iguais e bem horizontais, e **as duas
+imagens da folha 09 não são horizontais**:
+
+| imagem | formato | por quê |
+|---|---|---|
+| `blum-cozinha` | **quadrada** | báscula em cima, dobradiça ao lado, gaveta embaixo — corte horizontal mata as três |
+| `blum-movimento` | **faixa** | a ação é a frente e o rasgo da corrediça; em cima é parede branca, embaixo é piso |
+
+Então o strip da folha 09 é **assimétrico** — `74mm` para a primeira, o resto
+para a segunda — e **cada arquivo foi recortado na proporção da sua caixa**, não
+na do padrão:
+
+```bash
+convert 9.webp -resize 1100x -crop 1100x956+0+30  +repage -quality 88 blum-cozinha.jpg
+convert 6.png  -resize 1100x -crop 1100x460+0+150 +repage -quality 88 blum-movimento.jpg
+```
+
+⛔ Se trocar alguma dessas duas imagens, **recorte antes de publicar**. Jogar
+um arquivo quadrado numa caixa de 2,9:1 e deixar o `cover` resolver foi
+exatamente o que o Jonathan devolveu: *"o corte das imagens nao ficou legal"*.
