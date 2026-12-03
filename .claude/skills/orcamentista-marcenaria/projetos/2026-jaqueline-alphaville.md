@@ -321,35 +321,46 @@ R$ 48.280 · closet R$ 77.610.
 
 ## A PROPOSTA — `projetos/jaqueline/build-proposta.py` ✅
 
-**16 páginas A4 paisagem, no padrão do ICA.** Gera
-`proposta-jaqueline.html` e, pelo `render-pdf.js`, o PDF.
-Texto comercial em `texto.py`, imagens documentadas em `IMG.md`, mensagem de
-envio em `mensagem-whatsapp.md`.
+**16 páginas A4 paisagem.** ⭐⭐ Segue **página a página o caderno da Karylen**,
+que é o padrão da casa: mesmos blocos, mesma ordem, mesmas classes de CSS.
 
-| folha | conteúdo |
-|---|---|
-| 01 | capa — o closet **fechado** |
-| 02 | o que este projeto pede · 5 números · os três ofícios · ⛔ caixa do que foi orçado |
-| 03 | a Valvic, em 4 cartões |
-| 04 | as doze etapas |
-| 05 | índice em 4 cartões, com os 15 móveis · o que não é escopo |
-| 06–09 | **um ambiente por folha**, com a elevação do executivo, os móveis, uma nota e os materiais |
-| 10 | a decisão que sobra · quadro de ferragem por ambiente |
-| 11 | **Blum** · CLIP top BLUMOTION, MOVENTO, AVENTOS, TIP-ON · 200.000 ciclos |
-| 12 | **Häfele** · Metalla, Matrix Box · o que ganha e do que abre mão |
-| 13 | o investimento **móvel a móvel**, 15 linhas, dois cenários |
-| 14 | os dois lado a lado + o termo de garantia |
-| 15 | prazo, pagamento e o que fica de fora |
-| 16 | contracapa — o **mesmo closet por dentro** |
+> ⛔ **A primeira versão foi devolvida.** Eu tinha inventado layouts próprios
+> (`.amb`, `.idxc`, `.kpibar`) em vez de usar os blocos do padrão. O Jonathan:
+> *"vc nao esta montando a proposta conforme o padrao"* e *"monte no mesmo
+> padrao do que foi enviado para a karylen"*. A versão atual usa `.cover`,
+> `.hero`, `.cards`, `.steps`, `.idx`, **`.duo`**, `.prod`, `.faixa`, `.strip`,
+> `.cmp`, `.cond` e `.sign` — todos do caderno da Karylen.
 
-⭐ **Não há render de 3D neste projeto.** Cada folha de ambiente traz a
-**própria elevação do executivo da BEJO**, recortada sem o carimbo e sem a
-legenda — que é exatamente o que foi orçado. É mais forte do que uma imagem
-de catálogo: nenhum concorrente que estimou por metro vai conseguir mostrar
-isso.
+| folha | bloco do padrão | conteúdo |
+|---|---|---|
+| 01 | `.cover` | capa — o closet **fechado** |
+| 02 | `.hero` 46% + `.note alerta` | o que este projeto pede · ⛔ o que foi orçado |
+| 03 | `.cards` | a Valvic, em 4 cartões |
+| 04 | `.steps` | as doze etapas |
+| 05 | 46% texto / 54% imagem | quem responde |
+| 06 | `.idx` | índice dos 4 ambientes e dos 15 móveis |
+| 07–08 | **`.duo`** | **dois ambientes por folha**, com elevação, móveis, nota e materiais |
+| 09 | `.faixa` 3 colunas | a ferragem — o que ninguém vê e todo mundo usa |
+| 10 | `.prod` + `.faixa` | **Blum** · CLIP top BLUMOTION, MOVENTO, AVENTOS, TIP-ON |
+| 11 | `.prod` com `.ims` | **Häfele** · Metalla, Matrix Box · **com as 4 imagens do catálogo** |
+| 12 | `.tbl` + `.strip` | investimento · cenário **Blum**, móvel a móvel |
+| 13 | `.tbl` + `.strip` | investimento · cenário **Häfele** |
+| 14 | `.cmp` | a decisão e a garantia, lado a lado |
+| 15 | `.cond` + `.sign` | prazo, pagamento e fronteiras |
+| 16 | `.cover` | contracapa — o **mesmo closet por dentro** |
 
-⛔ As folhas da Blum e da Häfele **não levam desenho do projeto do cliente** —
-é a correção que o Jonathan pediu na proposta anterior.
+### ⭐ A única adaptação do padrão: a classe `.dw`
+
+O caderno da Karylen punha **foto de render** nas caixas de imagem, com
+`background-size:cover` — render cortado continua lendo bem. Aqui o que entra é
+**elevação técnica do executivo**, e desenho cortado não serve: some cota, some
+módulo, some a prova de que o orçamento saiu dali. Então cada caixa de imagem
+recebe `.dw`, que troca `cover` por `contain` sobre o creme da paleta.
+**Nenhuma outra regra do CSS muda.**
+
+⛔ As folhas de marca **não levam desenho do projeto do cliente** — a correção
+que o Jonathan pediu na proposta anterior. A da Häfele usa as 4 imagens do
+catálogo dela; a da Blum segue de texto (`blum.com` fora da allowlist).
 
 ### ✅ Prazo, pagamento e RT — cravados pelo Jonathan em 03/12
 
