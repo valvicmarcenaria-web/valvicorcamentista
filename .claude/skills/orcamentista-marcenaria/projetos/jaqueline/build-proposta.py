@@ -41,16 +41,20 @@ LOCAL    = 'Alphaville · Nova Lima/MG'
 ARQ      = 'BEJO Arquitetura'
 DATA     = 'Dezembro de 2026'
 RODAPE   = 'VALVIC · JAQUELINE · ALPHAVILLE'
-# ⬜ PRAZO E PAGAMENTO FORAM ARBITRADOS POR MIM — o Jonathan não cravou nenhum
-#   dos dois neste projeto. São 4 ambientes e 15 móveis contra os 15 ambientes
-#   e 59 móveis do projeto anterior, que fechou em 150 dias; 120 é a proporção.
-#   A condição segue o padrão da casa: entrada e parcelas iguais.
+# ⭐ [Jonathan 03/12/2026] prazo de 120 dias e "pagamento conforme a proposta
+#   da karylen": sinal de 20% na assinatura mais quatro parcelas de 20% em
+#   60/90/120/150 dias.
+#   ⚠ A ÚLTIMA PARCELA VENCE 30 DIAS DEPOIS DA ENTREGA, porque lá o prazo era
+#     de 150 dias e aqui é de 120. É um argumento de venda forte — o cliente
+#     paga a quinta parcela com o móvel já instalado e vistoriado — mas é
+#     também 20% do contrato recebido depois de entregue. Se o Jonathan
+#     preferir fechar no prazo, a escada vira 30/60/90/120.
 PRAZO    = '120 dias corridos'
 PARCELAS = [('Entrada, na assinatura do contrato', '20%'),
-            ('30 dias após a assinatura',  '20%'),
             ('60 dias após a assinatura',  '20%'),
             ('90 dias após a assinatura',  '20%'),
-            ('120 dias após a assinatura', '20%')]
+            ('120 dias após a assinatura', '20%'),
+            ('150 dias após a assinatura', '20%')]
 CAPA, FIM = 'e22', 'e19'   # capa: o closet fechado · contracapa: o mesmo closet por dentro
 
 # ── confere que proposta e orçamento falam dos mesmos móveis ────────────────

@@ -23,6 +23,10 @@
 | Padrão de MDF | **Melamínico Fosco** — 6 mm R$ 300 · 15 mm R$ 500 · 18 mm R$ 600 |
 | Cenários de ferragem | **dois**: Häfele e Blum |
 | MC alvo | **Häfele 40%** · **Blum 50%** |
+| RT | **5%** — metade da alíquota padrão da casa [03/12] |
+| Comissão de vendedor | **não há** |
+| Prazo | **120 dias corridos** [03/12] |
+| Pagamento | 20% na assinatura + 4 × 20% em **60/90/120/150 dias**, como na proposta da Karylen [03/12] |
 
 > ⚠ **Com MC alvo diferente por cenário, a paridade de preço por item NÃO
 > existe.** Um móvel que não leva ferragem nenhuma sai mais caro na versão Blum
@@ -272,22 +276,31 @@ Peça a peça, sobre as 22 pranchas. Relatório completo em
 
 | | custo direto | preço | MC marcenaria | MC do contrato |
 |---|---:|---:|---:|---:|
-| **Häfele · MC alvo 40%** | R$ 54.112 | **R$ 114.300** | 40,0% | 37,5% |
-| **Blum · MC alvo 50%** | R$ 65.431 | **R$ 173.700** | 50,0% | 47,2% |
+| **Häfele · MC alvo 40%** | R$ 54.112 | **R$ 125.800** | 40,0% | 37,5% |
+| **Blum · MC alvo 50%** | R$ 65.431 | **R$ 197.140** | 50,0% | 47,3% |
 
-Diferença: **R$ 59.400 (+52%)**. ⚠ Só **41%** disso é ferragem — os outros
-**R$ 34.790 são margem**, porque a MC alvo sobe 10 pontos junto com a marca.
+Diferença: **R$ 71.340 (+57%)**. ⚠ Só **38%** disso é ferragem — os outros
+**R$ 44.100 são margem**, porque a MC alvo sobe 10 pontos junto com a marca.
 
-Por ambiente, na Blum: cozinha R$ 30.460 · gourmet R$ 31.820 · quarto
-R$ 42.200 · closet R$ 69.220.
+Por ambiente, na Blum: cozinha R$ 34.840 · gourmet R$ 36.410 · quarto
+R$ 48.280 · closet R$ 77.610.
 
 ### ⭐ Três decisões de método que ficaram registradas
 
-1. **A base vai SEM RT e sem comissão de vendedor — 84,88%**, que é como a aba
-   Comissões da Base de Custos fecha. ⛔ Com RT e vendedor a base cai a 67,30%
-   e a MC alvo de 50% deixaria só 17,3 pontos para o custo: o preço viraria
-   quase 6 × o custo direto (R$ 332.240). **Há escritório de arquitetura no
-   projeto (BEJO)** — se houver RT, a MC alvo tem de ser revista junto.
+1. **A base vai com RT de 5% e sem comissão de vendedor — 80,48%**
+   [Jonathan, 03/12]. A alíquota padrão da casa é 10%; aqui entra a metade.
+
+   | cenário | base | sobra p/ custo | Häfele 40% | Blum 50% |
+   |---|---:|---:|---:|---:|
+   | sem RT e sem vendedor | 84,88% | 34,9 pt | R$ 115.230 | R$ 174.640 |
+   | **RT 5%, sem vendedor** ← adotado | **80,48%** | **30,5 pt** | **R$ 125.790** | **R$ 197.140** |
+   | RT 10%, sem vendedor | 76,09% | 26,1 pt | R$ 138.920 | R$ 227.210 |
+   | RT 10% e com vendedor | 67,30% | 17,3 pt | R$ 177.870 | R$ 333.190 |
+
+   ⛔ Com RT de 10% **e** vendedor, a MC de 50% deixaria 17,3 pontos para o
+   custo e o preço viraria quase 6 × o custo direto. Não cabe.
+   ⭐ A RT de 5% incide também sobre a linha de **revenda** do vidro — senão
+   ela sairia do bolso da Valvic.
 2. **As 12 folhas de vidro do closet saem por REVENDA, não pela MC da
    marcenaria** — cascata de nota fiscal, margem de erro, coordenação e
    montagem, mais R$ 400 fixos por folha. É a política C do closet do Arthur &
@@ -338,13 +351,20 @@ isso.
 ⛔ As folhas da Blum e da Häfele **não levam desenho do projeto do cliente** —
 é a correção que o Jonathan pediu na proposta anterior.
 
-### ⬜ O que foi arbitrado por mim nesta proposta
+### ✅ Prazo, pagamento e RT — cravados pelo Jonathan em 03/12
 
-| item | o que adotei | por quê |
-|---|---|---|
-| **prazo** | 120 dias corridos | o projeto anterior, com 15 ambientes e 59 móveis, fechou em 150 |
-| **pagamento** | 20% na assinatura + 4 × 20% em 30/60/90/120 dias | padrão da casa |
-| **garantia** | 5 anos marcenaria · 30 (Blum) e 10 (Häfele) na ferragem · 1 ano em vidro, espelho e metal | mesma da proposta anterior |
+| item | o que vale |
+|---|---|
+| **prazo** | 120 dias corridos |
+| **pagamento** | 20% na assinatura + 4 × 20% em **60/90/120/150 dias** (como na Karylen) |
+| **RT** | **5%**, já dentro dos preços |
+| **garantia** | 5 anos marcenaria · 30 (Blum) e 10 (Häfele) na ferragem · 1 ano em vidro, espelho e metal |
+
+⚠ **A quinta parcela vence 30 dias DEPOIS da entrega**, porque na Karylen o
+prazo era de 150 dias e aqui é de 120. Do lado do cliente é argumento de venda
+forte — paga a última com o móvel instalado e vistoriado. Do nosso, é 20% do
+contrato recebido depois de entregue. Se o Jonathan preferir fechar dentro do
+prazo, a escada vira 30/60/90/120 e é um ajuste de um minuto.
 
 ⬜ **Nome:** a proposta vai só em **Jaqueline**. O closet é dividido em "lado
 Humberto" e "lado Jaqueline" — confirmar se vai nos dois nomes.

@@ -372,14 +372,14 @@ def custos(cen):
                 CD=sum(cdi.values()))
 
 
-# ⛔⛔ A BASE VAI SEM RT E SEM COMISSÃO DE VENDEDOR — 84,88%, que é como a aba
-#    Comissões da Base de Custos fecha e como o README do MODELO documenta.
-#    ⚠ COM RT a base cai para 67,30%, e uma MC alvo de 50% passaria a deixar
-#    só 17,3 pontos para o custo: o preço viraria 5,8 × o custo direto, que
-#    não passa em concorrência nenhuma. O relatório abre a sensibilidade no
-#    fim. ⬜ O projeto tem escritório de arquitetura (BEJO): se houver RT, é
-#    decisão do Jonathan, e a MC alvo precisa ser revista junto.
-RT_ON, VEND_ON  = False, False
+# ⭐ [Jonathan 03/12/2026] "adicione 5% de RT" — há escritório de arquitetura
+#   no projeto (BEJO), e a RT entra a METADE da alíquota padrão da casa, que
+#   é 10%. Sem comissão de vendedor.
+#     sem RT e sem vendedor ... 84,88%
+#     RT de 5%, sem vendedor .. 80,48%   ← o que vale aqui
+#     RT de 10% e vendedor .... 67,30%
+#   São 4,4 pontos de base a menos: com a MC alvo mantida, o preço sobe.
+RT_ON, VEND_ON  = 0.05, False
 BASE    = M.base(parcelas=0, rt=RT_ON, vendedor=VEND_ON)
 MC_HAF, MC_BLUM = 0.40, 0.50
 C_HAF, C_BLUM   = custos('haf'), custos('blum')
@@ -392,8 +392,10 @@ C_HAF, C_BLUM   = custos('haf'), custos('blum')
 #   por folha, que paga receber, guardar, pendurar e garantir.
 REVENDA  = [k for k in MOVEIS if k == 'Portas de vidro do closet']
 LIQ      = 1 - M.NF
-BASE_REV = 1 - (M.NF + M.ERRO
-                + LIQ*(M.PRODUCAO['coordenacao'] + M.PRODUCAO['montagem']))
+RT_REV   = LIQ*(RT_ON or 0.0)       # ⛔ a RT incide sobre o faturado, revenda
+LIQ2_REV = LIQ - RT_REV             #    inclusive — senão sai do nosso bolso
+BASE_REV = 1 - (M.NF + M.ERRO + RT_REV
+                + LIQ2_REV*(M.PRODUCAO['coordenacao'] + M.PRODUCAO['montagem']))
 MARG_FOLHA = 400.0            # ★ por folha, como no Arthur & Yasmim
 
 
@@ -414,7 +416,7 @@ if __name__ == '__main__':
     print('JAQUELINE · ALPHAVILLE/MG — LEVANTAMENTO PEÇA A PEÇA')
     print('BEJO Arquitetura · executivo outubro/2026 · 22 pranchas')
     print(f'MDF Melamínico Fosco · base de encargos {BASE*100:.2f}% · '
-          f'{"com" if RT_ON else "SEM"} RT · '
+          f'{("RT de %.0f%%" % (RT_ON*100)) if RT_ON else "SEM RT"} · '
           f'{"com" if VEND_ON else "SEM"} comissão de vendedor')
     print('═'*W)
 
@@ -541,9 +543,10 @@ if __name__ == '__main__':
     print(f'{"═"*W}')
     print(f'  {"cenário":<34}{"base":>9}{"sobra p/ custo":>16}{"Häfele 40%":>14}{"Blum 50%":>13}')
     print('  ' + '─'*(W-2))
-    for rot_c, kw in (('sem RT e sem vendedor  ← adotado', dict(rt=False, vendedor=False)),
-                      ('com RT, sem vendedor',             dict(rt=True,  vendedor=False)),
-                      ('com RT e com vendedor',            dict(rt=True,  vendedor=True))):
+    for rot_c, kw in (('sem RT e sem vendedor',            dict(rt=False,  vendedor=False)),
+                      ('RT de 5%, sem vendedor  ← adotado', dict(rt=0.05,  vendedor=False)),
+                      ('RT de 10%, sem vendedor',           dict(rt=True,  vendedor=False)),
+                      ('RT de 10% e com vendedor',          dict(rt=True,  vendedor=True))):
         b = M.base(parcelas=0, **kw)
         ok40, ok50 = b - MC_HAF, b - MC_BLUM
         p40 = (f'R$ {br(round(cdm_h/ok40/10)*10 + sum(PV_HAF[k] for k in REVENDA))}'
@@ -551,9 +554,9 @@ if __name__ == '__main__':
         p50 = (f'R$ {br(round(cdm_b/ok50/10)*10 + sum(PV_BLUM[k] for k in REVENDA))}'
                if ok50 > 0.05 else 'não cabe')
         print(f'  {rot_c:<34}{b*100:>8.2f}%{ok50*100:>14.1f} pt{p40:>14}{p50:>13}')
-    print('  ⛔ Com RT e vendedor, a MC de 50% deixa 17,3 pontos para o custo: o')
-    print('     preço vira quase 6 × o custo direto. Se houver RT neste projeto,')
-    print('     a MC alvo tem de ser revista junto — é decisão do Jonathan.')
+    print('  ⛔ Com RT de 10% E comissão de vendedor, a MC de 50% deixaria 17,3')
+    print('     pontos para o custo e o preço viraria quase 6 × o custo direto.')
+    print('     A RT de 5% sem vendedor é o que o Jonathan cravou em 03/12.')
 
     print(f'\n{"═"*W}')
     print('★ OS PREÇOS QUE SÃO MEUS, NÃO DA BASE DE CUSTOS')
