@@ -306,10 +306,60 @@ R$ 42.200 · closet R$ 69.220.
 
 ---
 
+## A PROPOSTA — `projetos/jaqueline/build-proposta.py` ✅
+
+**16 páginas A4 paisagem, no padrão do ICA.** Gera
+`proposta-jaqueline.html` e, pelo `render-pdf.js`, o PDF.
+Texto comercial em `texto.py`, imagens documentadas em `IMG.md`, mensagem de
+envio em `mensagem-whatsapp.md`.
+
+| folha | conteúdo |
+|---|---|
+| 01 | capa — o closet **fechado** |
+| 02 | o que este projeto pede · 5 números · os três ofícios · ⛔ caixa do que foi orçado |
+| 03 | a Valvic, em 4 cartões |
+| 04 | as doze etapas |
+| 05 | índice em 4 cartões, com os 15 móveis · o que não é escopo |
+| 06–09 | **um ambiente por folha**, com a elevação do executivo, os móveis, uma nota e os materiais |
+| 10 | a decisão que sobra · quadro de ferragem por ambiente |
+| 11 | **Blum** · CLIP top BLUMOTION, MOVENTO, AVENTOS, TIP-ON · 200.000 ciclos |
+| 12 | **Häfele** · Metalla, Matrix Box · o que ganha e do que abre mão |
+| 13 | o investimento **móvel a móvel**, 15 linhas, dois cenários |
+| 14 | os dois lado a lado + o termo de garantia |
+| 15 | prazo, pagamento e o que fica de fora |
+| 16 | contracapa — o **mesmo closet por dentro** |
+
+⭐ **Não há render de 3D neste projeto.** Cada folha de ambiente traz a
+**própria elevação do executivo da BEJO**, recortada sem o carimbo e sem a
+legenda — que é exatamente o que foi orçado. É mais forte do que uma imagem
+de catálogo: nenhum concorrente que estimou por metro vai conseguir mostrar
+isso.
+
+⛔ As folhas da Blum e da Häfele **não levam desenho do projeto do cliente** —
+é a correção que o Jonathan pediu na proposta anterior.
+
+### ⬜ O que foi arbitrado por mim nesta proposta
+
+| item | o que adotei | por quê |
+|---|---|---|
+| **prazo** | 120 dias corridos | o projeto anterior, com 15 ambientes e 59 móveis, fechou em 150 |
+| **pagamento** | 20% na assinatura + 4 × 20% em 30/60/90/120 dias | padrão da casa |
+| **garantia** | 5 anos marcenaria · 30 (Blum) e 10 (Häfele) na ferragem · 1 ano em vidro, espelho e metal | mesma da proposta anterior |
+
+⬜ **Nome:** a proposta vai só em **Jaqueline**. O closet é dividido em "lado
+Humberto" e "lado Jaqueline" — confirmar se vai nos dois nomes.
+
+⬜ **Fotos de produto** da Blum e da Häfele: as duas folhas de marca seguem de
+texto. `blum.com` está fora da allowlist de rede desta sessão, e usar só as
+imagens da Häfele deixaria a marca recomendada visualmente mais pobre que a
+segunda opção.
+
+---
+
 ## PRÓXIMO PASSO
 
 1. ✅ Ler as 22 pranchas
 2. ✅ Levantar o quantitativo peça a peça em `projetos/jaqueline/itens.py`
-3. ⬜ Planilha de orçamento a partir do **MODELO** da casa, nunca copiando
+3. ✅ Proposta de 16 páginas no padrão do ICA, com os dois cenários
+4. ⬜ Planilha de orçamento a partir do **MODELO** da casa, nunca copiando
    outro cliente
-4. ⬜ Proposta no padrão do ICA, com os dois cenários de ferragem
