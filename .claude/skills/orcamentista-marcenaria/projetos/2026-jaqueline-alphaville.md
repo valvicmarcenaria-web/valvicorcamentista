@@ -5,14 +5,31 @@
 **Arquivo:** `MARCENARIA_JACQUELINE.pdf` — 22 pranchas A4 paisagem, escala 1/25
 (algumas 1/12,5)
 
-> ⚠ **A GRAFIA DO NOME TEM DUAS VERSÕES NO PRÓPRIO MATERIAL.** O carimbo de
-> todas as 22 pranchas diz **JAQUELINE**; o nome do arquivo e a elevação do
-> closet dizem **JACQUELINE**. ⛔ Confirmar com o Jonathan antes de qualquer
-> peça que vá ao cliente — foi exatamente o erro que quase saiu no projeto
-> anterior (Karelen × Karylen).
+> ✅ **GRAFIA RESOLVIDA PELO JONATHAN: JAQUELINE.** O carimbo das 22 pranchas
+> diz JAQUELINE; o nome do arquivo e a elevação do closet dizem JACQUELINE.
+> Vale a do carimbo. Toda peça que for ao cliente escreve **Jaqueline**.
 
 > ⭐ O closet traz **"LADO HUMBERTO"** e **"LADO JACQUELINE"** — o casal é
-> Jaqueline e Humberto. Confirmar se a proposta vai nos dois nomes.
+> Jaqueline e Humberto, e cada um tem a sua parede de armário. Confirmar com o
+> Jonathan se a proposta vai nos dois nomes.
+
+---
+
+## ✅ PREMISSAS FIXADAS PELO JONATHAN
+
+| premissa | decisão |
+|---|---|
+| Nome no documento | **Jaqueline** |
+| Padrão de MDF | **Melamínico Fosco** — 6 mm R$ 300 · 15 mm R$ 500 · 18 mm R$ 600 |
+| Cenários de ferragem | **dois**: Häfele e Blum |
+| MC alvo | **Häfele 40%** · **Blum 50%** |
+
+> ⚠ **Com MC alvo diferente por cenário, a paridade de preço por item NÃO
+> existe.** Um móvel que não leva ferragem nenhuma sai mais caro na versão Blum
+> só por causa da margem. É o mesmo conflito levantado e aceito no projeto
+> anterior: a proposta não pode dizer "só muda a ferragem" — tem que falar em
+> **duas linhas do mesmo projeto**, cada uma com a sua garantia e a sua
+> condição comercial.
 
 ---
 
@@ -102,7 +119,7 @@ proposta, ou segurar até a cliente definir.
 
 ---
 
-## 03 · QUARTO DO CASAL — pranchas 12 a 16 ✅ planta lida
+## 03 · QUARTO DO CASAL — pranchas 12 a 16 ✅ lida
 
 **Planta (pr. 12)**
 - **Painel ripado da cabeceira:** **290** de extensão, profundidade `27 + 3`
@@ -111,67 +128,188 @@ proposta, ou segurar até a cliente definir.
 - **Prateleira com fita de LED** de 2 cm · **perfil de LED 3000 K** de 2 cm
 - **Duas mesas de cabeceira** de **75 × 45**, com 180 de vão entre elas (a cama)
 
-⬜ **Falta detalhar:** elevação 01 (pr. 13), elevação 02 + corte DD (pr. 14),
-mesa de cabeceira em planta, elevação 03 e corte EE (pr. 15 e 16).
+**Elevação 01 (pr. 13)** — a parede oposta à cama, **485 × 278**
+- **painel liso 227,5 × 210** (fundo da TV / parede)
+- **painel ripado 175 × 278** (continua a linguagem da cabeceira)
+- **4 gavetas de 64,3** de largura, **25 de altura**, suspensas a **40 do chão**
+  → gaveteiro suspenso de **260 de extensão**
 
----
+**Elevação 02 + corte DD (pr. 14)** — a parede da cabeceira
+- faixa superior de **painel ripado 485 × 68**
+- **cabeceira com prateleira e LED: 390 × 103**, repartida `100 | 168,8 | 120`
+- o corte DD dá **103 + 5 = 110** de altura total da cabeceira com o remate
 
-## 04 · CLOSET — pranchas 17 a 22 ⬜ a detalhar
+**Mesa de cabeceira (pr. 15 e 16)** — planta, elevação 03 e corte EE
+- **75 × 45**, altura **60 + 8 de pé metálico**
+- **nicho aberto de 17,3** em cima, **2 gavetas de 16,1** embaixo (separador 2,5)
+- gavetas de **30 de profundidade**
 
-Do que já se lê no texto das pranchas:
-- **planta do closet** e **planta da bancada do closet**
-- elevações por lado: **lado Humberto** e **lado Jaqueline**
-- espaços nomeados: **blusas, calças, vestidos, sapatos, maleiro**, gavetas e
-  prateleiras
-- ⭐ **portas de giro em vidro reflecta bronze com perfil metálico bronze**
-- ⭐ **tampa em vidro reflecta bronze que abre para cima** (bancada/ilha do closet)
-- bancada do closet com gavetas
+## 04 · CLOSET — pranchas 16 a 22 ✅ lida
 
-⛔ **O vidro reflecta bronze e o perfil metálico bronze são TERCEIROS** — igual ao
-projeto anterior. Entram no escopo da Valvic, mas por vidraceiro/serralheiro.
+Closet em **U fechado**, dentro de um retângulo de **320 × 242**, pé-direito
+útil **278**. Duas paredes de armário de 60 de profundidade (uma para cada),
+uma penteadeira com espelho na parede do fundo, e **portas de giro em vidro
+reflecta bronze** fechando tudo.
 
----
+**Planta (pr. 16)**
+- extensão `3,8 | 55,2 | 1,8 | 84,3 | 1,8 | 84,3 | 1,8 | 84,3 | 1,8` = **320**,
+  mais **100** do vão da porta do closet
+- profundidade `60 | 40 | 42 | 40 | 60` = **242** — os dois 60 são os armários,
+  o 42 é a penteadeira, os 40 são circulação
+- MDF sugerido na legenda: **AREIA GUARARAPES**
 
-## O QUE JÁ DÁ PARA DIZER DO ESCOPO
+### 04.1 · LADO HUMBERTO — pr. 18 (interno) e 19 (portas)
+`3,8 | 55,2 | 1,8 | 84,6 | 1,5 | 84,9 | 1,5 | 84,3 | 1,8` = **320** × **278** de
+altura (`5 | 45 | 1,8 | ... | 6`)
+
+| módulo | conteúdo |
+|---|---|
+| **55,2** | maleiro 45 · **4 prateleiras** de 36,1 · nicho 10,5 · **SAPATOS** 59 |
+| **84,6** | maleiro 45 · **ESPAÇO PARA TERNOS** 149,7 (cabide) · **SAPATOS** 33,5 · **SAPATOS** 33,5 |
+| **84,9** | maleiro 45 · **ESPAÇO BLUSAS** 128,4 (cabide) · **4 GAVETAS** de 22,5 |
+| **84,3** | maleiro 45 · **ESPAÇO BLUSAS** 128,4 (cabide) · **ESPAÇO CALÇAS** 90 (cabide) |
+
+### 04.2 · LADO JAQUELINE — pr. 20 (interno) e 21 (portas)
+`1,8 | 84,3 | 1,5 | 84,9 | 1,5 | 84,6 | 1,5 | 55,2 | 4,8` = **320** × **278**
+
+| módulo | conteúdo |
+|---|---|
+| **84,3** | maleiro 45 · **ESPAÇO BLUSAS** 128,4 · **ESPAÇO CALÇAS** 90 |
+| **84,9** | maleiro 45 · **ESPAÇO BLUSAS** 128,4 · **4 GAVETAS** de 22,5 |
+| **84,6** | maleiro 45 · **ESPAÇO PARA VESTIDOS** 185 (cabide alto) · **SAPATOS** 33,5 |
+| **55,2** | maleiro 45 · **4 prateleiras** de 36,1 · nicho 11,5 · **SAPATOS** 59 |
+
+### 04.3 · AS PORTAS DE VIDRO — pr. 19 e 21
+- ⭐ **PORTAS DE GIRO EM VIDRO REFLECTA BRONZE COM PUXADOR SLIM LUNA ROMETAL**
+- **lado Humberto: 6 portas** — `42,5 | 42,1 | 42,4 | 42,2 | 42,2 | 42,1`,
+  cobrindo **260** dos 320 (o módulo de 55,2 fica aberto, à vista)
+- **lado Jaqueline: 6 portas** — `42,2 | 42,2 | 42,2 | 42,4 | 42,2 | 42,4`,
+  também **260** (idem, o 55,2 fica aberto)
+- **12 portas no total**, altura ≈ **267**, montante de 1,5/1,8 entre elas
+- ⛔ o vidro e o perfil metálico bronze são **TERCEIROS** (vidraceiro); a
+  marcenaria entrega a estrutura, a dobradiça e a instalação
+
+### 04.4 · A PENTEADEIRA — elevação 02, pr. 17 (planta) e 22 (elevação)
+Parede do fundo do closet: **242** de extensão (`60 | 2 | 118 | 2 | 60`) × **278**
+
+- **2 torres laterais de 60**, uma de cada lado: maleiro 45 · 3 prateleiras de
+  36,1 · nicho 36 · módulo inferior 68,7 · rodapé 6
+- ⭐ **ESPELHO PRATA 118 × 201,5 COM PERFIL DE LED EMBUTIDO, 4000 K (neutra)**
+- **bancada de 122 × 11,5 de altura, a 65 do chão** (vão livre embaixo para a
+  banqueta), repartida `40 | 42 | 40`:
+  - **gaveta de 40** à esquerda · **gaveta de 40** à direita
+  - ⭐ no meio, **TAMPA EM VIDRO REFLECTA BRONZE QUE ABRE PRA CIMA, COM PERFIL
+    METÁLICO BRONZE** — 42 de frente
+- ⭐⭐ **o interior é um porta-joias compartimentado** (pr. 17, planta da bancada):
+  - gaveta esquerda: **3 × 3 = 9 nichos** (colunas de 10,7 × linhas de 15,76)
+  - nicho central sob a tampa de vidro: **3 × 4 = 12 nichos** (13,6 × 13,65)
+  - gaveta direita: **3 × 3 = 9 nichos**
+  - → **30 nichos**, feitos com divisória fina encaixada. É serviço de
+    marcenaria fina, não entra em chapa cheia, mas entra em hora de bancada.
+
+## O ESCOPO FECHADO
 
 **Ferragem que o projeto pede, por nome:**
 - puxador **fecho toque** (pulsador) nas portas de abrir da torre da cozinha
 - puxador **passante** no basculante da cozinha
-- puxador **sobrepor slim Sottile 160 mm dourado · Zen Design**
-- **puxador cava em 35°** — usinagem, corre em toda a linha inferior
+- puxador **sobrepor slim Sottile 160 mm dourado · Zen Design** (cozinha)
+- puxador **slim Luna Rometal** nas portas de vidro do closet
+- **puxador cava em 35°** — usinagem, corre em toda a linha inferior de bancada
 - **dobradiça 165°** para canto (cozinha e gourmet)
-- **articulador** de basculante
+- **articulador** de basculante (cozinha) e da tampa da penteadeira
 - corrediça de **gavetão** e de **gaveta** em grande quantidade — é um projeto
-  dominado por gaveta
+  dominado por gaveta: 8 gavetas só no closet, mais toda a cozinha e o gourmet
 
 **Terceiros:**
-- vidro **reflecta bronze** + perfil metálico bronze (closet)
-- **iluminação**: perfil de LED 3000 K e fita de LED (quarto)
+- **vidro reflecta bronze** — 12 portas de giro do closet + a tampa da
+  penteadeira, com **perfil metálico bronze** (vidraceiro/serralheiro)
+- **espelho prata** 118 × 201,5 da penteadeira
+- **iluminação**: perfil de LED 3000 K e fita de LED (quarto) · perfil de LED
+  embutido 4000 K (espelho da penteadeira)
 
 **Eletros com nicho (não são escopo, o nicho é):** forno, microondas, lava-louça,
 lixeira embutida.
 
+⛔ **PEDRA NÃO É ESCOPO DA MARCENARIA** (regra 19 da casa). Há bancada em
+cozinha, gourmet e closet — todas saem da marmoraria, e a proposta diz isso.
+
 ---
 
-## ⛔ O QUE TRAVA O ORÇAMENTO — decisões do Jonathan
+## ⛔ O QUE AINDA TRAVA — decisão do Jonathan
 
-1. **A grafia do nome** — JAQUELINE (carimbo) ou JACQUELINE (arquivo)?
-2. **O padrão de MDF** — a legenda diz "a definir com a cliente" e sugere três
-   padrões diferentes. Arbitro um para orçar, ou seguro?
-3. **A MC alvo** — no projeto anterior ficou em 45% no cenário recomendado.
-4. **Um cenário de ferragem ou dois?** O projeto é dominado por gaveta, então a
-   escolha de corrediça move muito o número — é o caso clássico de abrir os dois
-   cenários, como foi feito para o Karylen.
-5. **Pedra** — há bancada de cozinha, gourmet e closet. Pela regra da casa,
-   **pedra não é escopo da marcenaria**; confirmar que segue assim aqui.
+1. ✅ ~~A grafia do nome~~ → **Jaqueline**
+2. ✅ ~~O padrão de MDF~~ → **Melamínico Fosco** (a legenda das pranchas diz "a
+   definir com a cliente" e sugere três padrões diferentes: NAZCA DURATEX na
+   cozinha e no gourmet, CIPRES NATURALE GUARARAPES no quarto, AREIA
+   GUARARAPES no closet. **Orço no padrão fosco e declaro isso na proposta.**
+   Se a cliente escolher padrão de outra linha, o número muda.)
+3. ✅ ~~Um cenário ou dois~~ → **dois**: Häfele a 40% e Blum a 50%
+4. ⬜ **A proposta vai em nome de Jaqueline só, ou de Jaqueline e Humberto?**
+   O closet é dividido em "lado Humberto" e "lado Jaqueline".
+5. ⬜ **Confirmar que pedra segue fora do escopo** — é a regra, mas há três
+   bancadas no projeto e vale cravar na proposta.
+
+---
+
+## O LEVANTAMENTO — `projetos/jaqueline/itens.py` ✅
+
+Peça a peça, sobre as 22 pranchas. Relatório completo em
+`projetos/jaqueline/LEVANTAMENTO.txt`.
+
+| | |
+|---|---|
+| móveis | **15** em 4 ambientes |
+| chapa | **41,1 chapas** · 167,5 m² líquidos (6 mm 11,5 · 15 mm 22,3 · 18 mm 7,3) |
+| corte | **618 peças** |
+| fita | **854,7 m** — o ripado do quarto sozinho come 454 m |
+| ripado | **190 ripas de 4 cm** (cabeceira 58 · painel 35 · faixa superior 97) |
+| gaveta | **40 caixas**, 31 frentes |
+| dobradiça | **66** (36 só nas portas de vidro do closet) |
+| cava 35° | 46 usinagens · 8 cabideiros · 2 articuladores · 2 pulsadores |
+| LED | 11,8 m de COB em perfil |
+
+### Os dois cenários
+
+| | custo direto | preço | MC marcenaria | MC do contrato |
+|---|---:|---:|---:|---:|
+| **Häfele · MC alvo 40%** | R$ 54.112 | **R$ 114.300** | 40,0% | 37,5% |
+| **Blum · MC alvo 50%** | R$ 65.431 | **R$ 173.700** | 50,0% | 47,2% |
+
+Diferença: **R$ 59.400 (+52%)**. ⚠ Só **41%** disso é ferragem — os outros
+**R$ 34.790 são margem**, porque a MC alvo sobe 10 pontos junto com a marca.
+
+Por ambiente, na Blum: cozinha R$ 30.460 · gourmet R$ 31.820 · quarto
+R$ 42.200 · closet R$ 69.220.
+
+### ⭐ Três decisões de método que ficaram registradas
+
+1. **A base vai SEM RT e sem comissão de vendedor — 84,88%**, que é como a aba
+   Comissões da Base de Custos fecha. ⛔ Com RT e vendedor a base cai a 67,30%
+   e a MC alvo de 50% deixaria só 17,3 pontos para o custo: o preço viraria
+   quase 6 × o custo direto (R$ 332.240). **Há escritório de arquitetura no
+   projeto (BEJO)** — se houver RT, a MC alvo tem de ser revista junto.
+2. **As 12 folhas de vidro do closet saem por REVENDA, não pela MC da
+   marcenaria** — cascata de nota fiscal, margem de erro, coordenação e
+   montagem, mais R$ 400 fixos por folha. É a política C do closet do Arthur &
+   Yasmim. Marcar 50% de MC sobre elas faria o cliente pagar R$ 63 mil por
+   vidro que custa R$ 9 mil, e isso não passa em concorrência nenhuma.
+3. **Articulador e pulsador ficam Blum nos dois cenários** — a casa não tem
+   Häfele Free Flap nem push-to-open Häfele cotados, e não se inventa preço.
+
+### ⬜ O que falta cravar antes de a proposta sair
+
+- **frete** — não está no número. Alphaville é Nova Lima, 4 ambientes, mais de
+  uma viagem
+- **preço real** do vidro reflecta bronze 42 × 267 (12 folhas) e do pé
+  metálico da mesa de cabeceira
+- **RT**: existe neste projeto?
 
 ---
 
 ## PRÓXIMO PASSO
 
-1. Terminar de ler as pranchas 13 a 22 (quarto e closet) — ⬜
-2. Levantar o quantitativo peça a peça, no mesmo motor do projeto anterior
-   (`projetos/jacqueline/itens.py`) — ⬜
-3. Planilha de orçamento a partir do **MODELO** da casa, nunca copiando outro
-   cliente — ⬜
-4. Proposta no padrão do ICA, com os cenários de ferragem — ⬜
+1. ✅ Ler as 22 pranchas
+2. ✅ Levantar o quantitativo peça a peça em `projetos/jaqueline/itens.py`
+3. ⬜ Planilha de orçamento a partir do **MODELO** da casa, nunca copiando
+   outro cliente
+4. ⬜ Proposta no padrão do ICA, com os dois cenários de ferragem
