@@ -351,11 +351,16 @@ rows = ''.join(
     + ''.join(f'<td{" class=hi" if l == "Blum" else ""}>{brs(VAL[l][i])}</td>' for l in LIN)
     + '</tr>' for i, a in enumerate(ABAS))
 def cartao(k):
+    # ⭐ [Jonathan, 03/12/2026] "melhore o layout desses quadros": algarismo alinhado, quadro na altura da tabela,
+    #   nome da linha em destaque com o selo de garantia ao lado, preço grande e o pagamento num rodapé
     hi = k == 'Blum'
-    return f'''<div class="tc{" hi" if hi else ""}">
-   <div class="hd"><b>{GAR[k]}</b><span>anos de garantia<br>{E(CHAMADA[k])}</span></div>
-   <div class="k">A casa completa</div><div class="v">{br(TOT[k])}</div>
-   <div class="k" style="margin-top:2.6mm">Forma de pagamento</div><div class="e">A combinar</div></div>'''
+    inteiro, cent = br(TOT[k]).split(',')
+    return f'''<div class="tq{" hi" if hi else ""}">
+   <div class="tq-top"><div><div class="tq-k">Linha</div><div class="tq-nm">{E(k)}</div></div>
+     <div class="tq-g"><b>{GAR[k]}</b><span>anos de<br>garantia</span></div></div>
+   <div class="tq-mid"><div class="tq-k">A casa completa</div>
+     <div class="tq-v">{inteiro}<small>,{cent}</small></div></div>
+   <div class="tq-ft"><span>Forma de pagamento</span><b>A combinar</b></div></div>'''
 folha(f'''<div class="pad" style="padding-top:11mm">
  <div class="eyebrow">Investimento</div><div class="rule"></div>
  <h1 class="h1" style="margin:0 0 2mm">A casa, nas duas linhas.</h1>
@@ -370,7 +375,7 @@ folha(f'''<div class="pad" style="padding-top:11mm">
    <tr class="tot"><td class="l">A casa completa</td>
     {''.join(f'<td{" class=hi" if l == "Blum" else ""}>{brs(TOT[l])}</td>' for l in LIN)}</tr>
   </table>
-  <div class="tcs">{cartao('Häfele')}{cartao('Blum')}</div>
+  <div class="tqs">{cartao('Häfele')}{cartao('Blum')}</div>
  </div>
  <div class="incl"><b>Incluso nas duas linhas:</b> projeto executivo de marcenaria, material, usinagem,
   ferragem da linha escolhida, vidros reflecta, espelhos, tampos de vidro, sistemas de correr, a luz embutida,
@@ -437,6 +442,29 @@ EXTRA += re.search(r"EXTRA \+= '''(.*?)'''", src_ellen, re.S).group(1)
 EXTRA += '''
 .invx .inv16 td,.invx .inv16 th{padding-top:1.05mm !important;padding-bottom:1.05mm !important;font-size:8.4pt}
 .fora ul li{padding-top:1.6mm;padding-bottom:1.6mm}
+.invx{align-items:stretch}
+.tqs{display:flex;flex-direction:column;gap:5mm;height:100%}
+.tq{flex:1;display:flex;flex-direction:column;justify-content:space-between;border:1.2px solid var(--line);
+    border-radius:4px;padding:5.5mm 6.5mm 4.5mm;background:#fff;font-variant-numeric:lining-nums}
+.tq.hi{background:var(--deep);color:#F6F1E7;border-color:var(--deep)}
+.tq-top{display:flex;justify-content:space-between;align-items:flex-start}
+.tq-k{font-size:6.4pt;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.tq.hi .tq-k{color:var(--gold-lt)}
+.tq-nm{font-family:'Cormorant Garamond',Georgia,serif;font-size:24pt;line-height:1;margin-top:1mm;font-weight:500}
+.tq-g{display:flex;align-items:center;gap:2.2mm;border:1.2px solid var(--gold);border-radius:30mm;padding:1.4mm 4mm 1.4mm 3.4mm}
+.tq.hi .tq-g{border-color:var(--gold-lt)}
+.tq-g b{font-family:'Cormorant Garamond',Georgia,serif;font-size:22pt;line-height:1;color:var(--gold);font-weight:600;
+        font-variant-numeric:lining-nums}
+.tq.hi .tq-g b{color:var(--gold-lt)}
+.tq-g span{font-size:6pt;letter-spacing:.16em;text-transform:uppercase;line-height:1.35}
+.tq-v{font-family:'Cormorant Garamond',Georgia,serif;font-size:31pt;line-height:1.05;margin-top:1.2mm;font-weight:500;
+      font-variant-numeric:lining-nums}
+.tq-v small{font-size:17pt;opacity:.7}
+.tq-ft{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--hair);padding-top:2.6mm}
+.tq.hi .tq-ft{border-top-color:rgba(255,255,255,.18)}
+.tq-ft span{font-size:6.4pt;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.tq.hi .tq-ft span{color:#BDB3A2}
+.tq-ft b{font-family:'Cormorant Garamond',Georgia,serif;font-size:14pt;font-weight:500}
 '''
 HTML = ('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">'
         f'<title>Proposta · {E(CLIENTE)}</title>'
