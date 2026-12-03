@@ -44,6 +44,11 @@ ABAS = list(PRC['Blum'])
 # ⭐ [Jonathan, 03/12/2026] "desça a hafele mais 5%" — Häfele 0,93 × 0,90 × 0,95
 FATOR = {'Häfele': 0.93 * 0.90 * 0.95, 'Blum': 0.90}
 VAL = {l: [round(PRC[l][a] * FATOR[l]) for a in ABAS] for l in LIN}
+# ⭐ [Jonathan, 03/12/2026] "corrija a despensa · elas não têm ferragem para diferenciar preço": ambiente sem
+#   dobradiça e sem corrediça tem o MESMO preço nas duas linhas — fica o da Blum (só o desconto comum de 10%)
+SEM_FERRAGEM = ['03 Despensa']
+for a in SEM_FERRAGEM:
+    i = ABAS.index(a); VAL['Häfele'][i] = VAL['Blum'][i]
 TOT = {l: sum(VAL[l]) for l in LIN}
 assert abs(sum(round(PRC['Blum'][a]) for a in ABAS) - 803167.40) < 30, TOT   # a planilha, linha Blum
 assert TOT['Häfele'] < TOT['Blum']
