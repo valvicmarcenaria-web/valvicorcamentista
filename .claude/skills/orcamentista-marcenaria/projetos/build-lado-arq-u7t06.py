@@ -40,10 +40,11 @@ IMG['fer-corredica-oculta'] = b64(P / 'img-ellen-corradi' / 'fer-corredica-ocult
 PRC = {l: LN.preco(l)[1] for l in LIN}
 ABAS = list(PRC['Blum'])
 # ⭐ [Jonathan, 03/12/2026] "desça a hafele em 7%" — ambiente por ambiente, sobre o preço da planilha
-FATOR = {'Häfele': 0.93, 'Blum': 1.0}
+# ⭐ [Jonathan, 03/12/2026] "desça ambos em mais 10%" — sobre o que já estava: Häfele 0,93 × 0,90, Blum 0,90
+FATOR = {'Häfele': 0.93 * 0.90, 'Blum': 0.90}
 VAL = {l: [round(PRC[l][a] * FATOR[l]) for a in ABAS] for l in LIN}
 TOT = {l: sum(VAL[l]) for l in LIN}
-assert abs(TOT['Blum'] - 803167.40) < 30, TOT          # a planilha, linha Blum
+assert abs(sum(round(PRC['Blum'][a]) for a in ABAS) - 803167.40) < 30, TOT   # a planilha, linha Blum
 assert TOT['Häfele'] < TOT['Blum']
 
 # ── os ambientes: (aba, título, imagem, etiqueta, acabamentos, [(móvel, descrição)]) ──
