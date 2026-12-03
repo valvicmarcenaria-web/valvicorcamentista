@@ -313,6 +313,11 @@ table{border-collapse:collapse;width:100%}
 .idx.larga .row .n{font-size:17px;width:26px}
 .idx.larga .row .m{font-size:13px;width:66mm}
 .idx.larga .row .d{font-size:9.4px;line-height:1.5}
+.strip.dois{grid-template-columns:1fr 1fr;height:44mm}
+.tbl.big td{padding:13px 0;font-size:11px}
+.tbl.big tr.tt td{padding-top:15px;font-size:13px;border-top:1.5px solid var(--ink);
+     border-bottom:0}
+.tbl.big tr.tt td.r{font-size:15px}
 .tbl.inv td{padding:4px 0;font-size:8.6px}
 .tbl.inv tr.sec td{padding-top:9px;font-size:10px;border-bottom:1.5px solid var(--gold)}
 .tbl.inv td.it{padding-left:5mm;color:var(--muted);font-size:8.4px}
@@ -566,12 +571,16 @@ for i in range(0, len(ORDEM), 2):
                       foot=False))
 
 # 09 · a ferragem ────────────────────────────────────────────────────────────
+# ⭐ [Jonathan 03/12] "na pagina 9 retire os quantitativos de ferragens, e
+#   insira as imagens na composicao". Os números saíram — eles já estão no
+#   levantamento interno e, numa folha de venda, contar dobradiça desvia do
+#   argumento. No lugar entram três imagens de uso, no bloco .strip do padrão.
 P.append(page("""<div class="pad">
  <div class="eyebrow ln">A FERRAGEM — O QUE NINGUÉM VÊ E TODO MUNDO USA</div>
- <div style="display:grid;grid-template-columns:1fr 1fr;gap:11mm;margin-top:8mm">
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:11mm;margin-top:7mm">
   <div>
    <h1>A parte do móvel que você só descobre no terceiro ano.</h1>
-   <p class="lead" style="margin-top:8mm">Chapa, cor e puxador você confere no dia da entrega.
+   <p class="lead" style="margin-top:7mm">Chapa, cor e puxador você confere no dia da entrega.
    Dobradiça, corrediça e articulador, não: essas você só descobre no terceiro ano, quando a porta
    começa a cair, a gaveta a raspar ou a báscula a não parar mais onde você deixou.</p>
    <p style="margin-top:5mm">É por isso que a ferragem tem folha própria neste caderno — e dois
@@ -587,32 +596,33 @@ P.append(page("""<div class="pad">
    do basculante da cozinha e da tampa da penteadeira, e o <b>fecho toque</b> das portas da
    cozinha, seguem Blum nos dois cenários — a Häfele não tem equivalente cotado para eles, e não
    inventamos preço.</p>
-   <p style="margin-top:5mm">A Valvic articula todas as soluções do projeto, e a ferragem é uma
-   delas. Ela não é item que você compra à parte: sai no mesmo contrato da marcenaria, já
-   instalada e regulada, e a Valvic responde por ela. Você não contrata mais ninguém.</p>
   </div>
  </div>
- <div class="faixa" style="margin-top:11mm;grid-template-columns:1fr 1fr 1fr;gap:9mm">
-  <div><div class="kn" style="font-size:22px">A dobradiça</div>
-   <p style="margin-top:5px">São <b>%d</b>, contando as três de cada folha de vidro do closet.
-   Quando cansa, a porta desalinha, bate e para de fechar rente — e trocar dobradiça de porta de
-   vidro é trabalho de vidraceiro, não de chave de fenda.</p></div>
-  <div><div class="kn" style="font-size:22px">A corrediça</div>
-   <p style="margin-top:5px">São <b>%d pares</b>. Este é um projeto dominado por gaveta, da gaveta
-   dupla da cozinha ao porta-joias da penteadeira. Quando cansa, a gaveta cai no fim do curso e
-   deixa de fechar sozinha.</p></div>
-  <div><div class="kn" style="font-size:22px">O articulador</div>
-   <p style="margin-top:5px">São <b>%d</b>, mais <b>%d fechos toque</b>: o basculante da cozinha e
-   a tampa em vidro da penteadeira. Seguram a frente no ar, com você embaixo dela.</p></div>
+ <div class="cols3" style="margin-top:9mm">
+  <div><div class="eyebrow">A DOBRADIÇA</div>
+   <p style="margin-top:4mm">Trabalha toda vez que uma porta abre. Quando cansa, a porta deixa de
+   fechar sozinha e começa a desalinhar — e nenhuma regulagem resolve de vez. Nas doze folhas de
+   vidro do closet, trocá-la é trabalho de vidraceiro, não de chave de fenda.</p></div>
+  <div><div class="eyebrow">A CORREDIÇA</div>
+   <p style="margin-top:4mm">Carrega o peso da gaveta cheia. Este é um projeto <b>dominado por
+   gaveta</b>, da gaveta dupla da cozinha ao porta-joias da penteadeira. Quando ela cansa, a
+   gaveta raspa, trava no meio do curso e para de sair inteira.</p></div>
+  <div><div class="eyebrow">O ARTICULADOR</div>
+   <p style="margin-top:4mm">Segura a frente basculante no ar, com você embaixo dela — no
+   basculante da cozinha e na tampa em vidro da penteadeira. Quando cansa, a porta deixa de parar
+   onde você deixou.</p></div>
  </div>
- <div class="note" style="position:absolute;left:0;right:0;bottom:0">
+ <div class="note" style="position:absolute;left:0;right:0;bottom:46mm">
   <h4>O QUE MUDA ENTRE OS CENÁRIOS</h4>
-  <p>A dobradiça e a corrediça de gaveta — que juntas são <b>%d das %d peças de movimento</b> deste
-  projeto. O projeto executivo, o escopo de cada ambiente, o padrão de MDF, a fábrica, a equipe e a
-  arquiteta responsável são os mesmos nos dois. Nas duas folhas seguintes, cada cenário com o que
-  tem atrás de si.</p>
+  <p>A dobradiça e a corrediça de gaveta. O projeto executivo, o escopo de cada ambiente, o padrão
+  de MDF, a fábrica, a equipe e a arquiteta responsável são os mesmos nos dois. Nas duas folhas
+  seguintes, cada cenário com o que tem atrás de si.</p>
  </div>
-</div>""" % (N_DOB, N_GAV, N_ART, N_PUL, N_DOB + N_GAV, N_DOB + N_GAV + N_ART + N_PUL), n='09'))
+ <div class="strip dois">%s</div>
+</div>""" % ''.join(
+    '<div style="background-image:url(\'%s\')"><span>%s</span></div>' % (b64(i), t)
+    for i, t in (('ferragem/blum-cozinha',   'A PORTA, A BÁSCULA E A GAVETA EM USO'),
+                 ('ferragem/blum-movimento', 'O FECHAMENTO AMORTECIDO'))), n='09'))
 
 # 10 · Blum · a folha de produto ─────────────────────────────────────────────
 P.append(page("""<div class="badge">O CENÁRIO RECOMENDADO</div>
@@ -638,7 +648,8 @@ P.append(page("""<div class="badge">O CENÁRIO RECOMENDADO</div>
  </div>
  <div class="prod">
   <div>
-   <div class="cat" style="margin-top:0">DOBRADIÇA</div>
+   <div class="ims"><div style="background-image:url('%s')"></div></div>
+   <div class="cat">DOBRADIÇA</div>
    <div class="nm">Blum Clip Top Blumotion</div>
    <ul>
     <li><b>Amortecimento dentro do corpo</b> da dobradiça: a porta faz o fim do curso devagar, não
@@ -649,7 +660,8 @@ P.append(page("""<div class="badge">O CENÁRIO RECOMENDADO</div>
    </ul>
   </div>
   <div>
-   <div class="cat" style="margin-top:0">CORREDIÇA DE GAVETA</div>
+   <div class="ims"><div style="background-image:url('%s')"></div></div>
+   <div class="cat">CORREDIÇA DE GAVETA</div>
    <div class="nm">Blum Movento com Blumotion</div>
    <ul>
     <li><b>Oculta sob a gaveta</b>: a lateral fica limpa, sem trilho de metal à vista.</li>
@@ -661,7 +673,8 @@ P.append(page("""<div class="badge">O CENÁRIO RECOMENDADO</div>
    </ul>
   </div>
   <div>
-   <div class="cat" style="margin-top:0">ARTICULADOR E FECHO TOQUE</div>
+   <div class="ims"><div style="background-image:url('%s')"></div></div>
+   <div class="cat">ARTICULADOR E FECHO TOQUE</div>
    <div class="nm">Blum AVENTOS e TIP-ON</div>
    <ul>
     <li><b>AVENTOS</b>: a frente inteira sobe e fica onde você deixou. É a peça que recebe o peso
@@ -680,7 +693,8 @@ P.append(page("""<div class="badge">O CENÁRIO RECOMENDADO</div>
   abrir mão. As três peças acima são as que se movem em cada porta, cada gaveta e cada frente
   basculante deste projeto.</p>
  </div>
-</div>""" % (N_GAV, N_ART, N_PUL), n='10'))
+</div>""" % (b64('ferragem/blum-dobradica'), b64('ferragem/blum-corredica'), N_GAV,
+             b64('ferragem/blum-articulador'), N_ART, N_PUL), n='10'))
 
 # 11 · Häfele · a folha de produto ───────────────────────────────────────────
 P.append(page("""<div class="pad">
@@ -751,61 +765,67 @@ P.append(page("""<div class="pad">
 </div>""" % (b64('ferragem/hafele3'), b64('ferragem/hafele1'), b64('ferragem/hafele2'),
              b64('ferragem/hafele4'), N_ART, N_PUL), n='11'))
 
-# 12 e 13 · investimento por cenário ─────────────────────────────────────────
+# 12 · investimento — UMA folha com os dois cenários ─────────────────────────
+# ⭐ [Jonathan 03/12] "considere os valores apenas pelos ambientes, nao pelos
+#   itens. mescle a pagina 12 e 13". O caderno da Karylen tinha uma folha por
+#   cenário porque eram 15 ambientes; com quatro, os dois cabem lado a lado na
+#   mesma tabela — e comparar fica mais fácil, que é o ponto da folha.
 TIRAHTML = ''.join('<div class="dw" style="background-image:url(\'%s\')"><span>%s</span></div>'
                    % (b64(i), t) for i, t in TIRA)
-
-
-def folha_investimento(precos, titulo, eyebrow, badge, garantia, total, pag):
-    meta = len(ORDEM) - len(ORDEM) // 2
-
-    def tab(ks):
-        r = '<table class="tbl inv"><tr><th>MÓVEL</th><th class="r">INVESTIMENTO</th></tr>'
-        for k in ks:
-            itens = [m for m in orc.MOVEIS if orc.AMB[m] == k]
-            r += ('<tr class="sec"><td><b>%s</b></td><td class="r">%s</td></tr>') % (
-                AMB[k]['nome'], brl(sum(precos[m] for m in itens)))
-            for m in itens:
-                r += '<tr><td class="it">%s</td><td class="r">%s</td></tr>' % (m, brl(precos[m]))
-        return r + '</table>'
-    return page("""%s<div class="pad">
- <div class="eyebrow ln">%s</div>
- <h1 style="margin-top:7mm">%s</h1>
- <div style="display:grid;grid-template-columns:1fr 1fr 76mm;gap:8mm;margin-top:8mm">
-  <div>%s</div>
-  <div>%s</div>
+rows = ''
+for n, k in enumerate(ORDEM, 1):
+    itens = [m for m in orc.MOVEIS if orc.AMB[m] == k]
+    rows += ('<tr><td style="width:12mm;color:#A8A49C;font-family:Georgia,serif">%02d</td>'
+             '<td><b>%s</b><div style="font-size:8px;color:#9A968E;margin-top:3px">%d móveis'
+             '</div></td><td class="r">%s</td>'
+             '<td class="r" style="background:none;font-weight:400;color:var(--muted)">%s</td>'
+             '</tr>') % (
+        n, AMB[k]['nome'], len(itens),
+        brl(sum(orc.PV_BLUM[m] for m in itens)), brl(sum(orc.PV_HAF[m] for m in itens)))
+P.append(page("""<div class="badge">O CENÁRIO RECOMENDADO · BLUM</div>
+<div class="pad">
+ <div class="eyebrow ln">O INVESTIMENTO</div>
+ <h1 style="margin-top:7mm">Os dois cenários, ambiente a ambiente.</h1>
+ <div style="display:grid;grid-template-columns:1fr 76mm;gap:10mm;margin-top:8mm">
+  <div>
+   <table class="tbl big">
+    <tr><th></th><th>AMBIENTE</th><th class="r">CENÁRIO BLUM</th>
+        <th class="r" style="background:none">CENÁRIO HÄFELE</th></tr>
+    %s
+    <tr class="tt"><td></td><td><b>TOTAL DA PROPOSTA</b></td>
+     <td class="r">%s</td>
+     <td class="r" style="background:none;color:var(--muted)">%s</td></tr>
+   </table>
+   <div class="note" style="margin-top:8mm">
+    <h4>POR QUE A DIFERENÇA NÃO É SÓ A FERRAGEM</h4>
+    <p>Os dois cenários não são o mesmo orçamento com outra peça dentro. São <b>duas linhas do
+    mesmo projeto</b>, cada uma com a sua garantia e a sua condição comercial — por isso ambientes
+    que quase não levam ferragem de movimento, como o quarto, também aparecem com valores
+    diferentes. O desenho, o padrão de MDF, a fábrica e a equipe são os mesmos nos dois.</p>
+   </div>
+  </div>
   <div>
    <div class="note"><h4>O QUE ESTÁ INCLUSO</h4><p>Projeto executivo de marcenaria, medição no
    local, material, usinagem, ferragens, o vidro reflecta bronze e o espelho com os seus perfis, a
    fita e o perfil de LED, o pé metálico das mesas de cabeceira, embalagem, montagem e instalação
    por equipe própria — num só contrato, com uma só data e uma só arquiteta responsável.</p></div>
-   <div class="note" style="margin-top:6mm"><h4>GARANTIA</h4><p>%s</p></div>
-   <div style="border-top:1px solid #1C1916;margin-top:7mm;padding-top:7mm">
-    <div class="eyebrow" style="color:#8E8A82">%s</div>
+   <div class="note" style="margin-top:5mm"><h4>GARANTIA</h4><p>Cinco anos sobre a marcenaria nos
+   dois cenários. Sobre a ferragem, <b>trinta anos</b> na linha Blum e <b>dez</b> na Häfele.
+   Instalação e regulagem, 2 anos. Vidro, espelho e metal, 1 ano.</p></div>
+   <div style="border-top:1px solid #1C1916;margin-top:6mm;padding-top:6mm">
+    <div class="eyebrow" style="color:#8E8A82">TOTAL · CENÁRIO BLUM</div>
     <div class="tot">%s</div>
-    <p style="font-size:9px;margin-top:4px">Quatro ambientes · %d móveis · %d caixas de gaveta</p>
+    <div class="eyebrow" style="color:#8E8A82;margin-top:6mm">TOTAL · CENÁRIO HÄFELE</div>
+    <div class="tot" style="font-size:22px;color:var(--muted)">%s</div>
+    <p style="font-size:9px;margin-top:6px">Quatro ambientes · %d móveis · %d caixas de gaveta</p>
    </div>
   </div>
  </div>
  <div class="strip">%s</div>
-</div>""" % (badge, eyebrow, titulo, tab(ORDEM[:meta]), tab(ORDEM[meta:]), garantia,
-             'TOTAL · ' + eyebrow.split('· ')[-1], brl(total), N_MOV, N_GAV, TIRAHTML), n=pag)
+</div>""" % (rows, brl(TOT_B), brl(TOT_H), brl(TOT_B), brl(TOT_H), N_MOV, N_GAV, TIRAHTML),
+             n='12'))
 
-
-P.append(folha_investimento(
-    orc.PV_BLUM, 'O investimento, ambiente a ambiente.',
-    'INVESTIMENTO · CENÁRIO BLUM', '<div class="badge">O CENÁRIO RECOMENDADO</div>',
-    'Cinco anos sobre a marcenaria e <b>trinta anos sobre a ferragem</b>, contra defeito de '
-    'fabricação e de montagem. Instalação e regulagem, 2 anos. Vidro, espelho e metal, 1 ano.',
-    TOT_B, '12'))
-P.append(folha_investimento(
-    orc.PV_HAF, 'O segundo cenário, ambiente a ambiente.',
-    'INVESTIMENTO · CENÁRIO HÄFELE', '',
-    'Cinco anos sobre a marcenaria e <b>dez anos sobre a ferragem</b>, contra defeito de '
-    'fabricação e de montagem. Instalação e regulagem, 2 anos. Vidro, espelho e metal, 1 ano.',
-    TOT_H, '13'))
-
-# 14 · a decisão e a garantia ────────────────────────────────────────────────
+# 13 · a decisão e a garantia ────────────────────────────────────────────────
 linhas_cmp = [
     ('Garantia sobre a ferragem', '30 anos', '10 anos', True),
     ('Garantia sobre a marcenaria', '5 anos', '5 anos', False),
@@ -864,9 +884,9 @@ P.append(page("""<div class="badge">O CENÁRIO RECOMENDADO</div>
   com <b>%d caixas de gaveta</b>, a corrediça é a peça que mais trabalha e a que decide se o móvel
   envelhece bem. A Valvic assina as duas; recomenda a primeira.</p>
  </div>
-</div>""" % (tr, brl(TOT_B), brl(TOT_H), N_GAV), n='14'))
+</div>""" % (tr, brl(TOT_B), brl(TOT_H), N_GAV), n='13'))
 
-# 15 · condições ─────────────────────────────────────────────────────────────
+# 14 · condições ─────────────────────────────────────────────────────────────
 pay = ''.join('<tr><td>%s</td><td class="r">%s</td></tr>' % (q, v) for q, v in PARCELAS)
 P.append(page("""<div class="pad">
  <div class="eyebrow ln">CONDIÇÕES</div>
@@ -916,9 +936,9 @@ P.append(page("""<div class="pad">
   </div>
  </div>
  <div class="sign"><div>%s</div><div>Valvic Marcenaria · Vargas Decor LTDA</div></div>
-</div>""" % (PRAZO, ARQ, pay, PRAZO, CLIENTE), n='15'))
+</div>""" % (PRAZO, ARQ, pay, PRAZO, CLIENTE), n='14'))
 
-# 16 · contracapa ────────────────────────────────────────────────────────────
+# 15 · contracapa ────────────────────────────────────────────────────────────
 P.append(page("""<div class="cover">
  <div class="txt">
   <div class="brand">VALVIC MARCENARIA</div>

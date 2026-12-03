@@ -321,7 +321,7 @@ R$ 48.280 · closet R$ 77.610.
 
 ## A PROPOSTA — `projetos/jaqueline/build-proposta.py` ✅
 
-**16 páginas A4 paisagem.** ⭐⭐ Segue **página a página o caderno da Karylen**,
+**15 páginas A4 paisagem.** ⭐⭐ Segue **página a página o caderno da Karylen**,
 que é o padrão da casa: mesmos blocos, mesma ordem, mesmas classes de CSS.
 
 > ⛔ **A primeira versão foi devolvida.** Eu tinha inventado layouts próprios
@@ -340,14 +340,28 @@ que é o padrão da casa: mesmos blocos, mesma ordem, mesmas classes de CSS.
 | 05 | 46% texto / 54% imagem | quem responde |
 | 06 | `.idx` | índice dos 4 ambientes e dos 15 móveis |
 | 07–08 | **`.duo`** | **dois ambientes por folha**, com elevação, móveis, nota e materiais |
-| 09 | `.faixa` 3 colunas | a ferragem — o que ninguém vê e todo mundo usa |
-| 10 | `.prod` + `.faixa` | **Blum** · CLIP top BLUMOTION, MOVENTO, AVENTOS, TIP-ON |
-| 11 | `.prod` com `.ims` | **Häfele** · Metalla, Matrix Box · **com as 4 imagens do catálogo** |
-| 12 | `.tbl` + `.strip` | investimento · cenário **Blum**, móvel a móvel |
-| 13 | `.tbl` + `.strip` | investimento · cenário **Häfele** |
-| 14 | `.cmp` | a decisão e a garantia, lado a lado |
-| 15 | `.cond` + `.sign` | prazo, pagamento e fronteiras |
-| 16 | `.cover` | contracapa — o **mesmo closet por dentro** |
+| 09 | 3 colunas + `.strip` | a ferragem — **sem quantitativo, com imagens de uso** |
+| 10 | `.prod` com `.ims` | **Blum** · CLIP top BLUMOTION, MOVENTO, AVENTOS, TIP-ON |
+| 11 | `.prod` com `.ims` | **Häfele** · Metalla, Matrix Box |
+| 12 | `.tbl big` + `.strip` | investimento · **os dois cenários, ambiente a ambiente** |
+| 13 | `.cmp` | a decisão e a garantia, lado a lado |
+| 14 | `.cond` + `.sign` | prazo, pagamento e fronteiras |
+| 15 | `.cover` | contracapa — o **mesmo closet por dentro** |
+
+### ✅ Três ajustes do Jonathan em 03/12 (rev. 04)
+
+1. **A folha 09 perdeu os quantitativos de ferragem** e ganhou imagens de uso.
+   *"na pagina 9 retire os quantitativos de ferragens, e insira as imagens na
+   composicao"*. Os números continuam no levantamento interno; numa folha de
+   venda, contar dobradiça desviava do argumento.
+2. **A folha da Blum ganhou as fotos do catálogo** — ele mandou cinco imagens,
+   três nas colunas da folha 10 e duas no strip da folha 09, sem repetir
+   nenhuma. A pendência de `blum.com` fora da allowlist está resolvida.
+3. **As folhas 12 e 13 viraram uma só, por AMBIENTE e não por móvel.**
+   *"considere os valores apenas pelos ambientes, nao pelos itens. mescle a
+   pagina 12 e 13"*. Com quatro ambientes os dois cenários cabem lado a lado
+   na mesma tabela, e comparar fica mais fácil — que é o ponto da folha. O
+   caderno cai de 16 para **15 páginas**.
 
 ### ⭐ A única adaptação do padrão: a classe `.dw`
 

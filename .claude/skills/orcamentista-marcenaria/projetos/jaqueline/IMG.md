@@ -43,7 +43,12 @@ orçada no Melamínico Fosco.
 | `e19.jpg` | 18 · elevação 01 do closet, por dentro | **contracapa** |
 | `e17.jpg` | 16 · planta do closet | folha **quem responde** (pág. 05) |
 | `e03`, `e09`, `e22` | — | a **tira de três** no pé das folhas de investimento |
-| `ferragem/hafele1..4.jpg` | catálogo Häfele | folha da **Häfele** |
+| `ferragem/hafele1..4.jpg` | catálogo Häfele | folha da **Häfele** (pág. 11) |
+| `ferragem/blum-dobradica.jpg` | catálogo Blum · CLIP top | folha da **Blum**, coluna da dobradiça |
+| `ferragem/blum-corredica.jpg` | catálogo Blum · MOVENTO | folha da **Blum**, coluna da corrediça |
+| `ferragem/blum-articulador.jpg` | catálogo Blum · AVENTOS | folha da **Blum**, coluna do articulador |
+| `ferragem/blum-cozinha.jpg` | catálogo Blum · ambiente | folha da **ferragem** (pág. 09) |
+| `ferragem/blum-movimento.jpg` | catálogo Blum · fechamento | folha da **ferragem** (pág. 09) |
 | `e05.jpg` | 04 · elevação 02 da cozinha (a ilha) | reserva |
 | `e12.jpg` | 11 · interno do balcão do gourmet | reserva |
 
@@ -61,9 +66,14 @@ Por isso cada uma dessas caixas recebe a classe extra **`.dw`**, que troca
 `cover` por `contain` sobre o creme da paleta. **É a única adaptação do padrão
 a este projeto** — nenhuma outra regra do CSS da Karylen muda.
 
-## ⬜ Pendência
+## ✅ As imagens da Blum chegaram [Jonathan, 03/12/2026]
 
-A folha da **Blum** segue **sem foto de produto do catálogo do fabricante**:
-`blum.com` está fora da allowlist de rede desta sessão. Quando chegarem as
-fotos, elas entram nos `.ims` da folha 10, no mesmo formato da folha da
-Häfele.
+`blum.com` está fora da allowlist de rede desta sessão, então as cinco imagens
+vieram do Jonathan. Três entram nos `.ims` da folha da Blum, uma por coluna; as
+outras duas ficam no `.strip` da folha da ferragem, que agora é **composição, e
+não quantitativo** — ele pediu que os números de dobradiça, corrediça e
+articulador saíssem da folha de venda.
+
+⭐ **Nenhuma imagem se repete entre as duas folhas.** Por isso o strip da folha
+09 é de duas colunas e não de três: a corrediça em destaque laranja é a estrela
+da folha seguinte, e repeti-la enfraqueceria as duas.
