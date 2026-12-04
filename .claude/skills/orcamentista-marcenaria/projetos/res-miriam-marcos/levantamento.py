@@ -103,7 +103,7 @@ prat_L(it, 2, 78, 60, 60, BR18)
 cabideiro(it, 2, 78, 'Cabideiro em L')
 
 # ══ M03 · CLOSET — cabeceira de cima (vista 05 esquerda) ═══════════════════
-it = item('Closet', 'M03 · Cabeceira: canto com 5 gavetas, cabideiro longo e coluna com gaveta', '162 × 270 × 60')
+it = item('Closet', 'M03 · Parede curta: canto com 5 gavetas, cabideiro longo e coluna com gaveta', '162 × 270 × 60')
 torre(it, 162, 255, 60, ndiv=2)
 gavetas(it, 5, 60, 16, 60, BR18, pux='cava')
 prat_L(it, 2, 60, 102, 60, BR18)
@@ -112,7 +112,7 @@ prat(it, 2, 47, 60, BR18)
 gavetas(it, 1, 47, 28, 60, BR18, pux='cava')
 
 # ══ M03 · CLOSET — cabeceira de baixo, sob a escada (vista 05 direita) ══════
-it = item('Closet', 'M03 · Cabeceira sob a escada: canto com 5 gavetas, prateleira e cabideiro em L', '60 × 270 × 60')
+it = item('Closet', 'M03 · Parede curta sob a escada: canto com 5 gavetas, prateleira e cabideiro em L', '60 × 270 × 60')
 torre(it, 60, 255, 60)
 gavetas(it, 5, 60, 16, 60, BR18, pux='cava')
 prat(it, 1, 60, 60, BR18)
