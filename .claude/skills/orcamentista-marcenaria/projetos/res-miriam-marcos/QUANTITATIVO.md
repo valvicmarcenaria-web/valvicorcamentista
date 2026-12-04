@@ -51,8 +51,8 @@ Sem preço. Chapa 275 × 185 a 80%, número cheio por cor × espessura em cada a
 - M03 · Bloco sob a escada: gaveta, 4 sapateiras, prateleiras e coluna de prateleiras em L — 102 × ≈120 × 60
 - M03 · Dois módulos centrais: cabideiro, prateleiras e 5 gavetas cada — 186 × 270 × 60
 - M03 · Canto da parede longa: prateleiras e cabideiros em L — 60 + 48 × 270 × 60
-- M03 · Cabeceira: canto com 5 gavetas, cabideiro longo e coluna com gaveta — 162 × 270 × 60
-- M03 · Cabeceira sob a escada: canto com 5 gavetas, prateleira e cabideiro em L — 60 × 270 × 60
+- M03 · Parede curta: canto com 5 gavetas, cabideiro longo e coluna com gaveta — 162 × 270 × 60
+- M03 · Parede curta sob a escada: canto com 5 gavetas, prateleira e cabideiro em L — 60 × 270 × 60
 
 | Material | m² | Chapas |
 |---|---:|---:|
