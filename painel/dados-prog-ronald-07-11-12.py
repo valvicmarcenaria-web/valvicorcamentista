@@ -20,7 +20,7 @@ DIAS = [
         'Correções gerais, limpeza e acabamento.',
         '<b>A coluna dos fios precisa ser fabricada</b> — corte e acabamento de 4 peças, '
         'serviço rápido. Tem de sair da fábrica <b>pronta</b>, junto com a equipe.',
-        'Levar <b>escadas da empresa</b>.',
+        '<b>Trazer de volta as escadas da empresa</b>, que já estão na obra.',
     ]),
     ('Segunda', '07/12', 'Ana Carolina', [
         'Passar na obra e <b>fazer a medição para as correções</b>, sob direcionamento da Bruna.',
@@ -30,7 +30,7 @@ DIAS = [
     ]),
     ('Segunda', '07/12', 'Pampulha', [
         'Passar no cliente para <b>ajustar uma porta</b> — apenas regulagem.',
-        'Levar <b>jogo de chaves</b>, além do ferramental de sempre.',
+        'Levar <b>jogo de chaves Allen</b>. <b>Se não houver na empresa, comprar</b> — avisar a Karla antes de segunda.',
     ]),
     ('Terça', '08/12', 'Andrea', [
         '<b>Conclusão da obra</b> — Ronald e Wallace.',
@@ -41,9 +41,10 @@ DIAS = [
     ]),
     ('Quinta', '10/12', 'Rejane', [
         'Conclusão da obra.',
+        '<b>PENDENTE:</b> depende da <b>liberação do profissional da laca</b>.',
     ]),
     ('Sexta', '11/12', 'Rejane', [
-        'Conclusão da obra.',
+        'Conclusão da obra — <b>mesma pendência da laca</b>.',
         '<b>Sobrando tempo:</b> suporte na obra da Nádia.',
     ]),
 ]
@@ -52,18 +53,18 @@ DIAS = [
 ANTES_DE_SAIR = [
     ('Coluna dos fios — 4 peças', 'obra Leonardo · corte e acabamento',
      'até domingo 06 ou primeira hora de segunda'),
-    ('Escadas da empresa', 'obra Leonardo · reinstalação das prateleiras', 'segunda, na carga'),
-    ('Jogo de chaves', 'cliente da Pampulha · regulagem de porta', 'segunda, na carga'),
+    ('Jogo de chaves Allen', 'cliente da Pampulha · regulagem de porta — <b>se não houver, comprar</b>', 'conferir hoje · compra até segunda'),
     ('Checklist de pendências da Ana Carolina', 'medição de segunda · 9 itens em 4 ambientes',
      'imprimir antes da saída'),
 ]
 
 # (título, texto, grau)  grau: 'alto' | 'medio'
 RISCOS = [
-    ('A terça não está confirmada e não tem plano B', 'alto',
-     'A obra da Andrea depende de confirmação. Se cair sem alternativa pronta, <b>Ronald e '
-     'Wallace ficam sem frente</b> — duas diárias em aberto. A confirmação precisa sair '
-     '<b>até segunda de manhã</b>, e o plano B precisa existir antes disso.'),
+    ('Só a segunda e a quarta estão firmes', 'alto',
+     'A terça depende da confirmação da <b>Andrea</b>. A quinta e a sexta dependem da liberação '
+     'do <b>profissional da laca</b> na Rejane. São <b>três dos cinco dias</b> sem garantia. '
+     'Se as duas pendências caírem, o Ronald e o Jomar ficam com <b>dois dias de frente '
+     'definida na semana</b> — e a Nádia, que entrega dia 17, é o destino óbvio dos outros três.'),
     ('A coluna dos fios é peça de fábrica e a obra é segunda cedo', 'alto',
      'Se a peça não sair pronta com a equipe, a segunda vira duas idas ao Leonardo. É '
      'exatamente o que custou <b>R$ 921,27</b> na lavanderia da Nádia: ambiente incompleto '
@@ -82,14 +83,17 @@ RISCOS = [
 # (pergunta, prazo)
 DECISOES = [
     ('Confirmar a obra da Andrea e definir o plano B caso ela caia', 'até segunda, 08h'),
+    ('Cobrar a liberação do profissional da laca na Rejane', 'até terça'),
     ('Liberar a fabricação da coluna dos fios — 4 peças', 'até domingo'),
     ('Agendar a chamada Ronald + Bruna + Jonathan sobre a Ana Carolina', 'domingo ou segunda cedo'),
     ('Informar nome e endereço do cliente da Pampulha', 'até segunda, 08h'),
-    ('Decidir se a sexta na Nádia é condicional ou prioridade', 'até quinta'),
+    ('Definir o destino da quinta e da sexta se a laca não liberar', 'até quarta'),
 ]
 
 NOTA_NADIA = (
     'A <b>Nádia entrega em 17/12</b> e a montagem da cozinha — R$ 56.610,00, metade do projeto — '
-    'ainda não começou. Se a Rejane fechar na quinta, vale subir o suporte à Nádia de '
-    '“se sobrar tempo” para <b>frente definida de sexta</b>.'
+    'ainda não começou. Com a Rejane presa na laca, a quinta e a sexta podem ficar vagas: '
+    'em vez de “se sobrar tempo”, vale deixar a <b>Nádia como destino automático</b> das duas '
+    'diárias caso a liberação não saia até quarta. Assim a semana não depende de uma decisão '
+    'tomada na hora.'
 )

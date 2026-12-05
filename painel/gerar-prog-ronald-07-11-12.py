@@ -160,7 +160,7 @@ __FONTES__
     <div class="c"><div class="r">Obras na rota</div>
       <div class="v" style="font-size:8.5px">Leonardo · Ana Carolina · Pampulha<small>Andrea · Rejane · Nádia</small></div></div>
     <div class="c"><div class="r">Situação</div>
-      <div class="v" style="color:#B0413F">Aguarda validação<small>terça sem confirmação</small></div></div>
+      <div class="v" style="color:#B0413F">Aguarda validação<small>3 dos 5 dias condicionais</small></div></div>
   </div>
 
   <div class="cab"><span class="n">1 · A semana proposta</span>
@@ -191,7 +191,7 @@ __DC__
 
   <div class="obs">
     <div class="t">Devolutiva do Deivison — o que muda, o que entra, o que sai</div>
-    <i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i>
   </div>
 
   <div class="nota">
