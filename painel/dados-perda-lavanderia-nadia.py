@@ -3,16 +3,21 @@
 
 Editar aqui; o layout está em gerar-perda-lavanderia-nadia.py.
 
-ESTADO: o serviço NÃO está concluído. Falta uma quarta ida para cortar as
-portas, que saíram da fábrica sem corte, e instalar.
+ESTADO: o serviço NÃO está concluído. Faltam 2 h de acabamento nas portas,
+na fábrica, e meia diária do César instalando na obra.
 
-FONTES (tudo conferido, nada estimado salvo onde está dito):
+O QUE NÃO ACONTECEU (corrigido pelo Jonathan em 05/12): as portas não
+deixaram de ser conferidas — elas simplesmente não foram produzidas. O
+Jonathan autorizou o início da montagem sem elas. Não é falha de
+conferência; é decisão consciente, e o que este relatório mede é o preço
+dela. O Wallace também não trabalhou na sexta: a sexta foi só do César.
+
+FONTES:
   · painel/programacao-semana-01-04-12.html — linhas "César e Wallace" e "Karla"
   · Transcrições dos áudios Jonathan↔César de 05/12/2026, 09:29 e 09:33
-  · Informação do Jonathan em 05/12: falta mais um dia para portas e instalação
-  · N.GESTAO 2, aba 'Nadia ' — bloco 3 (Lavandeira 1: Cesar, 2,5%, R$ 116,61)
-  · N.GESTAO 1, aba 'Pagamentos 2026' linha 63 — Nádia: recebido R$ 45.000, saldo R$ 67.500
-  · N.GESTAO 1, aba 'O mês' — custo fixo de novembro/2026: R$ 108.942,70
+  · Correções do Jonathan em 05/12 (portas, Wallace, 2 h + meia diária restantes)
+  · N.GESTAO 2, aba 'Nadia ' — Lavandeira 1: Cesar, 2,5%, R$ 116,61
+  · N.GESTAO 1, 'Pagamentos 2026' linha 63 — saldo R$ 67.500 · 'O mês' — custo fixo R$ 108.942,70
 """
 
 PROFISSIONAL = 'César'
@@ -21,31 +26,32 @@ OBRA         = 'Nádia Naouaf'
 NPROJETO     = '79'
 AMBIENTE     = 'Lavanderia 1'
 VALOR_AMB    = 'R$ 4.910,00'
-DIARIAS_TXT  = '2 diárias previstas · 4 reais'
+DIARIAS_TXT  = '2 diárias previstas · 3,5 reais'
 PERIODO      = 'Desde 02/12 · serviço em aberto'
 EMISSAO      = '05/12/2026'
 
 # (dia, planejado, o que aconteceu)
 LINHA_TEMPO = [
     ('Ter<br>01/12',
-     'Concluir a fabricação da lavanderia 1. <b>Embalar mesmo sem o puxador — mas passar '
-     'antes pela conferência da Bruna.</b>',
-     'Embarcou com <b>as portas sem corte</b>. Só o puxador estava autorizado a faltar; '
-     'a conferência não barrou o resto.'),
+     'Concluir a fabricação da lavanderia 1. Embalar mesmo sem o puxador.',
+     '<b>As portas não foram produzidas.</b> O Jonathan autorizou começar a montagem '
+     'sem elas, para não perder a semana.'),
     ('Qua<br>02/12',
-     'Montagem — <b>dia 1 de 2</b>. Carreto da Nádia agendado para este mesmo dia, caminhão HR.',
+     'Montagem — <b>dia 1 de 2</b>, César e Wallace. Carreto da Nádia agendado para '
+     'este mesmo dia, caminhão HR.',
      'Carreto chegou <b>perto da hora do almoço</b>. Carregar, levar, descarregar, preparar o '
-     'lugar e posicionar os módulos consumiram <b>meia diária</b>.'),
+     'lugar e posicionar os módulos consumiram <b>meia diária</b> dos dois.'),
     ('Qui<br>03/12',
      'Montagem — <b>dia 2 de 2</b>. Serviço fechado na quinta.',
      'Montagem com <b>recorte e tubo pendentes</b> e <b>fita de borda em falta</b>. '
      'O serviço não fechou.'),
     ('Sex<br>04/12',
      'Início da montagem da <b>cozinha</b> (R$ 56.610,00) com Ramon, César, Wallace e Rafael.',
-     'César na obra, ainda na lavanderia. <b>A montagem da cozinha não começou.</b>'),
+     '<b>Só o César</b> ficou na lavanderia. A montagem da cozinha não começou.'),
     ('A<br>fazer',
      '— nada previsto: o serviço deveria estar fechado há dois dias.',
-     '<b>Falta uma quarta ida:</b> cortar as portas que saíram sem corte e instalar.'),
+     '<b>2 h de acabamento nas portas</b>, na fábrica, e <b>meia diária do César</b> '
+     'instalando na obra. É a quarta ida.'),
 ]
 
 CITACAO_1 = ('“Se tivesse tudo ok, tudo certinho, se tivesse <b>entregue lá um dia antes</b>… '
@@ -55,56 +61,58 @@ CITACAO_2 = ('“O pensamento do senhor aí <b>não foi errado</b>: se tivesse t
              '<b>dá para montar com dois dias</b>, nem que a gente ficava um pouco após o horário.”')
 
 DIAGNOSTICO = (
-    'A estimativa de <b>dois dias</b> estava certa — o próprio César confirma. Falharam duas '
-    'coisas, e as duas estão escritas na programação. <b>Primeira:</b> o carreto e o início da '
-    'montagem foram marcados <b>para o mesmo dia</b>; material e montagem disputando o mesmo '
-    'turno custam meio dia de produção, sempre. <b>Segunda:</b> a programação de terça autorizava '
-    'embarcar faltando <b>um item só, o puxador</b>, e mandava passar pela conferência da Bruna — '
-    'mas as portas saíram <b>sem corte</b>, junto com recorte, tubo e fita pendentes. '
-    'Não é só sequência: é peça que embarcou sem estar fechada.'
+    'A estimativa de <b>dois dias</b> estava certa — o próprio César confirma. O ambiente é que '
+    'não estava pronto para ser montado em dois dias, por duas razões distintas. '
+    '<b>A produção não entregou as portas</b>: diante disso, a direção autorizou começar sem elas '
+    'para não perder a semana — decisão consciente, e o que está medido aqui é o preço dela. '
+    'E <b>o carreto foi marcado para o mesmo dia do início da montagem</b>: esse é erro de '
+    'sequência puro, material e montagem disputando o mesmo turno custam meia diária, sempre. '
+    'O resultado dos dois é <b>fracionamento</b>: um ambiente de 2 idas virou 4.'
 )
 
 # (item, detalhe, valor em R$, destaque?)
 CONTA = [
-    ('Mão de obra prevista', '2 diárias × R$ 172,73 — serviço fechado na quinta', 345.45, False),
-    ('Mão de obra real', '4 diárias — três gastas e uma ainda por fazer', 690.91, False),
-    ('Desembolso extra com o César', '2 diárias a mais · +100% sobre o previsto', 345.45, True),
+    ('Mão de obra prevista — César', '2 diárias × R$ 172,73 · serviço fechado na quinta', 345.45, False),
+    ('Sexta-feira inteira', 'só o César na obra · 1,0 × R$ 172,73', 172.73, False),
+    ('Meia diária instalando as portas', 'a fazer · 0,5 × R$ 172,73', 86.36, False),
+    ('2 h de acabamento nas portas', 'na fábrica · 2 × R$ 21,59', 43.18, False),
+    ('Desembolso extra', '1,5 diária + 2 h · <b>+75%</b> sobre o previsto', 302.27, True),
     ('Custo fixo consumido sem produção',
-     'R$ 108.942,70/mês ÷ 22 dias ÷ 14 pessoas × 2 diárias', 707.42, False),
-    ('CUSTO TOTAL DA FALHA — César', 'desembolso + custo fixo absorvido', 1052.87, True),
+     'R$ 108.942,70/mês ÷ 22 dias ÷ 14 pessoas × 1,75 diária-pessoa', 618.99, False),
+    ('CUSTO TOTAL DA PERDA DE EFICIÊNCIA', 'desembolso + custo fixo absorvido', 921.27, True),
 ]
 
-NOTA_WALLACE = ('O plano punha <b>César e Wallace</b> na mesma frente. Se o Wallace esteve os '
-                'mesmos dias e na mesma faixa de custo, a perda dobra: <b>R$ 2.105,75</b>.')
+NOTA_WALLACE = ('O <b>Wallace cumpriu as 2 diárias previstas</b> e não entra no estouro: a sexta '
+                'foi só do César. A meia diária perdida no carreto na quarta atingiu os dois, mas '
+                'coube dentro dos dias que o Wallace já tinha reservados.')
 
-CESAR_TITULO = 'O César entrega o dobro e recebe o mesmo'
+CESAR_TITULO = 'O César trabalha 75% a mais e recebe o mesmo'
 CESAR_TEXTO = (
-    'A comissão dele pela lavanderia 1 é <b>R$ 116,61</b> e <b>não muda com o atraso</b> — é 2,5% '
-    'sobre o ambiente, não sobre o tempo. Com as 2 diárias previstas, a comissão rende '
-    '<b>R$ 58,31 por dia de trabalho</b>. Com 4 diárias, rende <b>R$ 29,15</b>: cai pela metade. '
-    'As duas diárias extras valeriam <b>R$ 116,61</b> de comissão se estivessem em outro ambiente '
-    '— exatamente o valor da lavanderia inteira. <b>Ele faz a lavanderia duas vezes e recebe por '
-    'uma.</b> A empresa se prejudicou em R$ 1.052,87 e prejudicou o profissional no mesmo erro.'
+    'A comissão dele pela lavanderia 1 é <b>R$ 116,61</b> e <b>não muda</b> — é 2,5% sobre o '
+    'ambiente, não sobre o tempo. Com as 2 diárias previstas, rende <b>R$ 58,31 por dia de '
+    'trabalho</b>. Com 3,5 diárias, rende <b>R$ 33,32</b>: cai 43%. A diária e meia a mais '
+    'valeria <b>R$ 87,46</b> de comissão se estivesse em outro ambiente. A empresa perdeu '
+    'R$ 921,27 e o profissional perdeu R$ 87,46 — <b>no mesmo erro, e nenhum dos dois o causou</b>.'
 )
 
 # (título, texto)
 LEITURAS = [
-    ('A mão de obra do ambiente dobrou',
-     'Previstas 2 diárias do César (R$ 345,45). Serão 4 (R$ 690,91). <b>+100%</b> — '
-     'sem nenhuma mudança de escopo.'),
-    ('O estouro custa 3× a comissão do ambiente inteiro',
-     'A comissão do César pela lavanderia 1 é R$ 116,61. O estouro de mão de obra é '
-     '<b>R$ 345,45</b> — quase o triplo do que o ambiente inteiro remunera o profissional.'),
-    ('A produtividade do ambiente caiu pela metade',
+    ('A mão de obra do César subiu 75%',
+     'Previstas 2 diárias (R$ 345,45). Serão 3,5 (R$ 604,55). O ambiente não mudou de escopo: '
+     'mudou de número de idas.'),
+    ('O estouro custa 2,6× a comissão do ambiente inteiro',
+     'Desembolso extra de <b>R$ 302,27</b> contra uma comissão de R$ 116,61. A empresa gasta com '
+     'a ineficiência mais que o dobro do que o ambiente inteiro remunera o profissional.'),
+    ('A produtividade caiu 30% e o ambiente virou 4 idas',
      'Previsto: 4 diárias-pessoa para R$ 4.910,00, ou <b>R$ 1.227,50 de contrato por '
-     'diária-pessoa</b>. Real: 8 diárias-pessoa, <b>R$ 613,75</b>. A mesma obra, metade do '
-     'rendimento.'),
+     'diária-pessoa</b>. Real: 5,75 diárias-pessoa, <b>R$ 853,91</b>. Cada ida a mais tem '
+     'deslocamento, preparação e rearranjo que não produzem móvel.'),
 ]
 
 EXPOSICAO = [
     ('A lavanderia ainda está aberta',
-     'Falta uma quarta ida para cortar as portas e instalar — mais uma saída de equipe, '
-     'mais um deslocamento, numa obra que deveria estar fechada desde quinta.'),
+     'Faltam 2 h de acabamento e meia diária de instalação — numa obra que deveria estar '
+     'fechada desde quinta.'),
     ('A cozinha é metade do projeto e escorregou',
      'R$ 56.610,00 · 50,3% da Nádia. A montagem deveria ter começado na sexta 04/12. '
      'A entrega prevista é <b>17/12</b> — restam 8 dias úteis.'),
@@ -117,16 +125,16 @@ EXPOSICAO = [
 
 LOGISTICA = (
     'O carreto custaria <b>o mesmo</b> na terça ou na quarta: é uma viagem de caminhão HR, na '
-    'faixa de R$ 500,00 a R$ 1.000,00 pela referência dos carretos de novembro — dezembro ainda '
-    'não tem fluxo de caixa lançado. <b>Não houve frete extra até aqui</b>, e por isso o custo '
-    'logístico da falha já está na conta acima: não é dinheiro a mais, é dia de trabalho a menos '
-    'pelo mesmo frete. <b>A quarta ida muda isso</b> — ela é um deslocamento que não estava '
-    'previsto em lugar nenhum e que só existe porque as portas saíram sem corte.'
+    'faixa de R$ 500,00 a R$ 1.000,00 pela referência de novembro — dezembro ainda não tem fluxo '
+    'lançado. <b>Não houve frete extra até aqui</b>, e por isso esse custo já está na conta acima: '
+    'não é dinheiro a mais, é dia de trabalho a menos pelo mesmo frete. <b>A quarta ida muda '
+    'isso</b> — é um deslocamento que não estava previsto em lugar nenhum e que existe só porque '
+    'as portas ficaram para depois. Quando ela sair, o valor entra aqui.'
 )
 
 CORRECAO = (
-    '<b>Nada embarca sem estar fechado, e o carreto sai na véspera.</b> A conferência antes do '
-    'carregamento barra a peça incompleta, e o material chega à obra no dia anterior ao início '
-    'da montagem. Peça que falta vira pendência na fábrica, onde custa R$ 172,73 o dia — e não na '
-    'obra, onde custa o dia inteiro de dois montadores, o frete já pago e mais uma viagem.'
+    '<b>Ambiente incompleto não vira ida à obra: vira data.</b> Quando uma peça não fica pronta, '
+    'a decisão de começar assim mesmo precisa vir com a conta na mesa — aqui ela foi de '
+    'R$ 921,27 e uma viagem a mais, para economizar dias que no fim não se economizaram. '
+    'E o carreto sai <b>na véspera</b> do início da montagem, nunca no mesmo dia.'
 )

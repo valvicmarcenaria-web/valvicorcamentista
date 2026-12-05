@@ -64,7 +64,7 @@ table.tl tr:nth-child(even) td{ background:#fafbfc }
 .fala .a{ display:block; font-style:normal; font-size:6px; letter-spacing:1.2px;
   text-transform:uppercase; color:var(--gold); margin-top:3px; font-weight:700 }
 
-.diag{ background:var(--goldbg); border-left:3px solid var(--gold); padding:4px 9px;
+.diag{ background:var(--goldbg); border-left:3px solid var(--gold); padding:3px 9px;
   font-size:8.2px; line-height:1.5; color:var(--navy2); margin-top:6px }
 
 table.ct{ width:100%; border-collapse:collapse; font-size:8.6px }
@@ -79,21 +79,21 @@ table.ct tr.tot td{ background:var(--navy) }
 table.ct tr.tot .it{ color:#fff }
 table.ct tr.tot .de{ color:#b9c3cf }
 table.ct tr.tot .vl{ color:var(--goldsoft); font-size:11.5px }
-.obsw{ font-size:7.4px; color:var(--muted); line-height:1.45; margin-top:4px; padding-left:2px }
+.obsw{ font-size:7.4px; color:var(--muted); line-height:1.4; margin-top:3px; padding-left:2px }
 
 .blocos{ margin-top:5px }
-.bl{ border-left:2px solid var(--gold); padding:1px 0 1px 8px; margin-bottom:4px }
+.bl{ border-left:2px solid var(--gold); padding:1px 0 1px 8px; margin-bottom:3px }
 .bl .t{ font-size:8.4px; font-weight:700; color:var(--navy); margin-bottom:1px }
 .bl .x{ font-size:7.9px; line-height:1.45; color:var(--ink) }
 .bl.r{ border-left-color:var(--red) }
 .bl.r .t{ color:var(--red) }
 
-.cesar{ border:1.5px solid var(--red); border-radius:2px; padding:5px 9px; margin-top:5px;
+.cesar{ border:1.5px solid var(--red); border-radius:2px; padding:4px 9px; margin-top:4px;
   background:#fdf6f6 }
 .cesar .t{ font-size:9px; font-weight:700; color:var(--red); margin-bottom:2px }
 .cesar .x{ font-size:8.3px; line-height:1.5; color:var(--ink) }
 
-.corr{ margin-top:auto; background:var(--navy); color:#fff; border-radius:2px; padding:6px 10px }
+.corr{ margin-top:auto; background:var(--navy); color:#fff; border-radius:2px; padding:5px 10px }
 .corr .t{ font-size:7px; font-weight:700; letter-spacing:1.6px; text-transform:uppercase;
   color:var(--goldsoft); margin-bottom:3px }
 .corr .x{ font-size:8.6px; line-height:1.5; color:#e8edf3 }
