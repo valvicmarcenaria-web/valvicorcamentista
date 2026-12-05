@@ -46,19 +46,19 @@ body{font-family:'Inter',sans-serif;color:var(--ink);background:#8a8a8a}
 .mx th.nv{background:var(--navy);color:#fff;width:30mm;padding:2mm 2.4mm;text-align:left;vertical-align:middle}
 .mx th.nv .n{font-size:7pt;letter-spacing:.14em;color:var(--goldsoft);font-weight:800}
 .mx th.nv .t{font-size:9.4pt;font-weight:700;line-height:1.12;margin-top:.3mm}
-.mx td{border:.3mm solid var(--line);vertical-align:top;padding:.8mm;background:#fff}
+.mx td{border:.3mm solid var(--line);vertical-align:top;padding:.6mm;background:#fff}
 .mx td.nvc{background:var(--pale);border-left:0;padding:1.6mm 2.4mm;vertical-align:middle}
 .mx td.nvc .n{font-size:6.8pt;letter-spacing:.14em;color:var(--muted);font-weight:800}
 .mx td.nvc .t{font-size:9.6pt;font-weight:700;color:var(--navy);line-height:1.12;margin-top:.3mm}
 .mx td.nvc .d{font-size:6.8pt;color:var(--muted);line-height:1.22;margin-top:.6mm}
-.cg{border-radius:1.2mm;padding:1mm 1.6mm;margin-bottom:.7mm;position:relative;overflow:hidden;
+.cg{border-radius:1.2mm;padding:.8mm 1.4mm;margin-bottom:.55mm;position:relative;overflow:hidden;
     border:.3mm solid var(--line);background:#fff}
 .cg:last-child{margin-bottom:0}
 .cg::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1.2mm;background:var(--gold)}
 .cg{padding-left:3mm}
-.cg .nm{font-size:9pt;font-weight:800;color:var(--navy);line-height:1.1}
-.cg .fn{font-size:7.2pt;color:var(--muted);line-height:1.2;margin-top:.4mm}
-.cg .rm{font-size:7.6pt;font-weight:700;color:#4a5a6b;margin-top:.7mm;line-height:1.2}
+.cg .nm{font-size:8.4pt;font-weight:800;color:var(--navy);line-height:1.08}
+.cg .fn{font-size:6.8pt;color:var(--muted);line-height:1.18;margin-top:.3mm}
+.cg .rm{font-size:7.2pt;font-weight:700;color:#4a5a6b;margin-top:.5mm;line-height:1.18}
 .cg .vb{display:inline-block;font-size:6pt;font-weight:800;letter-spacing:.06em;padding:.3mm 1.1mm;
         border-radius:.7mm;margin-left:1mm;vertical-align:1px}
 .vb.pj{background:#e8eef5;color:#24527f}
@@ -74,7 +74,7 @@ body{font-family:'Inter',sans-serif;color:var(--ink);background:#8a8a8a}
 .cg .fl{position:absolute;right:1mm;top:.9mm;font-size:6pt;font-weight:800;letter-spacing:.06em;
         color:var(--red)}
 .cg .st{display:inline-block;font-size:5.8pt;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
-        background:var(--green);color:#fff;padding:.3mm 1.2mm;border-radius:.7mm;margin-top:.7mm}
+        background:var(--green);color:#fff;padding:.25mm 1.1mm;border-radius:.7mm;margin-top:.5mm}
 .cg .sv{background:#9fb0c4}
 .vz{height:100%;min-height:5mm}
 .leg{display:flex;gap:3mm;flex-wrap:wrap;margin-top:1.4mm;align-items:center}
@@ -171,49 +171,55 @@ TRILHAS = [
 PJ=('pj','PJ'); CLT=('clt','CLT')
 
 NIVEIS = [
- ("Nível 2", "Gestão", "Coordena área, pessoas e resultado",[
-   [card("Karla","Gestora Adm., Financeiro e Operacional","R$ 2.500 + R$ 1.050 ben.",CLT,"alerta",flag="⚠"),
-    card("Coord. de Suprimentos e Serviços","Coordena almoxarife · estrutura a unidade de serviços","R$ 5.200 + % da unidade",None,"novo",selo="★ novo · fase 3")],
+ ("Nível 2", "Gestão ou Especialista", "Coordena área e pessoas · ou é a referência máxima da técnica",[
+   [card("Gestor da Unidade de Serviços","Encabeça a frente comercial de prestação de serviços","~R$ 5.000 + % da unidade",None,"novo",selo="★ novo · fase 4")],
    [card("Bruna","Gestora de Projetos · arquiteta","R$ 4.000 + 0,5%",PJ)],
    [card("Deivison","Gestor de Produção","R$ 4.500 + 1,0%",PJ)],
-   [], []]),
+   [],
+   [card("Especialista em Acabamento e Qualidade","Lâmina natural · fitas de cava · define o padrão da casa","a definir",None,"vaga",selo="vaga mantida",selocls="sv")]]),
 
- ("Nível 3", "Sênior / Especialista", "Referência técnica · ensina e forma",[
-   [card("Analista de Suprimentos e Logística","Compras, logística, sobras e apoio a orçamento","R$ 4.500 + bônus de economia",None,"novo",selo="★ novo · fase 2")],
+ ("Nível 3", "Sênior", "Referência técnica · ensina e forma",[
+   [card("Karla","Próximo degrau da trilha dela","R$ 3.000 + bônus a definir",CLT,"vaga",selo="degrau de evolução",selocls="sv"),
+    card("Coordenador de Suprimentos","Coordena o almoxarife · estrutura o piloto de serviços","R$ 4.000",None,"novo",selo="★ novo · fase 3"),
+    card("Analista de Suprimentos e Logística","Logística consolidada · levantamento para orçamento","R$ 3.200",None,"novo",selo="★ novo · fase 2")],
    [card("Lorrana","Projetista","R$ 4.800 + 1,0%",PJ),
     card("Lucas","Projetista","R$ 4.800 + 1,0%",PJ),
     card("Conferencista de Projeto","Coordena a programação · confere antes do corte","a definir",None,"vaga",selo="vaga futura",selocls="sv")],
    [card("Marceneiro Sênior","Lidera e treina de 3 a 6 ajudantes","R$ 4.800 + 2,5%",PJ,"vaga",flag="VAGO")],
    [card("Joelson","Operador de Máquinas · CNC e coladeira","R$ 3.800 + R$ 2,00/chapa",PJ)],
-   [card("Especialista em Acabamento e Qualidade","Lâmina natural · fitas de cava · define o padrão","a definir",None,"vaga",selo="vaga mantida",selocls="sv")]]),
+   [card("Sênior de Acabamento","Referência de acabamento · forma os níveis abaixo","faixa sugerida R$ 4.200–4.800",None,"vaga",selo="a criar",selocls="sv")]]),
 
  ("Nível 4", "Pleno", "Autonomia operacional · lidera 1 a 3",[
-   [card("Analista de Suprimentos e Almoxarifado","Implanta almoxarifado, estoque e sistema","R$ 4.000",None,"novo",selo="★ novo · fase 1 · entrada")],
+   [card("Karla","Gestora Adm., Financeiro e Operacional","R$ 2.500 + R$ 1.050 ben.",CLT,"alerta",flag="⚠"),
+    card("Analista de Suprimentos e Almoxarifado","Implanta almoxarifado, estoque, sistema e logística","R$ 2.500 + R$ 500 VR + VT",CLT,"novo",selo="★ novo · fase 1 · entrada")],
    [],
    [card("Cezar","Marceneiro Pleno · lidera 1 ajudante","R$ 4.000 + 2,5%",PJ),
     card("Ramon","Marceneiro · não lidera","R$ 4.000 + 2,0%",PJ,"alerta",flag="⚠")],
    [],
-   [card("Técnica de Acabamento","Fitas complexas · conferência autônoma","a definir",None,"vaga",selo="a criar",selocls="sv")]]),
+   [card("Acabamento Pleno","Fitas complexas · conferência autônoma","faixa sugerida R$ 3.500–4.000",None,"vaga",selo="a criar",selocls="sv")]]),
 
  ("Nível 5", "Júnior", "Autonomia parcial · supervisionado",[
    [],
    [card("Lorrayne","Desenhista / Projetista em formação","R$ 1.800 + R$ 300 VR + VT",CLT)],
    [card("Marceneiro Júnior","Lidera 1 ajudante","R$ 3.000–3.500 + 1,0%",PJ,"vaga",flag="VAGO")],
-   [], []]),
+   [],
+   [card("Acabamento Júnior","Laminação · acabamento fino com autonomia parcial","faixa sugerida R$ 2.800–3.200",None,"vaga",selo="a criar",selocls="sv")]]),
 
  ("Nível 6", "Meio oficial / Assistente", "Executa com orientação",[
-   [card("Almoxarife","Ferramentas, EPI, controle de uso e recebimento","R$ 2.000–2.300",CLT,"novo",selo="★ novo · a criar")],
+   [],
    [],
    [card("Davi","Meio oficial · forte em acabamento, aprendendo a liderar","R$ 2.500 + ben.",CLT,"alerta",flag="⚠ nível"),
     card("Jomar","Meio oficial · conhecimento técnico mediano","R$ 2.000 + ben.",CLT,"alerta",flag="⚠ nível")],
-   [], []]),
+   [],
+   [card("Meio Oficial de Acabamento","Fitas e laminação sob orientação","faixa sugerida R$ 2.000–2.500",None,"vaga",selo="a criar",selocls="sv")]]),
 
- ("Nível 7", "Entrada", "Aprendizado · ponto de partida",[
-   [],[],
+ ("Nível 7", "Entrada", "Aprendizado · ponto de partida · salário mínimo",[
+   [card("Almoxarife","Ferramentas, EPI, controle de uso e recebimento","salário mínimo + ben.",CLT,"novo",selo="★ novo · entra na fase 3")],
+   [],
    [card("Wallace","Ajudante 2","R$ 1.900 + ben.",CLT,"alerta",flag="⚠ piso"),
     card("Alex","Ajudante 1","R$ 1.720 + ben.",CLT,"alerta",flag="⚠ piso")],
    [],
-   [card("Auxiliar de Acabamento","Fitas básicas · apoio na conferência · embalagem","a definir",None,"vaga",selo="a criar",selocls="sv")]]),
+   [card("Auxiliar de Acabamento","Fitas básicas · apoio na conferência · embalagem","salário mínimo + ben.",None,"vaga",selo="a criar",selocls="sv")]]),
 ]
 
 def folha_matriz():
@@ -243,7 +249,7 @@ def folha_matriz():
             f'<div class="body"><div class="sec"><span class="bar"></span>Direção e sociedade</div>'
             f'<div class="dir">{dir_}</div>'
             f'<div class="sec"><span class="bar"></span>Trilhas de crescimento'
-            f'<span class="hint">· 5 trilhas · 6 níveis · 16 posições ocupadas · 7 vagas ou cargos a criar</span></div>'
+            f'<span class="hint">· 5 trilhas · 6 níveis · 13 posições ocupadas · 2 vagas abertas hoje · 1 cargo novo em 4 fases · trilha de acabamento criada com 6 degraus</span></div>'
             f'<table class="mx"><thead><tr><th class="nv"><div class="n">Nível</div>'
             f'<div class="t">Trilha →</div></th>{th}</tr></thead><tbody>{linhas}</tbody></table>'
             f'{leg}</div>{rodape("Matriz de cargos e funções · v3 · substitui a Matriz de Crescimento v2 (jun/2026)","Valvic Marcenaria · dezembro de 2026")}</section>')
@@ -281,9 +287,8 @@ ACHADOS = [
   "A vaga de Marceneiro Sênior paga R$ 4.800 com <b>a mesma comissão de 2,5%</b> do Pleno. São R$ 800 a mais para sair de liderar 1 ajudante e passar a liderar de 3 a 6. <b>Ninguém assume cinco pessoas por R$ 800</b> — é por isso que a vaga continua aberta.",""),
  ("4 · A coordenação ganha menos que a execução sênior",
   "Lorrana e Lucas (R$ 4.800) ganham mais que o Deivison, Gestor de Produção (R$ 4.500), e muito mais que a Bruna, Gestora de Projetos (R$ 4.000) — que é quem coordena a área deles. <b>Subir para a gestão significa ganhar menos.</b> Isso trava a trilha vertical inteira.",""),
- ("5 · A Karla tem título de gestora e remuneração de assistente",
-  "R$ 2.500 + R$ 1.050 de benefício, contra R$ 4.000 e R$ 4.500 dos outros dois gestores. Só a frente de compras já vale <b>R$ 4.532 de mercado em BH</b> — e compras é uma das sete frentes dela. <b>É a maior distorção isolada do quadro</b>, e ela é a única CLT da camada de gestão.",""),
- ("6 · A trilha obriga a virar PJ para crescer",
+ ("5 · O título da Karla não bate com o nível dela",
+  "Ela está no <b>nível 4 (Pleno)</b>, com R$ 2.500 + R$ 1.050 de benefício, mas carrega o título de <b>Gestora Adm., Financeiro e Operacional</b> — enquanto os gestores de verdade estão em R$ 4.000 e R$ 4.500 no nível 2. Ou o título desce para o nível, ou o nível sobe para o título; hoje a empresa cobra de gestora e paga de pleno. O degrau seguinte dela já está desenhado no nível 3 (R$ 3.000 + bônus a definir).",""), ("6 · A trilha obriga a virar PJ para crescer",
   "Ajudante e meio oficial são CLT; de Marceneiro Júnior para cima, tudo é PJ. Na prática, <b>promoção = perder a carteira</b>. Somado ao que o Ronald levantou, é o ponto mais sensível do quadro — e é exatamente o que a migração da folha 3 resolve.",""),
  ("7 · Wallace e Alex abaixo da referência de entrada",
   "R$ 1.900 e R$ 1.720 contra <b>R$ 2.034</b> da referência CBO de auxiliar de marceneiro. Isso é estatística, não piso legal: <b>o piso que obriga é o da convenção coletiva do sindicato da região</b> — precisa ser conferido, porque abaixo dele vira passivo.","med"),
@@ -422,39 +427,62 @@ def folha_clt():
             f'</div>{rodape("Projeção PJ → CLT · simulação para decisão · confirmar com a contabilidade","Valvic Marcenaria · dezembro de 2026")}</section>')
 
 # ---------- FOLHA 4 · novo cargo ----------
-COMP = {1: ['Planilha em nível avançado e lançamento em sistema (CalcMe)', 'Curva ABC, inventário rotativo e endereçamento de almoxarifado', 'Leitura de nota fiscal e conferência fiscal de entrada', 'Negociação com fornecedor e mapa de cotação'], 2: ['Custo logístico, roteirização e consolidação de carga', 'Nesting e aproveitamento de chapa junto com a programação', 'Leitura de projeto executivo o bastante para levantar insumo', 'Formação de preço de insumo para alimentar o orçamento'], 3: ['Gestão de pessoas — primeira experiência coordenando alguém', 'Apuração de margem de contribuição por serviço', 'Precificação de serviço e cálculo de capacidade produtiva', 'Desenho de processo e documentação (POP)'], 4: ['Prospecção e gestão de carteira B2B no mercado moveleiro', 'Contrato de prestação de serviço e condições comerciais', 'Leitura de P&L da unidade — receita, custo, margem', 'Formação da própria equipe']}
+COMP = {
+ 1:["Planilha em nível avançado e lançamento em sistema (CalcMe)",
+    "Curva ABC, inventário rotativo e endereçamento de almoxarifado",
+    "Leitura de nota fiscal e conferência fiscal de entrada",
+    "Negociação com fornecedor e mapa de cotação",
+    "Custo logístico, roteirização e consolidação de carga"],
+ 2:["Leitura de projeto executivo o bastante para levantar insumo",
+    "Formação de custo de insumo para alimentar o orçamento",
+    "Apuração da economia logística gerada, com número",
+    "Rotina de reposição e ponto de pedido"],
+ 3:["Gestão de pessoas — primeira experiência coordenando alguém",
+    "Nesting e aproveitamento de chapa junto com a programação",
+    "Apuração de margem de contribuição por serviço",
+    "Cálculo de capacidade produtiva e desenho de processo (POP)"],
+ 4:["Prospecção e gestão de carteira B2B no mercado moveleiro",
+    "Contrato de prestação de serviço e condições comerciais",
+    "Leitura de P&L da unidade — receita, custo, margem",
+    "Formação da própria equipe"],
+}
 
 FASES = [
- ("Fase 1 · 0 a 6 meses","Analista de Suprimentos<br>e Almoxarifado","Entra implantando. Nada existe ainda — ele constrói.",
-  "R$ 4.000","fixo · CLT · sem variável nesta fase",
+ ("Fase 1 · 1º ao 2º mês","Analista de Suprimentos<br>e Almoxarifado","Entra implantando. Nada existe ainda — ele constrói.",
+  "R$ 2.500","+ R$ 500 VR + vale-transporte · CLT · sem variável",
   ["Implantar o <b>almoxarifado da fábrica nova</b> do zero: layout, endereçamento e curva ABC de ferragens",
    "Estruturar o <b>controle de estoque</b> e todos os lançamentos no sistema",
    "Assumir <b>compras e cotações</b> (mínimo três fornecedores), hoje com a Karla",
-   "<b>Gestão de sobras</b>: inventário de retalho, política de reaproveitamento",
-   "Conferência de recebimento e de nota fiscal"],
-  "Inventário fechado com divergência ≤ 2% por três meses seguidos · curva ABC implantada · 100% dos insumos no sistema"),
- ("Fase 2 · 6 a 12 meses","Analista de Suprimentos<br>e Logística","Passa de quem organiza para quem economiza.",
-  "R$ 4.500","fixo + bônus sobre a economia gerada",
-  ["<b>Planejamento logístico</b>: carretos, Uber, roteirização — apoio direto ao Deivison",
-   "<b>Meta de economia logística</b>, com bônus atrelado ao que for comprovadamente economizado",
-   "Suporte ao corte e à programação: <b>nesting, aproveitamento de chapa e retalho</b>",
-   "Começa a levantar <b>informação de insumo para orçamento</b> — apoio ao Jonathan na venda",
+   "<b>Gestão de sobras</b>: inventário de retalho e política de reaproveitamento",
+   "Conferência de recebimento e de nota fiscal",
+   "Implantar o <b>planejamento logístico</b> — carretos, Uber, roteirização — buscando economia desde já"],
+  "Almoxarifado em operação · curva ABC implantada · 100% dos insumos no sistema · economia logística já medida"),
+
+ ("Fase 2 · 2º ao 4º mês","Analista de Suprimentos<br>e Logística","Passa de quem organiza para quem economiza.",
+  "R$ 3.200","+ benefícios · CLT · sem variável nesta fase",
+  ["<b>Consolidar a economia logística</b> e apresentá-la com número, mês a mês",
+   "Começa a <b>levantar informação de insumo para orçamento</b> — apoio direto ao Jonathan na venda",
+   "Rotina de reposição e ponto de pedido rodando sozinha",
+   "Apoio logístico contínuo ao Deivison",
    "Coringa da produção: cobre o que travar"],
-  "Economia logística comprovada em três meses · aproveitamento de chapa acima da meta · três orçamentos levantados sem erro"),
- ("Fase 3 · 12 a 24 meses","Coordenador de<br>Suprimentos e Serviços","Começa a coordenar gente e a desenhar a nova frente.",
-  "R$ 5.200","fixo + % sobre o resultado da unidade",
-  ["<b>Coordena o Almoxarife</b> — ferramentas, EPI, controle de uso e recebimento",
+  "Economia logística comprovada em dois meses · três orçamentos levantados sem erro · estoque sem ruptura"),
+
+ ("Fase 3 · 4º ao 6º mês","Coordenador de<br>Suprimentos","Começa a liderar e a desenhar a nova frente.",
+  "R$ 4.000","+ benefícios · CLT · sem variável nesta fase",
+  ["<b>Coordena o Almoxarife</b> — primeira pessoa sob ele: ferramentas, EPI, controle de uso e recebimento",
+   "<b>Suporte ao corte e à programação</b>: nesting, aproveitamento de chapa e retalho",
    "Responde pelo <b>levantamento de insumo de todos os orçamentos</b>",
    "<b>Estrutura o piloto da prestação de serviço</b>: corte e filetagem para o mercado moveleiro",
-   "Define preço, capacidade, prazo e processo do serviço",
+   "<b>Propõe</b> a estruturação de precificação, capacidade e prazo do serviço — a definição é da diretoria",
    "Apura a margem real do piloto"],
-  "Piloto rodando com três meses de margem apurada · almoxarife formado e autônomo"),
- ("Fase 4 · 24 meses em diante","Gestor da<br>Unidade de Serviços","A frente comercial nova, com ele à frente.",
-  "A partir de R$ 6.000","fixo + percentual sobre a margem da unidade",
+  "Piloto rodando com margem apurada · almoxarife formado e autônomo · proposta de precificação entregue"),
+
+ ("Fase 4 · a partir do 12º mês","Gestor da<br>Unidade de Serviços","A frente comercial nova, com ele à frente.",
+  "~R$ 5.000","+ percentual sobre a margem da unidade",
   ["Encabeça a <b>frente comercial de prestação de serviços</b> ao mercado moveleiro",
    "Responde por <b>receita, margem e carteira</b> da unidade",
    "Estrutura a equipe própria da unidade",
-   "<b>O percentual é definido no fim da fase 3</b>, com três meses de dados reais — não antes"],
+   "<b>O percentual é definido no fim da fase 3</b>, com dados reais de margem — não antes"],
   "Marco de virada: a unidade se paga e passa a contribuir com a margem da empresa"),
 ]
 
@@ -469,16 +497,20 @@ def folha_cargo():
                f'<div class="bl">O que entrega</div><ul>{lis}</ul>'
                f'<div class="bl">O que precisa dominar</div><ul class="cp">{cps}</ul>'
                f'<div class="gate"><b>Porta para a fase seguinte</b>{gate}</div></div></div>')
-    nota=('<div class="nota"><div class="h">Por que esses valores, e não outros</div>'
-      '<b>O teto de hoje para quem não é sócio é R$ 4.800</b> (projetistas e a vaga de Marceneiro Sênior), e o Gestor de '
-      'Produção está em R$ 4.500. Entrar em <b>R$ 4.000</b> coloca ele acima do Joelson e logo abaixo do Deivison — é '
-      'defensável para a equipe e cabe no caixa. A fase 3 rompe o teto em R$ 5.200, mas aí ele já coordena uma pessoa e '
-      'responde por uma unidade; a fase 4 cria uma camada de <b>gestor de unidade</b>, acima da coordenação e abaixo da '
-      'diretoria. &nbsp;<b>Sobre o percentual em aberto:</b> não prometa um número que você não pode calcular. Prometa a '
-      '<b>regra</b> — percentual sobre a <b>margem de contribuição</b> da unidade, definido ao fim do piloto com três meses '
-      'de dados, e registrado por escrito agora. Regra escrita vale mais que número chutado, e protege os dois lados. '
-      '&nbsp;<b>Antes da proposta:</b> escreva a fronteira com a Karla. Compras, cotação e carreto são dela hoje — sem isso '
+    nota=('<div class="nota"><div class="h">Por que esses valores, e o que ficou em aberto</div>'
+      '<b>A entrada em R$ 2.500 + R$ 500 de VR + vale-transporte</b> coloca ele na mesma faixa da Karla (nível 4) — '
+      'coerente para a equipe e leve para o caixa agora. A escada sobe a cada fase e chega em <b>~R$ 5.000 + percentual</b> '
+      'na fase 4, que é quando ele vira gestor de unidade. <b>Nenhum bônus é prometido nas fases 1, 2 e 3</b>: a única '
+      'parcela variável aparece na fase 4, atrelada à margem. &nbsp;'
+      '<b>Sobre o percentual:</b> não prometa um número que você ainda não pode calcular. Prometa a <b>regra</b> — '
+      'percentual sobre a margem de contribuição da unidade, definido ao fim do piloto com dados reais, e registrado '
+      'por escrito desde já. Regra escrita vale mais que número chutado e protege os dois lados. &nbsp;'
+      '<b>⚠ Janela em aberto:</b> a fase 3 fecha no 6º mês e a fase 4 só abre no 12º. <b>Faltam seis meses sem degrau '
+      'definido</b> — ou a fase 3 se estende até lá como período de consolidação, ou é preciso nomear o que acontece '
+      'nesse intervalo. Decidir isso antes da proposta. &nbsp;'
+      '<b>Antes da proposta:</b> escreva a fronteira com a Karla. Compras, cotação e carreto são dela hoje — sem isso '
       'no papel, os dois vão se atropelar na primeira semana.</div>')
+
     return (f'<section class="sheet">{topo("Cargo novo · trilha de evolução","Do almoxarifado à nova frente comercial","Folha 4 de 4 · proposta")}'
             f'<div class="body"><div class="sec"><span class="bar"></span>Quatro fases, cada uma com porta de saída'
             f'<span class="hint">· entra implantando o almoxarifado · sai gerindo a unidade de prestação de serviços</span></div>'
