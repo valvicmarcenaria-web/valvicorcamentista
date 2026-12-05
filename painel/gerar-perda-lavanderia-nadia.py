@@ -21,7 +21,7 @@ CSS = """
 *{ box-sizing:border-box }
 body{ margin:0; background:#8a8f96; font-family:'Inter',system-ui,sans-serif; color:var(--ink) }
 .sheet{ width:210mm; height:297mm; margin:0 auto; background:#fff; position:relative;
-  padding:10mm 11mm 8mm; display:flex; flex-direction:column;
+  padding:8mm 10mm 6mm; display:flex; flex-direction:column;
   page-break-after:always; overflow:hidden }
 .sheet:last-child{ page-break-after:auto }
 @media print{ body{ background:#fff } .sheet{ margin:0; box-shadow:none } }
@@ -38,12 +38,12 @@ body{ margin:0; background:#8a8f96; font-family:'Inter',system-ui,sans-serif; co
 
 .ident{ display:grid; grid-template-columns:1.2fr 1.1fr 1.2fr 1fr; gap:4px; margin-bottom:7px }
 .ident .c{ border:1px solid var(--linha); border-top:2px solid var(--gold);
-  border-radius:2px; padding:4px 7px }
+  border-radius:2px; padding:3px 7px }
 .ident .r{ font-size:6px; letter-spacing:1.1px; text-transform:uppercase; color:var(--muted) }
 .ident .v{ font-size:9.5px; font-weight:700; color:var(--navy); margin-top:1px }
 .ident .v small{ display:block; font-weight:400; font-size:7px; color:var(--muted); margin-top:1px }
 
-.cab{ background:var(--navy); color:#fff; border-radius:2px 2px 0 0; padding:3.5px 9px;
+.cab{ background:var(--navy); color:#fff; border-radius:2px 2px 0 0; padding:3px 9px;
   display:flex; justify-content:space-between; align-items:center; margin-top:6px }
 .cab .n{ font-size:8px; font-weight:700; letter-spacing:1.6px; text-transform:uppercase; color:var(--goldsoft) }
 .cab .q{ font-size:6.5px; color:#b9c3cf; letter-spacing:.4px }
@@ -51,24 +51,24 @@ body{ margin:0; background:#8a8f96; font-family:'Inter',system-ui,sans-serif; co
 table.tl{ width:100%; border-collapse:collapse; font-size:8.2px }
 table.tl th{ background:var(--navy2); color:var(--goldsoft); font-size:6px; font-weight:600;
   letter-spacing:.8px; text-transform:uppercase; padding:3px 7px; text-align:left }
-table.tl td{ border-bottom:1px solid var(--linha); padding:4px 7px; vertical-align:top; line-height:1.4 }
+table.tl td{ border-bottom:1px solid var(--linha); padding:2.5px 7px; vertical-align:top; line-height:1.35 }
 table.tl tr:nth-child(even) td{ background:#fafbfc }
 .dia{ font-family:'JetBrains Mono',monospace; font-size:7.5px; font-weight:700;
   color:var(--navy); text-align:center; line-height:1.3 }
 .ocor{ color:var(--red) }
 
 .fala{ display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:6px }
-.fala .q{ border-left:3px solid var(--gold); background:#fbf8f1; padding:5px 8px;
+.fala .q{ border-left:3px solid var(--gold); background:#fbf8f1; padding:4px 8px;
   font-size:7.8px; line-height:1.45; color:var(--navy2); font-style:italic }
 .fala .q b{ font-style:normal }
 .fala .a{ display:block; font-style:normal; font-size:6px; letter-spacing:1.2px;
   text-transform:uppercase; color:var(--gold); margin-top:3px; font-weight:700 }
 
-.diag{ background:var(--goldbg); border-left:3px solid var(--gold); padding:5px 9px;
+.diag{ background:var(--goldbg); border-left:3px solid var(--gold); padding:4px 9px;
   font-size:8.2px; line-height:1.5; color:var(--navy2); margin-top:6px }
 
 table.ct{ width:100%; border-collapse:collapse; font-size:8.6px }
-table.ct td{ border-bottom:1px solid var(--linha); padding:4px 8px; vertical-align:middle }
+table.ct td{ border-bottom:1px solid var(--linha); padding:2.5px 8px; vertical-align:middle }
 table.ct .it{ font-weight:600; color:var(--navy) }
 table.ct .de{ font-size:7.2px; color:var(--muted) }
 table.ct .vl{ font-family:'JetBrains Mono',monospace; font-size:9.5px; font-weight:700;
@@ -82,18 +82,23 @@ table.ct tr.tot .vl{ color:var(--goldsoft); font-size:11.5px }
 .obsw{ font-size:7.4px; color:var(--muted); line-height:1.45; margin-top:4px; padding-left:2px }
 
 .blocos{ margin-top:5px }
-.bl{ border-left:2px solid var(--gold); padding:3px 0 3px 8px; margin-bottom:5px }
+.bl{ border-left:2px solid var(--gold); padding:1px 0 1px 8px; margin-bottom:4px }
 .bl .t{ font-size:8.4px; font-weight:700; color:var(--navy); margin-bottom:1px }
 .bl .x{ font-size:7.9px; line-height:1.45; color:var(--ink) }
 .bl.r{ border-left-color:var(--red) }
 .bl.r .t{ color:var(--red) }
 
-.corr{ margin-top:auto; background:var(--navy); color:#fff; border-radius:2px; padding:7px 10px }
+.cesar{ border:1.5px solid var(--red); border-radius:2px; padding:5px 9px; margin-top:5px;
+  background:#fdf6f6 }
+.cesar .t{ font-size:9px; font-weight:700; color:var(--red); margin-bottom:2px }
+.cesar .x{ font-size:8.3px; line-height:1.5; color:var(--ink) }
+
+.corr{ margin-top:auto; background:var(--navy); color:#fff; border-radius:2px; padding:6px 10px }
 .corr .t{ font-size:7px; font-weight:700; letter-spacing:1.6px; text-transform:uppercase;
   color:var(--goldsoft); margin-bottom:3px }
 .corr .x{ font-size:8.6px; line-height:1.5; color:#e8edf3 }
 .corr .x b{ color:#fff }
-.rodape{ margin-top:7px; border-top:1px solid var(--linha); padding-top:4px;
+.rodape{ margin-top:5px; border-top:1px solid var(--linha); padding-top:4px;
   display:flex; justify-content:space-between; font-size:6px; color:var(--muted);
   letter-spacing:.5px; text-transform:uppercase }
 """
@@ -135,7 +140,7 @@ __FONTES__
     <div class="c"><div class="r">Obra</div>
       <div class="v">__OBRA__<small>projeto nº __NPROJETO__</small></div></div>
     <div class="c"><div class="r">Ambiente</div>
-      <div class="v">__AMBIENTE__<small>__VALOR_AMB__ · 2 diárias previstas</small></div></div>
+      <div class="v">__AMBIENTE__<small>__VALOR_AMB__ · __DIARIAS__</small></div></div>
     <div class="c"><div class="r">Período</div>
       <div class="v" style="font-size:8.5px">__PERIODO__</div></div>
   </div>
@@ -160,6 +165,8 @@ __TL__
 __CT__
   </table>
   <div class="obsw">__NOTAW__</div>
+
+  <div class="cesar"><div class="t">__CESART__</div><div class="x">__CESARX__</div></div>
 
   <div class="cab"><span class="n">3 · O que o número significa</span>
     <span class="q">três leituras do mesmo fato</span></div>
@@ -195,7 +202,8 @@ print(HTML
   .replace('__CIT1__', _m.CITACAO_1).replace('__CIT2__', _m.CITACAO_2)
   .replace('__DIAG__', _m.DIAGNOSTICO).replace('__NOTAW__', _m.NOTA_WALLACE)
   .replace('__LOGIST__', _m.LOGISTICA).replace('__CORR__', _m.CORRECAO)
+  .replace('__CESART__', _m.CESAR_TITULO).replace('__CESARX__', _m.CESAR_TEXTO)
   .replace('__PROFISSIONAL__', _m.PROFISSIONAL).replace('__VINCULO__', _m.VINCULO)
   .replace('__OBRA__', _m.OBRA).replace('__NPROJETO__', _m.NPROJETO)
-  .replace('__AMBIENTE__', _m.AMBIENTE).replace('__VALOR_AMB__', _m.VALOR_AMB)
+  .replace('__AMBIENTE__', _m.AMBIENTE).replace('__VALOR_AMB__', _m.VALOR_AMB).replace('__DIARIAS__', _m.DIARIAS_TXT)
   .replace('__PERIODO__', _m.PERIODO).replace('__EMISSAO__', _m.EMISSAO))

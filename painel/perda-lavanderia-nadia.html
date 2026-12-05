@@ -55,7 +55,7 @@
 *{ box-sizing:border-box }
 body{ margin:0; background:#8a8f96; font-family:'Inter',system-ui,sans-serif; color:var(--ink) }
 .sheet{ width:210mm; height:297mm; margin:0 auto; background:#fff; position:relative;
-  padding:10mm 11mm 8mm; display:flex; flex-direction:column;
+  padding:8mm 10mm 6mm; display:flex; flex-direction:column;
   page-break-after:always; overflow:hidden }
 .sheet:last-child{ page-break-after:auto }
 @media print{ body{ background:#fff } .sheet{ margin:0; box-shadow:none } }
@@ -72,12 +72,12 @@ body{ margin:0; background:#8a8f96; font-family:'Inter',system-ui,sans-serif; co
 
 .ident{ display:grid; grid-template-columns:1.2fr 1.1fr 1.2fr 1fr; gap:4px; margin-bottom:7px }
 .ident .c{ border:1px solid var(--linha); border-top:2px solid var(--gold);
-  border-radius:2px; padding:4px 7px }
+  border-radius:2px; padding:3px 7px }
 .ident .r{ font-size:6px; letter-spacing:1.1px; text-transform:uppercase; color:var(--muted) }
 .ident .v{ font-size:9.5px; font-weight:700; color:var(--navy); margin-top:1px }
 .ident .v small{ display:block; font-weight:400; font-size:7px; color:var(--muted); margin-top:1px }
 
-.cab{ background:var(--navy); color:#fff; border-radius:2px 2px 0 0; padding:3.5px 9px;
+.cab{ background:var(--navy); color:#fff; border-radius:2px 2px 0 0; padding:3px 9px;
   display:flex; justify-content:space-between; align-items:center; margin-top:6px }
 .cab .n{ font-size:8px; font-weight:700; letter-spacing:1.6px; text-transform:uppercase; color:var(--goldsoft) }
 .cab .q{ font-size:6.5px; color:#b9c3cf; letter-spacing:.4px }
@@ -85,24 +85,24 @@ body{ margin:0; background:#8a8f96; font-family:'Inter',system-ui,sans-serif; co
 table.tl{ width:100%; border-collapse:collapse; font-size:8.2px }
 table.tl th{ background:var(--navy2); color:var(--goldsoft); font-size:6px; font-weight:600;
   letter-spacing:.8px; text-transform:uppercase; padding:3px 7px; text-align:left }
-table.tl td{ border-bottom:1px solid var(--linha); padding:4px 7px; vertical-align:top; line-height:1.4 }
+table.tl td{ border-bottom:1px solid var(--linha); padding:2.5px 7px; vertical-align:top; line-height:1.35 }
 table.tl tr:nth-child(even) td{ background:#fafbfc }
 .dia{ font-family:'JetBrains Mono',monospace; font-size:7.5px; font-weight:700;
   color:var(--navy); text-align:center; line-height:1.3 }
 .ocor{ color:var(--red) }
 
 .fala{ display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:6px }
-.fala .q{ border-left:3px solid var(--gold); background:#fbf8f1; padding:5px 8px;
+.fala .q{ border-left:3px solid var(--gold); background:#fbf8f1; padding:4px 8px;
   font-size:7.8px; line-height:1.45; color:var(--navy2); font-style:italic }
 .fala .q b{ font-style:normal }
 .fala .a{ display:block; font-style:normal; font-size:6px; letter-spacing:1.2px;
   text-transform:uppercase; color:var(--gold); margin-top:3px; font-weight:700 }
 
-.diag{ background:var(--goldbg); border-left:3px solid var(--gold); padding:5px 9px;
+.diag{ background:var(--goldbg); border-left:3px solid var(--gold); padding:4px 9px;
   font-size:8.2px; line-height:1.5; color:var(--navy2); margin-top:6px }
 
 table.ct{ width:100%; border-collapse:collapse; font-size:8.6px }
-table.ct td{ border-bottom:1px solid var(--linha); padding:4px 8px; vertical-align:middle }
+table.ct td{ border-bottom:1px solid var(--linha); padding:2.5px 8px; vertical-align:middle }
 table.ct .it{ font-weight:600; color:var(--navy) }
 table.ct .de{ font-size:7.2px; color:var(--muted) }
 table.ct .vl{ font-family:'JetBrains Mono',monospace; font-size:9.5px; font-weight:700;
@@ -116,18 +116,23 @@ table.ct tr.tot .vl{ color:var(--goldsoft); font-size:11.5px }
 .obsw{ font-size:7.4px; color:var(--muted); line-height:1.45; margin-top:4px; padding-left:2px }
 
 .blocos{ margin-top:5px }
-.bl{ border-left:2px solid var(--gold); padding:3px 0 3px 8px; margin-bottom:5px }
+.bl{ border-left:2px solid var(--gold); padding:1px 0 1px 8px; margin-bottom:4px }
 .bl .t{ font-size:8.4px; font-weight:700; color:var(--navy); margin-bottom:1px }
 .bl .x{ font-size:7.9px; line-height:1.45; color:var(--ink) }
 .bl.r{ border-left-color:var(--red) }
 .bl.r .t{ color:var(--red) }
 
-.corr{ margin-top:auto; background:var(--navy); color:#fff; border-radius:2px; padding:7px 10px }
+.cesar{ border:1.5px solid var(--red); border-radius:2px; padding:5px 9px; margin-top:5px;
+  background:#fdf6f6 }
+.cesar .t{ font-size:9px; font-weight:700; color:var(--red); margin-bottom:2px }
+.cesar .x{ font-size:8.3px; line-height:1.5; color:var(--ink) }
+
+.corr{ margin-top:auto; background:var(--navy); color:#fff; border-radius:2px; padding:6px 10px }
 .corr .t{ font-size:7px; font-weight:700; letter-spacing:1.6px; text-transform:uppercase;
   color:var(--goldsoft); margin-bottom:3px }
 .corr .x{ font-size:8.6px; line-height:1.5; color:#e8edf3 }
 .corr .x b{ color:#fff }
-.rodape{ margin-top:7px; border-top:1px solid var(--linha); padding-top:4px;
+.rodape{ margin-top:5px; border-top:1px solid var(--linha); padding-top:4px;
   display:flex; justify-content:space-between; font-size:6px; color:var(--muted);
   letter-spacing:.5px; text-transform:uppercase }
 </style>
@@ -147,18 +152,20 @@ table.ct tr.tot .vl{ color:var(--goldsoft); font-size:11.5px }
     <div class="c"><div class="r">Obra</div>
       <div class="v">Nádia Naouaf<small>projeto nº 79</small></div></div>
     <div class="c"><div class="r">Ambiente</div>
-      <div class="v">Lavanderia 1<small>R$ 4.910,00 · 2 diárias previstas</small></div></div>
+      <div class="v">Lavanderia 1<small>R$ 4.910,00 · 2 diárias previstas · 4 reais</small></div></div>
     <div class="c"><div class="r">Período</div>
-      <div class="v" style="font-size:8.5px">Quarta 02 a sexta 04/12/2026</div></div>
+      <div class="v" style="font-size:8.5px">Desde 02/12 · serviço em aberto</div></div>
   </div>
 
   <div class="cab"><span class="n">1 · Planejado contra o que aconteceu</span>
     <span class="q">programação da semana 01–04/12 · áudios de 05/12</span></div>
   <table class="tl">
     <tr><th style="width:42px">Dia</th><th style="width:38%">Planejado</th><th>O que aconteceu</th></tr>
-<tr><td style="width:42px" class="dia">Qua<br>02/12</td><td style="width:38%">Montagem da lavanderia 1 — <b>dia 1 de 2</b>. Carreto da Nádia agendado para este mesmo dia, caminhão HR.</td><td class="ocor">Carreto chegou <b>perto da hora do almoço</b>. Carregar, levar, descarregar, preparar o lugar e posicionar os módulos consumiram <b>meia diária</b>.</td></tr>
-<tr><td style="width:42px" class="dia">Qui<br>03/12</td><td style="width:38%">Montagem da lavanderia 1 — <b>dia 2 de 2</b>. Serviço fechado na quinta.</td><td class="ocor">Montagem em andamento com <b>recorte e tubo pendentes</b> e <b>fita de borda em falta</b>. O serviço não fechou.</td></tr>
-<tr><td style="width:42px" class="dia">Sex<br>04/12</td><td style="width:38%">Início da montagem da <b>cozinha</b> (R$ 56.610,00) com Ramon, César, Wallace e Rafael.</td><td class="ocor">César <b>na obra concluindo a lavanderia</b>. A montagem da cozinha não começou.</td></tr>
+<tr><td style="width:42px" class="dia">Ter<br>01/12</td><td style="width:38%">Concluir a fabricação da lavanderia 1. <b>Embalar mesmo sem o puxador — mas passar antes pela conferência da Bruna.</b></td><td class="ocor">Embarcou com <b>as portas sem corte</b>. Só o puxador estava autorizado a faltar; a conferência não barrou o resto.</td></tr>
+<tr><td style="width:42px" class="dia">Qua<br>02/12</td><td style="width:38%">Montagem — <b>dia 1 de 2</b>. Carreto da Nádia agendado para este mesmo dia, caminhão HR.</td><td class="ocor">Carreto chegou <b>perto da hora do almoço</b>. Carregar, levar, descarregar, preparar o lugar e posicionar os módulos consumiram <b>meia diária</b>.</td></tr>
+<tr><td style="width:42px" class="dia">Qui<br>03/12</td><td style="width:38%">Montagem — <b>dia 2 de 2</b>. Serviço fechado na quinta.</td><td class="ocor">Montagem com <b>recorte e tubo pendentes</b> e <b>fita de borda em falta</b>. O serviço não fechou.</td></tr>
+<tr><td style="width:42px" class="dia">Sex<br>04/12</td><td style="width:38%">Início da montagem da <b>cozinha</b> (R$ 56.610,00) com Ramon, César, Wallace e Rafael.</td><td class="ocor">César na obra, ainda na lavanderia. <b>A montagem da cozinha não começou.</b></td></tr>
+<tr><td style="width:42px" class="dia">A<br>fazer</td><td style="width:38%">— nada previsto: o serviço deveria estar fechado há dois dias.</td><td class="ocor"><b>Falta uma quarta ida:</b> cortar as portas que saíram sem corte e instalar.</td></tr>
   </table>
 
   <div class="fala">
@@ -166,30 +173,33 @@ table.ct tr.tot .vl{ color:var(--goldsoft); font-size:11.5px }
     <div class="q">“O pensamento do senhor aí <b>não foi errado</b>: se tivesse tudo lá, <b>dá para montar com dois dias</b>, nem que a gente ficava um pouco após o horário.”<span class="a">César · áudio 09:33</span></div>
   </div>
 
-  <div class="diag">A estimativa de <b>dois dias</b> estava certa — o próprio César confirma. O que falhou foi a <b>sequência</b>: a programação da semana colocou o carreto e o início da montagem <b>no mesmo dia</b>. Material e montagem disputando o mesmo turno custam meio dia de produção, sempre. Somam-se a isso três itens que deveriam estar fechados antes do carregamento: <b>o recorte, o tubo e a fita de borda</b>.</div>
+  <div class="diag">A estimativa de <b>dois dias</b> estava certa — o próprio César confirma. Falharam duas coisas, e as duas estão escritas na programação. <b>Primeira:</b> o carreto e o início da montagem foram marcados <b>para o mesmo dia</b>; material e montagem disputando o mesmo turno custam meio dia de produção, sempre. <b>Segunda:</b> a programação de terça autorizava embarcar faltando <b>um item só, o puxador</b>, e mandava passar pela conferência da Bruna — mas as portas saíram <b>sem corte</b>, junto com recorte, tubo e fita pendentes. Não é só sequência: é peça que embarcou sem estar fechada.</div>
 
   <div class="cab"><span class="n">2 · A conta</span>
     <span class="q">base: R$ 3.800,00 ÷ 22 dias úteis = R$ 172,73 por diária</span></div>
   <table class="ct">
-<tr class=""><td><span class="it">Meia diária de quarta</span><br><span class="de">carreto ao meio-dia · 0,5 × R$ 172,73</span></td><td class="vl">R$ 86,36</td></tr>
-<tr class=""><td><span class="it">Sexta-feira inteira</span><br><span class="de">conclusão fora do prazo · 1,0 × R$ 172,73</span></td><td class="vl">R$ 172,73</td></tr>
-<tr class="hi"><td><span class="it">Desembolso extra com o César</span><br><span class="de">o que a empresa pagou a mais, em caixa</span></td><td class="vl">R$ 259,09</td></tr>
-<tr class=""><td><span class="it">Custo fixo consumido sem produção</span><br><span class="de">R$ 108.942,70/mês ÷ 22 dias ÷ 14 pessoas × 1,5 diária</span></td><td class="vl">R$ 530,57</td></tr>
-<tr class="tot"><td><span class="it">CUSTO TOTAL DA FALHA — César</span><br><span class="de">desembolso + custo fixo absorvido</span></td><td class="vl">R$ 789,66</td></tr>
+<tr class=""><td><span class="it">Mão de obra prevista</span><br><span class="de">2 diárias × R$ 172,73 — serviço fechado na quinta</span></td><td class="vl">R$ 345,45</td></tr>
+<tr class=""><td><span class="it">Mão de obra real</span><br><span class="de">4 diárias — três gastas e uma ainda por fazer</span></td><td class="vl">R$ 690,91</td></tr>
+<tr class="hi"><td><span class="it">Desembolso extra com o César</span><br><span class="de">2 diárias a mais · +100% sobre o previsto</span></td><td class="vl">R$ 345,45</td></tr>
+<tr class=""><td><span class="it">Custo fixo consumido sem produção</span><br><span class="de">R$ 108.942,70/mês ÷ 22 dias ÷ 14 pessoas × 2 diárias</span></td><td class="vl">R$ 707,42</td></tr>
+<tr class="tot"><td><span class="it">CUSTO TOTAL DA FALHA — César</span><br><span class="de">desembolso + custo fixo absorvido</span></td><td class="vl">R$ 1.052,87</td></tr>
   </table>
-  <div class="obsw">O plano punha <b>César e Wallace</b> na mesma frente. Se o Wallace esteve os mesmos dias e na mesma faixa de custo, a perda dobra: <b>R$ 1.579,31</b>.</div>
+  <div class="obsw">O plano punha <b>César e Wallace</b> na mesma frente. Se o Wallace esteve os mesmos dias e na mesma faixa de custo, a perda dobra: <b>R$ 2.105,75</b>.</div>
+
+  <div class="cesar"><div class="t">O César entrega o dobro e recebe o mesmo</div><div class="x">A comissão dele pela lavanderia 1 é <b>R$ 116,61</b> e <b>não muda com o atraso</b> — é 2,5% sobre o ambiente, não sobre o tempo. Com as 2 diárias previstas, a comissão rende <b>R$ 58,31 por dia de trabalho</b>. Com 4 diárias, rende <b>R$ 29,15</b>: cai pela metade. As duas diárias extras valeriam <b>R$ 116,61</b> de comissão se estivessem em outro ambiente — exatamente o valor da lavanderia inteira. <b>Ele faz a lavanderia duas vezes e recebe por uma.</b> A empresa se prejudicou em R$ 1.052,87 e prejudicou o profissional no mesmo erro.</div></div>
 
   <div class="cab"><span class="n">3 · O que o número significa</span>
     <span class="q">três leituras do mesmo fato</span></div>
   <div class="blocos">
-<div class="bl"><div class="t">A mão de obra do ambiente estourou 50%</div><div class="x">Previstas 2 diárias do César (R$ 345,45). Foram 3 (R$ 518,18). O ambiente custou metade a mais do que foi planejado — sem nenhuma mudança de escopo.</div></div>
-<div class="bl"><div class="t">O erro custou 2,2× a comissão do ambiente inteiro</div><div class="x">A comissão do César pela lavanderia 1 é <b>R$ 116,61</b> (2,5% sobre a receita líquida de R$ 4.664,50). O atraso custou <b>R$ 259,09</b> em desembolso. A empresa gastou com a falha mais que o dobro do que o ambiente inteiro remunera o profissional.</div></div>
-<div class="bl"><div class="t">1,5 diária de capacidade não virou obra</div><div class="x">A lavanderia 1 consome 4 diárias-pessoa e vale R$ 4.910,00 — <b>R$ 1.227,50 de contrato por diária-pessoa</b>. A meia quarta e a sexta somam <b>R$ 1.841,25</b> de capacidade de produção que não avançou o contrato.</div></div>
+<div class="bl"><div class="t">A mão de obra do ambiente dobrou</div><div class="x">Previstas 2 diárias do César (R$ 345,45). Serão 4 (R$ 690,91). <b>+100%</b> — sem nenhuma mudança de escopo.</div></div>
+<div class="bl"><div class="t">O estouro custa 3× a comissão do ambiente inteiro</div><div class="x">A comissão do César pela lavanderia 1 é R$ 116,61. O estouro de mão de obra é <b>R$ 345,45</b> — quase o triplo do que o ambiente inteiro remunera o profissional.</div></div>
+<div class="bl"><div class="t">A produtividade do ambiente caiu pela metade</div><div class="x">Previsto: 4 diárias-pessoa para R$ 4.910,00, ou <b>R$ 1.227,50 de contrato por diária-pessoa</b>. Real: 8 diárias-pessoa, <b>R$ 613,75</b>. A mesma obra, metade do rendimento.</div></div>
   </div>
 
   <div class="cab"><span class="n">4 · O que ficou exposto</span>
     <span class="q">o efeito não para na lavanderia</span></div>
   <div class="blocos">
+<div class="bl r"><div class="t">A lavanderia ainda está aberta</div><div class="x">Falta uma quarta ida para cortar as portas e instalar — mais uma saída de equipe, mais um deslocamento, numa obra que deveria estar fechada desde quinta.</div></div>
 <div class="bl r"><div class="t">A cozinha é metade do projeto e escorregou</div><div class="x">R$ 56.610,00 · 50,3% da Nádia. A montagem deveria ter começado na sexta 04/12. A entrega prevista é <b>17/12</b> — restam 8 dias úteis.</div></div>
 <div class="bl r"><div class="t">R$ 67.500,00 a receber dependem da entrega</div><div class="x">A Nádia pagou R$ 45.000,00 de R$ 112.500,00. Faltam <b>60% do contrato</b>.</div></div>
 <div class="bl r"><div class="t">O serviço feito não está registrado</div><div class="x">Na ficha da Nádia, “Fabricado em” e “Montado em” da lavanderia 1 continuam <b>vazios</b>. Sem a data, o ambiente não entra em Fabricado nem em Entregue no fechamento do mês.</div></div>
@@ -197,11 +207,11 @@ table.ct tr.tot .vl{ color:var(--goldsoft); font-size:11.5px }
 
   <div class="cab"><span class="n">5 · O custo logístico</span>
     <span class="q">por que ele não entra duas vezes na conta</span></div>
-  <div class="diag" style="margin-top:0;border-radius:0 0 2px 2px">O carreto custaria <b>o mesmo</b> na terça ou na quarta: é uma viagem de caminhão HR, na faixa de R$ 500,00 a R$ 1.000,00 pela referência dos carretos de novembro — dezembro ainda não tem fluxo de caixa lançado. <b>Não houve frete extra.</b> O que mudou foi o rendimento: entregue na terça, a quarta renderia um dia inteiro de montagem; entregue na quarta, rendeu meio. Por isso <b>o custo logístico da falha já está na conta acima</b>, na linha da meia diária — não é dinheiro a mais, é dia de trabalho a menos pelo mesmo frete. Só haveria frete extra se uma segunda viagem tivesse sido necessária para levar o que faltou, e não há lançamento que comprove isso.</div>
+  <div class="diag" style="margin-top:0;border-radius:0 0 2px 2px">O carreto custaria <b>o mesmo</b> na terça ou na quarta: é uma viagem de caminhão HR, na faixa de R$ 500,00 a R$ 1.000,00 pela referência dos carretos de novembro — dezembro ainda não tem fluxo de caixa lançado. <b>Não houve frete extra até aqui</b>, e por isso o custo logístico da falha já está na conta acima: não é dinheiro a mais, é dia de trabalho a menos pelo mesmo frete. <b>A quarta ida muda isso</b> — ela é um deslocamento que não estava previsto em lugar nenhum e que só existe porque as portas saíram sem corte.</div>
 
   <div class="corr">
     <div class="t">A correção — uma só</div>
-    <div class="x"><b>Carreto sempre no dia anterior ao início da montagem</b>, com conferência de fechamento — portas, ferragem e fita — <b>antes</b> do carregamento. Item que falta não embarca e não vira problema na obra: vira pendência na fábrica, onde custa menos.</div>
+    <div class="x"><b>Nada embarca sem estar fechado, e o carreto sai na véspera.</b> A conferência antes do carregamento barra a peça incompleta, e o material chega à obra no dia anterior ao início da montagem. Peça que falta vira pendência na fábrica, onde custa R$ 172,73 o dia — e não na obra, onde custa o dia inteiro de dois montadores, o frete já pago e mais uma viagem.</div>
   </div>
 
   <div class="rodape"><span>Valvic Marcenaria · Vargas Decor Ltda</span>
