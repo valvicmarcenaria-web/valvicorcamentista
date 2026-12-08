@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Programação da semana — 09 a 11/12 · Valvic Marcenaria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0E2038;--navy2:#16314F;--gold:#C2A05A;--goldsoft:#d8bd80;
+      --goldbg:#F6EDD6;--ink:#1b2733;--muted:#6c7785;--line:#e3e7ec;--pale:#f5f7f9}
+*{margin:0;padding:0;box-sizing:border-box}
+@page{size:A3 landscape;margin:0}
+body{font-family:'Inter',sans-serif;color:var(--ink);background:#8a8a8a}
+.sheet{width:420mm;height:297mm;background:#fff;position:relative;overflow:hidden;
+       page-break-after:always;display:flex;flex-direction:column}
+.sheet:last-child{page-break-after:auto}
+@media print{body{background:#fff}.sheet{margin:0;box-shadow:none}}
+@media screen{.sheet{margin:10mm auto;box-shadow:0 3px 22px rgba(0,0,0,.35)}}
+
+.rh{background:var(--navy);color:#fff;padding:6mm 14mm 5mm;display:flex;
+    align-items:flex-end;justify-content:space-between}
+.rh .kx{font-size:8.6pt;letter-spacing:.24em;text-transform:uppercase;
+        color:var(--goldsoft);font-weight:700}
+.rh .tt{font-family:'Cormorant Garamond',serif;font-size:30pt;font-weight:600;
+        line-height:1.02;margin-top:1mm}
+.rh .r{text-align:right;font-size:9pt;color:#9FB0C4;line-height:1.5}
+.rh .r b{color:#fff;font-weight:700;font-size:10.5pt}
+.gold-rule{height:1.6mm;background:linear-gradient(90deg,var(--gold),var(--goldsoft))}
+.body{flex:1;padding:6mm 14mm 4mm;display:flex;flex-direction:column;min-height:0}
+.rf{background:var(--goldbg);padding:3mm 14mm;font-size:8pt;color:#7A5B17;
+    display:flex;justify-content:space-between;align-items:center;font-weight:500}
+
+.sec{font-family:'Cormorant Garamond',serif;font-size:16pt;font-weight:600;color:var(--navy);
+     display:flex;align-items:center;gap:3mm;margin:0 0 3mm}
+.sec .bar{width:7mm;height:1.2mm;background:var(--gold)}
+.sec .hint{font-family:'Inter',sans-serif;font-size:8.4pt;color:var(--muted);font-weight:400}
+
+/* ---------- grade da semana ---------- */
+.grade{width:100%;border-collapse:collapse;table-layout:fixed;flex:1}
+.grade th.dia{background:var(--navy2);color:#fff;padding:2.6mm 1mm;text-align:center;
+              border-right:.3mm solid #2a4a70}
+.grade th.dia .d{font-size:8pt;letter-spacing:.16em;text-transform:uppercase;
+                 color:var(--goldsoft);font-weight:700}
+.grade th.dia .n{font-size:15pt;font-weight:700;line-height:1.1}
+.grade th.dia.fds{background:#24405f}
+.grade th.pes{background:var(--navy);color:#fff;font-size:9pt;letter-spacing:.14em;
+              text-transform:uppercase;font-weight:700;padding:2.6mm 3mm;text-align:left}
+.grade td{border:.3mm solid var(--line);vertical-align:top;padding:.9mm}
+.grade td.fds{background:#fafbfc}
+.grade td.pes{background:var(--pale);border-left:0;padding:1.6mm 3mm;vertical-align:middle}
+.grade td.pes .nm{font-size:12.5pt;font-weight:700;color:var(--navy);line-height:1.1}
+.grade td.pes .fn{font-size:7.6pt;color:var(--muted);margin-top:.6mm;line-height:1.25}
+.grade td.pes .fr{display:inline-block;font-size:6.6pt;font-weight:700;letter-spacing:.08em;
+                  background:var(--goldbg);color:#7A5B17;padding:.4mm 1.4mm;border-radius:1mm;
+                  margin-top:.8mm}
+
+.card{border-radius:1.2mm;padding:1.1mm 2mm 1.1mm 2.4mm;margin-bottom:.9mm;
+      position:relative;overflow:hidden}
+.card:last-child{margin-bottom:0}
+.card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1.3mm}
+.card .p{font-size:7.6pt;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+         line-height:1.1}
+.card .t{font-size:8.6pt;line-height:1.28;margin-top:.8mm;color:var(--ink)}
+.card .cx{position:absolute;right:1.6mm;top:1.6mm;width:3.6mm;height:3.6mm;
+          border:.35mm solid rgba(0,0,0,.28);border-radius:.6mm;background:rgba(255,255,255,.7)}
+.card.conf{border:.35mm dashed rgba(0,0,0,.35);padding-bottom:4.6mm}
+.card.off{background:#eef0f2;border:.35mm dashed #b9c2cc}
+.card .q{position:absolute;right:1.4mm;bottom:1.2mm;font-size:6.6pt;font-weight:800;
+         color:#8a6d3b;letter-spacing:.06em}
+.vazio{height:100%;min-height:7mm}
+
+.leg{display:flex;gap:1.8mm;flex-wrap:wrap;margin-top:2mm;align-items:center}
+.leg .i{display:flex;align-items:center;gap:1.4mm;font-size:8.4pt;font-weight:600}
+.leg .sw{width:5mm;height:5mm;border-radius:1mm}
+.leg .lbl{font-size:8pt;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+          font-weight:700;margin-right:1mm}
+
+.avisos{display:flex;gap:3mm;margin-top:2mm}
+.aviso{flex:1;border:.35mm solid var(--line);border-left:1.4mm solid var(--gold);
+       border-radius:1mm;padding:2mm 2.6mm;background:#fffdf7}
+.aviso .h{font-size:7.6pt;letter-spacing:.14em;text-transform:uppercase;color:#7A5B17;
+          font-weight:800}
+.aviso .c{font-size:8.2pt;line-height:1.36;margin-top:1mm}
+.aviso.risco{border-left-color:#B0413F;background:#fef8f7}
+.aviso.risco .h{color:#B0413F}
+
+/* ---------- folha 3 ---------- */
+.cols{display:flex;gap:5mm;flex:1;min-height:0}
+.col{flex:1;display:flex;flex-direction:column;min-width:0}
+.box{border:.35mm solid var(--navy2);border-radius:1.2mm;overflow:hidden;display:flex;
+     flex-direction:column}
+.box>.h{background:var(--navy2);color:#fff;font-size:9pt;font-weight:700;letter-spacing:.12em;
+        text-transform:uppercase;padding:2.2mm 3mm}
+.box>.c{padding:3mm;flex:1}
+.prio{display:flex;gap:2.4mm;align-items:flex-start;margin-bottom:2.8mm}
+.prio .n{width:8mm;height:8mm;border-radius:50%;background:var(--navy);color:#fff;
+         display:flex;align-items:center;justify-content:center;font-size:11pt;font-weight:800;
+         flex-shrink:0}
+.prio .t{font-size:10.5pt;font-weight:700;color:var(--navy);line-height:1.2}
+.prio .w{font-size:8.4pt;color:var(--muted);line-height:1.35;margin-top:.8mm}
+.tb{width:100%;border-collapse:collapse}
+.tb th{background:#eef1f4;font-size:7.8pt;color:var(--navy2);font-weight:700;padding:2.4mm 1.6mm;
+       border:.25mm solid var(--line);letter-spacing:.06em;text-align:left}
+.tb td{border:.25mm solid var(--line);padding:3.1mm 1.6mm;font-size:8.8pt;line-height:1.25}
+.tb td.c{text-align:center}
+.pill{display:inline-block;font-size:7.2pt;font-weight:800;letter-spacing:.06em;
+      padding:.5mm 1.6mm;border-radius:1mm;text-transform:uppercase}
+.cx2{display:inline-block;width:4.2mm;height:4.2mm;border:.35mm solid #8b96a3;border-radius:.6mm}
+
+/* ---------- folha 4 ---------- */
+.kpis{display:flex;gap:3.4mm;margin-bottom:3mm}
+.kpi{flex:1;border:.35mm solid var(--navy2);border-radius:1.2mm;text-align:center;
+     padding:2.4mm 2mm;background:var(--pale)}
+.kpi .k{font-size:7.6pt;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+        font-weight:700}
+.kpi .v{height:11mm;border-bottom:.4mm solid #b9c2cc;margin:1.6mm 4mm 0}
+.kpi .u{font-size:7.4pt;color:var(--muted);margin-top:1.4mm}
+</style><style>
+  .card .t{font-size:7.9pt;line-height:1.24}
+  .card .p{font-size:7pt}
+  .card{padding:.9mm 1.8mm .9mm 2.2mm;margin-bottom:.7mm}
+  .grade td{padding:.7mm}
+  .grade td.pes .nm{font-size:11pt}
+  .grade td.pes .fn{font-size:7pt}
+  .grade th.dia .n{font-size:13pt}
+  .leg .i{font-size:7.6pt} .leg .sw{width:4mm;height:4mm}
+  .aviso .c{font-size:7.8pt;line-height:1.32}
+  .aviso .h{font-size:7.2pt}
+  .tb td,.tb th{font-size:8pt;padding:1.6mm 1.6mm}
+  .destaque{display:flex;gap:3mm;align-items:center;background:#fef8f7;border:.4mm solid #B0413F;
+     border-left:2mm solid #B0413F;border-radius:1.2mm;padding:2mm 3mm;margin-bottom:2.6mm}
+  .destaque .h{font-size:7.6pt;letter-spacing:.14em;text-transform:uppercase;color:#B0413F;font-weight:800;white-space:nowrap}
+  .destaque .c{font-size:9pt;line-height:1.3;color:var(--ink)}
+</style></head><body><div id="app"></div>
+<script>
+const P = {
+  nadia:{n:'Nádia',c:'#0E2038'}, ana:{n:'Ana Carolina',c:'#2F5D8C'},
+  cristiane:{n:'Cristiane',c:'#B08442'}, andrea:{n:'Andrea',c:'#8C3F63'},
+  attos:{n:'Attos',c:'#1F7A8C'}, daniel:{n:'Daniel',c:'#2F7D4F'},
+  pampulha:{n:'Pampulha',c:'#7A6A2E'}, fabrica:{n:'Fábrica',c:'#55627A'},
+  adm:{n:'Gestão e administrativo',c:'#6c7785'}
+};
+const hex2rgba=(h,a)=>{const n=parseInt(h.slice(1),16);
+  return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
+const card=(k,t,conf)=>{const p=P[k];
+  return `<div class="card${conf?' conf':''}" style="background:${hex2rgba(p.c,.10)}">
+    <span style="position:absolute;left:0;top:0;bottom:0;width:1.3mm;background:${p.c}"></span>
+    <div class="cx"></div><div class="p" style="color:${p.c}">${p.n}</div>
+    <div class="t">${t}</div>${conf?'<div class="q">A CONFIRMAR</div>':''}</div>`};
+const off=(t)=>`<div class="card off"><div class="p" style="color:#8b96a3">Sem frente definida</div>
+  <div class="t" style="color:#6c7785">${t}</div></div>`;
+const linha=(pes,fn,fr,cels,dias)=>{
+  let out='', dia=0;
+  for(const c of cels){
+    const span=(c&&c.span)||1, html=(c&&c.h!==undefined)?c.h:(c||'');
+    out+=`<td class="${dias[dia]&&dias[dia].fds?'fds':''}"${span>1?` colspan="${span}"`:''}>`+
+         (html||'<div class="vazio"></div>')+'</td>';
+    dia+=span;
+  }
+  if(dia!==dias.length) console.warn('LINHA '+pes+' cobre '+dia+' dias de '+dias.length);
+  const tag = fr===1?'FREELANCER':(fr===2?'PARCEIRO':(fr===3?'ONBOARDING':''));
+  return `<tr><td class="pes"><div class="nm">${pes}</div><div class="fn">${fn}</div>
+    ${tag?`<div class="fr">${tag}</div>`:''}</td>${out}</tr>`;
+};
+const cabeca=(dias)=>`<tr><th class="pes" style="width:44mm">Equipe</th>${dias.map(d=>
+  `<th class="dia${d.fds?' fds':''}"><div class="d">${d.d}</div><div class="n">${d.n}</div></th>`).join('')}</tr>`;
+const legenda=(ks)=>`<div class="leg"><span class="lbl">Projetos</span>${ks.map(k=>
+  `<span class="i"><span class="sw" style="background:${P[k].c}"></span>${P[k].n}</span>`).join('')}
+  <span class="i" style="margin-left:4mm"><span class="sw" style="border:.4mm dashed #8a6d3b;background:#fff"></span>A confirmar</span>
+  <span class="i"><span class="sw" style="border:.35mm solid #8b96a3;background:#fff"></span>Marque ao concluir</span></div>`;
+
+const D=[{d:'Quarta',n:'9 dez'},{d:'Quinta',n:'10 dez'},{d:'Sexta',n:'11 dez'}];
+
+const L=[
+ linha('Deivison','Gestão de produção',0,[
+   {h:card('adm','<b>Mapear por escrito, com antecedência, TODAS as necessidades dos profissionais</b>: máxima fluidez, mínimo de interrupção<br><b>Articular com compras de maneira formal</b>: prazos alinhados por escrito, reajustados conforme a necessidade do setor')
+     +card('ana','<b>Alocar um profissional para fabricar o rack</b>: pronto até <b>quinta à noite</b>. Nome definido na quarta, 8h')
+     +card('fabrica','Junto com o Paulo: <b>deixar a demanda do Douglas separada</b> antes do fim do expediente, na fábrica ou na Andrea'),span:3}],D),
+
+ linha('Karla','Administrativo, compras e logística',0,[
+   {h:card('nadia','<b>1º · Compra das dobradiças da lavanderia</b>: prioridade máxima<br><b>2º · Validar os pedidos das portas de vidro</b><br><b>3º · Validar a disponibilidade do sistema da rouparia</b>')
+     +card('adm','Agendar a <b>reunião com a Upmob</b><br><b>Onboarding do Robson</b>, com o Jonathan'),span:3}],D),
+
+ linha('Robson','Onboarding',3,[
+   {h:card('adm','<b>Onboarding</b> sob direcionamento do <b>Jonathan e da Karla</b>'),span:2},
+   off('Sexta não informada')],D),
+
+ linha('Ronald e Alex','Obra · Montana',0,[
+   card('cristiane','Instalação da <b>porta da cozinha</b> e demais itens pendentes'),
+   card('attos','<b>Instalação Attos</b>'),
+   card('ana','Instalação do <b>painel e do espelho</b><br><b>Pulsadores</b> no móvel da sala<br>Demais itens pendentes da <b>lavanderia</b>')],D),
+
+ linha('Ramon','Montagem · Saveiro',0,[
+   card('nadia','<b>Orientação inicial ao Davi</b> sobre a obra')
+  +card('daniel','<b>Ajustes no cliente</b>: alinhar antes com o Jonathan e a Bruna<br><b>Trazer a sobra de material</b>')
+  +card('pampulha','Depois: possível <b>regulagem de uma porta</b>. Manter contato com o Jonathan',true),
+   {h:card('nadia','<b>Início da montagem da cozinha</b>, com o César e o suporte do Wallace. Previsão: concluir até <b>segunda</b>'),span:2}],D),
+
+ linha('Lenon','Marceneiro parceiro',2,[
+   card('nadia','<b>Início da montagem da lavanderia</b><br>Levar à obra as <b>peças da lavanderia 1</b> e entregar ao <b>César</b>'),
+   {h:card('nadia','Continuidade da <b>lavanderia</b>. Previsão de conclusão: <b>sexta</b>'),span:2}],D),
+
+ linha('César e Wallace','Montagem · Mobi',0,[
+   card('nadia','<b>Início da montagem da rouparia</b><br>Instalar as <b>portas aéreas da lavanderia</b><br>Instalar o <b>painel de TV</b>'),
+   {h:card('nadia','<b>Início da montagem da cozinha</b>: César com o Ramon, <b>Wallace no suporte</b>. Previsão: concluir até <b>segunda</b>'),span:2}],D),
+
+ linha('Joelson','CNC e fabricação',0,[
+   card('attos','<b>Produção do projeto Attos</b>')
+  +card('andrea','Continuidade do projeto'),
+   {h:card('andrea','Continuidade e <b>finalização do projeto</b>')
+     +card('nadia','Produção da <b>cozinha</b>'),span:2}],D),
+
+ linha('Davi','Marcenaria júnior',0,[
+   card('nadia','<b>Manhã · finalizar o closet</b>: limpeza geral, tapa-furo, calafetação, conferência e correção das fitas de borda (couro ou lima)<br><b>Não ir à obra sem todos os insumos</b>')
+  +card('ana','<b>Tarde · chão de fábrica</b>, sob orientação da coordenação, de preferência nas <b>demandas da Ana Carolina</b>'),
+   {h:card('fabrica','<b>Demandas de chão de fábrica</b>, orientadas antes pela coordenação'),span:2}],D),
+
+ linha('Jomar','Fábrica',0,[
+   {h:card('fabrica','<b>Suporte ao chão de fábrica</b>, sob orientação da coordenação<br><b>Limpeza geral</b>, principalmente <b>embaixo dos bancos</b><br><b>Conferir e abastecer todas as caixas de parafusos</b> dos marceneiros<br><b>Registrar por escrito</b> as faltas e passar ao setor de compras'),span:3}],D),
+
+ linha('Douglas','Após o horário',1,[
+   {h:card('fabrica','Demanda separada pelo <b>Deivison e pelo Paulo</b>: chão de fábrica <b>ou</b> obra da Andrea')
+     +card('ana','<b>Sem demanda disponível:</b> cortar e fabricar o <b>rack</b>'),span:3}],D),
+];
+const L1 = L.slice(0,7).join('');
+const L2 = L.slice(7).join('');
+
+const DEST = `<div class="destaque"><div class="h">Regra da semana</div><div class="c">
+  <b>Todos os profissionais comunicam POR ESCRITO, com o máximo de antecedência, clareza e objetividade, as suas necessidades.</b>
+  Antecipe o problema: a falta avisada na véspera vira compra; avisada na hora, vira parada.</div></div>`;
+
+const AV = [
+ ['risco','As dobradiças seguram a lavanderia da Nádia','O César instala as <b>portas aéreas na quarta</b> e o Lenon monta a lavanderia até sexta. Sem dobradiça, nenhum dos dois fecha. A <b>compra é a primeira tarefa da Karla</b>, e o prazo de chegada tem de ser dito ao Deivison por escrito.'],
+ ['risco','Cinco frentes na Nádia ao mesmo tempo','Lenon, César, Wallace, Ramon e Davi passam pela obra na semana. A <b>entrega é dia 17</b> e a cozinha termina, no melhor caso, <b>na segunda, dia 14</b>. Qualquer escorregão come a folga de três dias.'],
+ ['','A rouparia começa antes de o sistema estar validado','O César inicia a rouparia <b>na quarta</b>, e a disponibilidade do sistema está na lista da Karla. Confirmar <b>na terça à noite ou na quarta cedo</b>, antes de ele sair.'],
+ ['','Pampulha sem cadastro','Na última programação, o cliente da Pampulha estava <b>sem nome e sem endereço</b>. Se ainda não tem, o Ramon fica sem destino depois do Daniel.'],
+ ['risco','O Attos é produzido na quarta e instalado na quinta','O Joelson produz e o Ronald e o Alex instalam <b>no dia seguinte</b>. Não há folga: a peça tem de estar <b>conferida e embalada na quarta à noite</b>, e o Joelson ainda divide o dia com a Andrea.'],
+ ['risco','O rack da Ana Carolina tem três donos possíveis','O Davi à tarde, o Douglas se não houver outra demanda, e "um profissional" a ser alocado. <b>Três donos é nenhum dono.</b> O Deivison define <b>um nome na quarta às 8h</b>; prazo: quinta à noite.'],
+ ['','A demanda do Douglas tem de estar pronta antes de ele chegar','Ele vem depois do horário, quando a coordenação já saiu. Tarefa, material e desenho <b>separados e por escrito</b> antes do fim do expediente, ou a diária vira espera.'],
+];
+const avh = x => `<div class="aviso${x[0]?' '+x[0]:''}"><div class="h">${x[1]}</div><div class="c">${x[2]}</div></div>`;
+const AV1 = AV.slice(0,4).map(avh).join('');
+const AV2 = AV.slice(4).map(avh).join('');
+
+const topo=(tt,meta)=>`<div class="rh"><div><div class="kx">Programação da semana</div>
+  <div class="tt">${tt}</div></div>
+  <div class="r"><b>VALVIC MARCENARIA</b><br>Vargas Decor Ltda<br>${meta}</div></div>
+  <div class="gold-rule"></div>`;
+
+document.getElementById('app').innerHTML = `
+<section class="sheet">
+  ${topo('Gestão e obra · quarta 9 a sexta 11 de dezembro','Folha 1 de 2 · gestão e frentes externas')}
+  <div class="body">
+    ${DEST}
+    <table class="grade"><thead>${cabeca(D)}</thead><tbody>${L1}</tbody></table>
+    ${legenda(['nadia','ana','cristiane','attos','daniel','pampulha','adm'])}
+    <div class="avisos">${AV1}</div>
+  </div>
+  <div class="rf"><span>Uso interno · Valvic Marcenaria — Vargas Decor Ltda · dezembro/2026</span>
+    <span>09 a 11 de dezembro de 2026</span></div>
+</section>
+
+<section class="sheet">
+  ${topo('Fábrica · quarta 9 a sexta 11 de dezembro','Folha 2 de 2 · frentes na casa')}
+  <div class="body">
+    ${DEST}
+    <table class="grade"><thead>${cabeca(D)}</thead><tbody>${L2}</tbody></table>
+    ${legenda(['nadia','ana','andrea','attos','fabrica'])}
+    <div class="avisos">${AV2}</div>
+  </div>
+  <div class="rf"><span>Uso interno · Valvic Marcenaria — Vargas Decor Ltda · dezembro/2026</span>
+    <span>09 a 11 de dezembro de 2026</span></div>
+</section>`;
+</script></body></html>
