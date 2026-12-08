@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Programação do dia — Valvic Marcenaria</title>
+<!--
+  MODELO EM BRANCO — programação do dia (A4 retrato).
+  Edite SOMENTE o array FRENTES, AMARRAS e AVISOS no fim do arquivo.
+  Depois: python3 gerar-pdf.py este-arquivo.html   (over_sheet precisa dar 0)
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0E2038;--navy2:#16314F;--gold:#C2A05A;--goldsoft:#d8bd80;
+      --goldbg:#F6EDD6;--ink:#1b2733;--muted:#6c7785;--line:#e3e7ec;--pale:#f5f7f9}
+*{margin:0;padding:0;box-sizing:border-box}
+@page{size:A4 portrait;margin:0}
+body{font-family:'Inter',sans-serif;color:var(--ink);background:#8a8a8a}
+.sheet{width:210mm;height:297mm;background:#fff;position:relative;overflow:hidden;
+       page-break-after:always;display:flex;flex-direction:column}
+.sheet:last-child{page-break-after:auto}
+@media print{body{background:#fff}.sheet{margin:0;box-shadow:none}}
+@media screen{.sheet{margin:10mm auto;box-shadow:0 3px 22px rgba(0,0,0,.35)}}
+.rh{background:var(--navy);color:#fff;padding:7mm 12mm 6mm;display:flex;
+    align-items:flex-end;justify-content:space-between}
+.rh .kx{font-size:7.4pt;letter-spacing:.24em;text-transform:uppercase;color:var(--goldsoft);font-weight:700}
+.rh .tt{font-family:'Cormorant Garamond',serif;font-size:24pt;font-weight:600;line-height:1.04;margin-top:1.4mm}
+.rh .r{text-align:right;font-size:7.6pt;color:#9FB0C4;line-height:1.5}
+.rh .r b{color:#fff;font-weight:700;font-size:9pt}
+.gold-rule{height:1.6mm;background:linear-gradient(90deg,var(--gold),var(--goldsoft))}
+.body{flex:1;padding:6mm 12mm 4mm;display:flex;flex-direction:column;min-height:0}
+.rf{background:var(--goldbg);padding:3mm 12mm;font-size:7.6pt;color:#7A5B17;
+    display:flex;justify-content:space-between;align-items:center;font-weight:500}
+.sec{font-family:'Cormorant Garamond',serif;font-size:14pt;font-weight:600;color:var(--navy);
+     display:flex;align-items:center;gap:3mm;margin:0 0 3mm}
+.sec .bar{width:7mm;height:1.2mm;background:var(--gold)}
+.sec .hint{font-family:'Inter',sans-serif;font-size:8pt;color:var(--muted);font-weight:400}
+.faixa{font-size:7pt;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+       font-weight:800;margin:3mm 0 2mm;border-bottom:.3mm solid var(--line);padding-bottom:1.2mm}
+.fr{border:.35mm solid var(--line);border-radius:1.4mm;overflow:hidden;margin-bottom:3mm}
+.fr>.h{background:var(--navy2);color:#fff;padding:2.4mm 3.4mm;display:flex;
+       align-items:center;justify-content:space-between;gap:3mm}
+.fr>.h .nm{font-size:12pt;font-weight:700;line-height:1.1}
+.fr>.h .nm small{display:block;font-size:7.4pt;font-weight:500;color:#A9BACD;margin-top:.6mm}
+.fr>.h .tag{font-size:6.8pt;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+            background:var(--goldbg);color:#7A5B17;padding:.9mm 2.2mm;border-radius:1mm;white-space:nowrap}
+.fr>.c{padding:2.6mm 3.4mm 2.8mm}
+.tk{display:flex;gap:2.6mm;align-items:flex-start;padding:1.8mm 0;border-bottom:.25mm dashed var(--line)}
+.tk:last-child{border-bottom:0;padding-bottom:.4mm}
+.tk:first-child{padding-top:.4mm}
+.tk .n{width:5.6mm;height:5.6mm;border-radius:50%;background:var(--navy);color:#fff;
+       display:flex;align-items:center;justify-content:center;font-size:8.2pt;font-weight:800;
+       flex-shrink:0;margin-top:.2mm}
+.tk .t{flex:1;font-size:9.2pt;line-height:1.34}
+.tk .t b{color:var(--navy);font-weight:700}
+.tk .cx{width:4.6mm;height:4.6mm;border:.35mm solid #8b96a3;border-radius:.7mm;
+        background:#fff;flex-shrink:0;margin-top:.6mm}
+.am{border:.35mm solid var(--line);border-left:1.4mm solid var(--navy2);border-radius:1mm;
+    padding:2.4mm 3mm;background:var(--pale);margin-top:2mm}
+.am .h{font-size:7.4pt;letter-spacing:.14em;text-transform:uppercase;color:var(--navy2);font-weight:800}
+.am ol{margin:1.6mm 0 0 4.6mm}
+.am li{font-size:8.4pt;line-height:1.4;margin-bottom:1.2mm}
+.am li b{color:var(--navy)}
+.avisos{display:flex;gap:3.4mm;margin-top:auto;padding-top:2mm}
+.aviso{flex:1;border:.35mm solid var(--line);border-left:1.4mm solid var(--gold);
+       border-radius:1mm;padding:2.2mm 2.8mm;background:#fffdf7}
+.aviso .h{font-size:7pt;letter-spacing:.14em;text-transform:uppercase;color:#7A5B17;font-weight:800}
+.aviso .c{font-size:8pt;line-height:1.36;margin-top:1.2mm}
+.aviso.risco{border-left-color:#B0413F;background:#fef8f7}
+.aviso.risco .h{color:#B0413F}
+.tb{width:100%;border-collapse:collapse;margin-top:3mm}
+.tb th{background:var(--navy2);color:#fff;font-size:7.4pt;font-weight:700;padding:2mm 1.6mm;
+       border:.25mm solid #2a4a70;text-align:left}
+.tb td{border:.25mm solid var(--line);padding:3.2mm 1.6mm;font-size:8.4pt}
+.tb td.c{text-align:center}
+.cx2{display:inline-block;width:4.2mm;height:4.2mm;border:.35mm solid #8b96a3;border-radius:.6mm}
+</style></head><body><div id="app"></div><script>
+/* ═══ HELPERS — não mexer ═══ */
+let SEQ = 0;   // numeração sequencial única, usada nas duas folhas
+
+const topo = (kx, tt, meta) => '<div class="rh"><div><div class="kx">' + kx + '</div>' +
+  '<div class="tt">' + tt + '</div></div><div class="r"><b>VALVIC MARCENARIA</b><br>' +
+  'Vargas Decor Ltda<br>' + meta + '</div></div><div class="gold-rule"></div>';
+
+const rod = a => '<div class="rf"><span>' + a + '</span>' +
+  '<span>Uso interno · Valvic Marcenaria — Vargas Decor Ltda</span></div>';
+
+const frente = f => '<div class="fr"><div class="h"><div class="nm">' + f.quem +
+  '<small>' + f.papel + '</small></div><div class="tag">' + f.onde + '</div></div>' +
+  '<div class="c">' + f.nums.map((n, i) =>
+    '<div class="tk"><div class="n">' + n + '</div><div class="t">' + f.tarefas[i] +
+    '</div><div class="cx"></div></div>').join('') + '</div></div>';
+
+const aviso = (h, c, risco) => '<div class="aviso' + (risco ? ' risco' : '') +
+  '"><div class="h">' + h + '</div><div class="c">' + c + '</div></div>';
+
+/* ═══ DADOS — edite daqui para baixo ═══ */
+
+const FRENTES = [
+  { bloco:'obra',    quem:'Nome',   papel:'Função · o que faz hoje', onde:'Obra A',
+    tarefas:['Primeira tarefa, com verbo no início.',
+             'Segunda tarefa.'] },
+  { bloco:'fabrica', quem:'Nome 2', papel:'Função', onde:'Fábrica',
+    tarefas:['Tarefa de bancada.'] },
+];
+
+const AMARRAS = [
+  '<b>Quem entrega</b> deixa <b>o quê</b> até <b>quando</b> — sem isso, <b>quem</b> fica parado.',
+];
+
+const AVISOS =
+  aviso('Título do aviso', 'O que o quadro não mostra sozinho.') +
+  aviso('Risco', 'O que pode não acontecer, e o que trava se não acontecer.', true);
+
+/* numeração calculada UMA vez e usada nas duas folhas */
+FRENTES.forEach(f => { f.nums = f.tarefas.map(() => ++SEQ); });
+const TOTAL = SEQ;
+
+const porBloco = b => FRENTES.filter(f => f.bloco === b);
+const faixa = (rot, b) => porBloco(b).length
+  ? '<div class="faixa">' + rot + '</div>' + porBloco(b).map(frente).join('') : '';
+
+document.getElementById('app').innerHTML =
+  '<section class="sheet">' +
+    topo('Programação do dia', 'Dia da semana, 00 de mês', 'Folha 1 de 2 · a programação') +
+    '<div class="body">' +
+      '<div class="sec"><span class="bar"></span>Frentes do dia' +
+      '<span class="hint">· ' + FRENTES.length + ' frentes · ' + TOTAL +
+      ' tarefas · marque cada quadro ao concluir</span></div>' +
+      faixa('Obra — frentes fora da fábrica', 'obra') +
+      faixa('Fábrica — frentes na casa', 'fabrica') +
+      faixa('Apoio e coordenação', 'apoio') +
+      '<div class="am"><div class="h">As amarras do dia — o que trava as outras frentes</div>' +
+      '<ol>' + AMARRAS.map(a => '<li>' + a + '</li>').join('') + '</ol></div>' +
+      '<div class="avisos">' + AVISOS + '</div>' +
+    '</div>' + rod('Programação do dia') +
+  '</section>' +
+
+  '<section class="sheet">' +
+    topo('Resultado do dia', 'Dia da semana, 00 de mês', 'Folha 2 de 2 · preencher no fim do dia') +
+    '<div class="body">' +
+      '<div class="sec"><span class="bar"></span>O que fechou' +
+      '<span class="hint">· mesma numeração da folha 1</span></div>' +
+      '<table class="tb"><thead><tr><th>#</th><th>Quem</th><th>Tarefa planejada</th>' +
+      '<th class="c">Feito</th><th class="c">Parcial</th><th class="c">Não</th>' +
+      '<th>Por quê — se não fechou</th><th>Fica para</th></tr></thead><tbody>' +
+      FRENTES.map(f => f.nums.map((n, i) =>
+        '<tr><td class="c">' + n + '</td><td>' + f.quem + '</td><td>' + f.tarefas[i] +
+        '</td><td class="c"><span class="cx2"></span></td><td class="c"><span class="cx2"></span></td>' +
+        '<td class="c"><span class="cx2"></span></td><td></td><td></td></tr>').join('')).join('') +
+      '</tbody></table>' +
+      '<div class="am" style="margin-top:5mm"><div class="h">' +
+      'O que travou — e o que muda na programação de amanhã</div>' +
+      '<div style="height:26mm"></div></div>' +
+    '</div>' + rod('Resultado do dia') +
+  '</section>';
+</script></body></html>

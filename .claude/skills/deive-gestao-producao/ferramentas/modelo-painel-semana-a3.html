@@ -1,0 +1,184 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Programação da semana — Valvic Marcenaria</title>
+<!--
+  MODELO EM BRANCO — painel da semana, grade pessoa x dia, A3 paisagem.
+
+  Edite SOMENTE o bloco de dados no fim do arquivo (DIAS, P, e as chamadas de linha()).
+  Nunca edite o HTML de cima.
+
+  Depois de montar, OBRIGATÓRIO:
+    node conferir-grade.js este-arquivo.html TER,QUA,QUI,SEX
+    python3 gerar-pdf.py este-arquivo.html
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0E2038;--navy2:#16314F;--gold:#C2A05A;--goldsoft:#d8bd80;
+      --goldbg:#F6EDD6;--ink:#1b2733;--muted:#6c7785;--line:#e3e7ec;--pale:#f5f7f9}
+*{margin:0;padding:0;box-sizing:border-box}
+@page{size:A3 landscape;margin:0}
+body{font-family:'Inter',sans-serif;color:var(--ink);background:#8a8a8a}
+.sheet{width:420mm;height:297mm;background:#fff;position:relative;overflow:hidden;
+       page-break-after:always;display:flex;flex-direction:column}
+.sheet:last-child{page-break-after:auto}
+@media print{body{background:#fff}.sheet{margin:0;box-shadow:none}}
+@media screen{.sheet{margin:10mm auto;box-shadow:0 3px 22px rgba(0,0,0,.35)}}
+.rh{background:var(--navy);color:#fff;padding:6mm 14mm 5mm;display:flex;
+    align-items:flex-end;justify-content:space-between}
+.rh .kx{font-size:8.6pt;letter-spacing:.24em;text-transform:uppercase;
+        color:var(--goldsoft);font-weight:700}
+.rh .tt{font-family:'Cormorant Garamond',serif;font-size:30pt;font-weight:600;
+        line-height:1.02;margin-top:1mm}
+.rh .r{text-align:right;font-size:9pt;color:#9FB0C4;line-height:1.5}
+.rh .r b{color:#fff;font-weight:700;font-size:10.5pt}
+.gold-rule{height:1.6mm;background:linear-gradient(90deg,var(--gold),var(--goldsoft))}
+.body{flex:1;padding:6mm 14mm 4mm;display:flex;flex-direction:column;min-height:0}
+.rf{background:var(--goldbg);padding:3mm 14mm;font-size:8pt;color:#7A5B17;
+    display:flex;justify-content:space-between;align-items:center;font-weight:500}
+.grade{width:100%;border-collapse:collapse;table-layout:fixed;flex:1}
+.grade th.dia{background:var(--navy2);color:#fff;padding:2.6mm 1mm;text-align:center;
+              border-right:.3mm solid #2a4a70}
+.grade th.dia .d{font-size:8pt;letter-spacing:.16em;text-transform:uppercase;
+                 color:var(--goldsoft);font-weight:700}
+.grade th.dia .n{font-size:15pt;font-weight:700;line-height:1.1}
+.grade th.dia.fds{background:#24405f}
+.grade th.pes{background:var(--navy);color:#fff;font-size:9pt;letter-spacing:.14em;
+              text-transform:uppercase;font-weight:700;padding:2.6mm 3mm;text-align:left}
+.grade td{border:.3mm solid var(--line);vertical-align:top;padding:.9mm}
+.grade td.fds{background:#fafbfc}
+.grade td.pes{background:var(--pale);border-left:0;padding:1.6mm 3mm;vertical-align:middle}
+.grade td.pes .nm{font-size:12.5pt;font-weight:700;color:var(--navy);line-height:1.1}
+.grade td.pes .fn{font-size:7.6pt;color:var(--muted);margin-top:.6mm;line-height:1.25}
+.grade td.pes .fr{display:inline-block;font-size:6.6pt;font-weight:700;letter-spacing:.08em;
+                  background:var(--goldbg);color:#7A5B17;padding:.4mm 1.4mm;border-radius:1mm;
+                  margin-top:.8mm}
+.card{border-radius:1.2mm;padding:1.1mm 2mm 1.1mm 2.4mm;margin-bottom:.9mm;
+      position:relative;overflow:hidden}
+.card:last-child{margin-bottom:0}
+.card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1.3mm}
+.card .p{font-size:7.6pt;font-weight:800;letter-spacing:.1em;text-transform:uppercase;line-height:1.1}
+.card .t{font-size:8.6pt;line-height:1.28;margin-top:.8mm;color:var(--ink)}
+.card .cx{position:absolute;right:1.6mm;top:1.6mm;width:3.6mm;height:3.6mm;
+          border:.35mm solid rgba(0,0,0,.28);border-radius:.6mm;background:rgba(255,255,255,.7)}
+.card.conf{border:.35mm dashed rgba(0,0,0,.35);padding-bottom:4.6mm}
+.card.off{background:#eef0f2;border:.35mm dashed #b9c2cc}
+.card .q{position:absolute;right:1.4mm;bottom:1.2mm;font-size:6.6pt;font-weight:800;
+         color:#8a6d3b;letter-spacing:.06em}
+.vazio{height:100%;min-height:7mm}
+.leg{display:flex;gap:1.8mm;flex-wrap:wrap;margin-top:2mm;align-items:center}
+.leg .i{display:flex;align-items:center;gap:1.4mm;font-size:8.4pt;font-weight:600}
+.leg .sw{width:5mm;height:5mm;border-radius:1mm}
+.leg .lbl{font-size:8pt;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+          font-weight:700;margin-right:1mm}
+.avisos{display:flex;gap:3mm;margin-top:2mm}
+.aviso{flex:1;border:.35mm solid var(--line);border-left:1.4mm solid var(--gold);
+       border-radius:1mm;padding:2mm 2.6mm;background:#fffdf7}
+.aviso .h{font-size:7.6pt;letter-spacing:.14em;text-transform:uppercase;color:#7A5B17;font-weight:800}
+.aviso .c{font-size:8.2pt;line-height:1.36;margin-top:1mm}
+.aviso.risco{border-left-color:#B0413F;background:#fef8f7}
+.aviso.risco .h{color:#B0413F}
+</style></head><body><div id="app"></div><script>
+/* ══════════════════════════════════════════════════════════════════════
+   HELPERS — não mexer
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* card(projeto, texto)              → bloco colorido
+   card(projeto, texto, true)        → marca A CONFIRMAR
+   {h: card(...), span: 3}           → uma frente que ocupa 3 dias vira UMA barra */
+const card = (pj, txt, aConfirmar) => {
+  const p = P[pj] || {n:'—', c:'#6c7785'};
+  return '<div class="card' + (aConfirmar ? ' conf' : '') + '" style="background:' +
+    p.c + '18;color:' + p.c + '"><div class="cx"></div><div class="p">' + p.n +
+    '</div><div class="t">' + txt + '</div>' +
+    (aConfirmar ? '<div class="q">A CONFIRMAR</div>' : '') + '</div>';
+};
+
+/* off(texto) → pessoa sem frente definida. Nunca deixe célula vazia sem explicar. */
+const off = txt => '<div class="card off"><div class="t">' + txt + '</div></div>';
+
+/* linha(pessoa, função, freelancer, celulas, dias)
+   ⚠ DOIS CONTADORES SEPARADOS. Um só contador — servindo de índice do array E de
+   posição do dia — faz toda linha com span perder a última célula em silêncio.
+   Foi esse bug que apagou cinco pessoas de uma sexta-feira num painel real. */
+const linha = (pes, fn, fr, cels, dias) => {
+  let out = '', dia = 0;
+  for (const c of cels) {
+    const span = (c && c.span) || 1;
+    const html = (c && c.h !== undefined) ? c.h : (c || '');
+    out += '<td class="' + (dias[dia] && dias[dia].fds ? 'fds' : '') + '"' +
+           (span > 1 ? ' colspan="' + span + '"' : '') + '>' +
+           (html || '<div class="vazio"></div>') + '</td>';
+    dia += span;
+  }
+  if (dia !== dias.length)
+    console.warn('LINHA ' + pes + ' cobre ' + dia + ' dias de ' + dias.length);
+  return '<tr><td class="pes"><div class="nm">' + pes + '</div><div class="fn">' + fn +
+         '</div>' + (fr ? '<div class="fr">FREELANCER</div>' : '') + '</td>' + out + '</tr>';
+};
+
+const cabeca = dias => '<tr><th class="pes">Pessoa / frente</th>' + dias.map(d =>
+  '<th class="dia' + (d.fds ? ' fds' : '') + '"><div class="d">' + d.d +
+  '</div><div class="n">' + d.n + '</div></th>').join('') + '</tr>';
+
+const legenda = ids => '<div class="leg"><span class="lbl">Obras</span>' + ids.map(i =>
+  '<div class="i"><span class="sw" style="background:' + P[i].c + '"></span>' +
+  P[i].n + '</div>').join('') + '</div>';
+
+const aviso = (h, c, risco) => '<div class="aviso' + (risco ? ' risco' : '') +
+  '"><div class="h">' + h + '</div><div class="c">' + c + '</div></div>';
+
+const topo = (tt, meta) => '<div class="rh"><div><div class="kx">Programação da semana</div>' +
+  '<div class="tt">' + tt + '</div></div><div class="r"><b>VALVIC MARCENARIA</b><br>' +
+  'Vargas Decor Ltda<br>' + meta + '</div></div><div class="gold-rule"></div>';
+
+/* ══════════════════════════════════════════════════════════════════════
+   DADOS — edite daqui para baixo
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* Uma cor por OBRA, nunca por pessoa. É assim que se enxerga, de longe,
+   quantas frentes uma obra está consumindo. */
+const P = {
+  obraA: { n:'Obra A',  c:'#0E2038' },
+  obraB: { n:'Obra B',  c:'#B0413F' },
+  fab:   { n:'Fábrica', c:'#2F6B4F' },
+};
+
+const DIAS = [
+  { d:'Seg', n:'00' },
+  { d:'Ter', n:'00' },
+  { d:'Qua', n:'00' },
+  { d:'Qui', n:'00' },
+  { d:'Sex', n:'00' },
+];
+
+const LINHAS =
+  linha('Nome', 'Função', 0, [
+    card('obraA', 'Tarefa de segunda'),
+    { h: card('obraA', 'Frente que ocupa três dias'), span: 3 },   // ter+qua+qui
+    card('fab', 'Tarefa de sexta'),
+  ], DIAS) +
+  linha('Nome 2', 'Função', 0, [
+    card('fab', 'Bancada'),
+    off('Sem frente definida'),
+    card('obraB', 'Montagem', true),                                // A CONFIRMAR
+    card('obraB', 'Montagem'),
+    card('obraB', 'Acabamento'),
+  ], DIAS);
+
+const AVISOS =
+  aviso('Título do aviso', 'O que o quadro não mostra sozinho.') +
+  aviso('Risco', 'O que pode não acontecer, e o que trava se não acontecer.', true);
+
+document.getElementById('app').innerHTML =
+  '<section class="sheet">' +
+    topo('Semana de 00 a 00 de mês', 'Folha 1 de 1') +
+    '<div class="body">' +
+      '<table class="grade"><thead>' + cabeca(DIAS) + '</thead><tbody>' + LINHAS + '</tbody></table>' +
+      legenda(['obraA','obraB','fab']) +
+      '<div class="avisos">' + AVISOS + '</div>' +
+    '</div>' +
+    '<div class="rf"><span>Uso interno · Valvic Marcenaria — Vargas Decor Ltda</span>' +
+    '<span>mês/ano</span></div>' +
+  '</section>';
+</script></body></html>
