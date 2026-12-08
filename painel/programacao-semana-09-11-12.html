@@ -135,7 +135,7 @@ const P = {
   nadia:{n:'Nádia',c:'#0E2038'}, ana:{n:'Ana Carolina',c:'#2F5D8C'},
   cristiane:{n:'Cristiane',c:'#B08442'}, andrea:{n:'Andrea',c:'#8C3F63'},
   attos:{n:'Attos',c:'#1F7A8C'}, daniel:{n:'Daniel',c:'#2F7D4F'},
-  pampulha:{n:'Pampulha',c:'#7A6A2E'}, fabrica:{n:'Fábrica',c:'#55627A'},
+  pampulha:{n:'Pampulha · Paulo Felipe',c:'#7A6A2E'}, fabrica:{n:'Fábrica',c:'#55627A'},
   adm:{n:'Gestão e administrativo',c:'#6c7785'}
 };
 const hex2rgba=(h,a)=>{const n=parseInt(h.slice(1),16);
@@ -173,15 +173,14 @@ const L=[
  linha('Deivison','Gestão de produção',0,[
    {h:card('adm','<b>Mapear por escrito, com antecedência, TODAS as necessidades dos profissionais</b>: máxima fluidez, mínimo de interrupção<br><b>Articular com compras de maneira formal</b>: prazos alinhados por escrito, reajustados conforme a necessidade do setor')
      +card('ana','<b>Alocar um profissional para fabricar o rack</b>: pronto até <b>quinta à noite</b>. Nome definido na quarta, 8h')
-     +card('fabrica','Junto com o Paulo: <b>deixar a demanda do Douglas separada</b> antes do fim do expediente, na fábrica ou na Andrea'),span:3}],D),
+     +card('fabrica','Junto com o Paulo: <b>deixar a demanda do Douglas separada e projetualmente explicada</b> antes do fim do expediente, na fábrica ou na Andrea'),span:3}],D),
 
  linha('Karla','Administrativo, compras e logística',0,[
-   {h:card('nadia','<b>1º · Compra das dobradiças da lavanderia</b>: prioridade máxima<br><b>2º · Validar os pedidos das portas de vidro</b><br><b>3º · Validar a disponibilidade do sistema da rouparia</b>')
+   {h:card('nadia','<b>1º · Compra das dobradiças da lavanderia</b>: <b>na obra até sexta</b><br><b>2º · Validar os pedidos das portas de vidro</b><br><b>3º · Validar a disponibilidade do sistema da rouparia</b>')
      +card('adm','Agendar a <b>reunião com a Upmob</b><br><b>Onboarding do Robson</b>, com o Jonathan'),span:3}],D),
 
  linha('Robson','Onboarding',3,[
-   {h:card('adm','<b>Onboarding</b> sob direcionamento do <b>Jonathan e da Karla</b>'),span:2},
-   off('Sexta não informada')],D),
+   {h:card('adm','<b>Onboarding</b> sob direcionamento do <b>Jonathan e da Karla</b>'),span:3}],D),
 
  linha('Ronald e Alex','Obra · Montana',0,[
    card('cristiane','Instalação da <b>porta da cozinha</b> e demais itens pendentes'),
@@ -191,7 +190,7 @@ const L=[
  linha('Ramon','Montagem · Saveiro',0,[
    card('nadia','<b>Orientação inicial ao Davi</b> sobre a obra')
   +card('daniel','<b>Ajustes no cliente</b>: alinhar antes com o Jonathan e a Bruna<br><b>Trazer a sobra de material</b>')
-  +card('pampulha','Depois: possível <b>regulagem de uma porta</b>. Manter contato com o Jonathan',true),
+  +card('pampulha','Depois: possível <b>regulagem de uma porta</b> no cliente <b>Paulo Felipe</b>. Manter contato com o Jonathan',true),
    {h:card('nadia','<b>Início da montagem da cozinha</b>, com o César e o suporte do Wallace. Previsão: concluir até <b>segunda</b>'),span:2}],D),
 
  linha('Lenon','Marceneiro parceiro',2,[
@@ -206,7 +205,12 @@ const L=[
    card('attos','<b>Produção do projeto Attos</b>')
   +card('andrea','Continuidade do projeto'),
    {h:card('andrea','Continuidade e <b>finalização do projeto</b>')
-     +card('nadia','Produção da <b>cozinha</b>'),span:2}],D),
+     +card('nadia','Produção da <b>cozinha</b>')
+     +card('fabrica','<b>Livre na produção</b>: a CNC fica com o Filipe'),span:2}],D),
+
+ linha('Filipe','Operador de CNC',0,[
+   off('Não escalado na quarta'),
+   {h:card('fabrica','<b>Operação da CNC</b>, para deixar o <b>Joelson livre na produção</b><br>Alinhar com o Joelson, na quinta cedo, a fila de corte da Andrea e da cozinha da Nádia'),span:2}],D),
 
  linha('Davi','Marcenaria júnior',0,[
    card('nadia','<b>Manhã · finalizar o closet</b>: limpeza geral, tapa-furo, calafetação, conferência e correção das fitas de borda (couro ou lima)<br><b>Não ir à obra sem todos os insumos</b>')
@@ -217,7 +221,7 @@ const L=[
    {h:card('fabrica','<b>Suporte ao chão de fábrica</b>, sob orientação da coordenação<br><b>Limpeza geral</b>, principalmente <b>embaixo dos bancos</b><br><b>Conferir e abastecer todas as caixas de parafusos</b> dos marceneiros<br><b>Registrar por escrito</b> as faltas e passar ao setor de compras'),span:3}],D),
 
  linha('Douglas','Após o horário',1,[
-   {h:card('fabrica','Demanda separada pelo <b>Deivison e pelo Paulo</b>: chão de fábrica <b>ou</b> obra da Andrea')
+   {h:card('fabrica','Demanda <b>separada e explicada no projeto</b> pelo <b>Deivison e pelo Paulo</b>: chão de fábrica <b>ou</b> obra da Andrea')
      +card('ana','<b>Sem demanda disponível:</b> cortar e fabricar o <b>rack</b>'),span:3}],D),
 ];
 const L1 = L.slice(0,7).join('');
@@ -228,17 +232,16 @@ const DEST = `<div class="destaque"><div class="h">Regra da semana</div><div cla
   Antecipe o problema: a falta avisada na véspera vira compra; avisada na hora, vira parada.</div></div>`;
 
 const AV = [
- ['risco','As dobradiças seguram a lavanderia da Nádia','O César instala as <b>portas aéreas na quarta</b> e o Lenon monta a lavanderia até sexta. Sem dobradiça, nenhum dos dois fecha. A <b>compra é a primeira tarefa da Karla</b>, e o prazo de chegada tem de ser dito ao Deivison por escrito.'],
+ ['','Dobradiças da lavanderia da Nádia: na obra até sexta','Não seguram a montagem, mas o Lenon conclui a lavanderia <b>na sexta</b>. A Karla informa ao Deivison, <b>por escrito</b>, o dia de chegada.'],
  ['risco','Cinco frentes na Nádia ao mesmo tempo','Lenon, César, Wallace, Ramon e Davi passam pela obra na semana. A <b>entrega é dia 17</b> e a cozinha termina, no melhor caso, <b>na segunda, dia 14</b>. Qualquer escorregão come a folga de três dias.'],
  ['','A rouparia começa antes de o sistema estar validado','O César inicia a rouparia <b>na quarta</b>, e a disponibilidade do sistema está na lista da Karla. Confirmar <b>na terça à noite ou na quarta cedo</b>, antes de ele sair.'],
- ['','Pampulha sem cadastro','Na última programação, o cliente da Pampulha estava <b>sem nome e sem endereço</b>. Se ainda não tem, o Ramon fica sem destino depois do Daniel.'],
  ['risco','O Attos é produzido na quarta e instalado na quinta','O Joelson produz e o Ronald e o Alex instalam <b>no dia seguinte</b>. Não há folga: a peça tem de estar <b>conferida e embalada na quarta à noite</b>, e o Joelson ainda divide o dia com a Andrea.'],
  ['risco','O rack da Ana Carolina tem três donos possíveis','O Davi à tarde, o Douglas se não houver outra demanda, e "um profissional" a ser alocado. <b>Três donos é nenhum dono.</b> O Deivison define <b>um nome na quarta às 8h</b>; prazo: quinta à noite.'],
- ['','A demanda do Douglas tem de estar pronta antes de ele chegar','Ele vem depois do horário, quando a coordenação já saiu. Tarefa, material e desenho <b>separados e por escrito</b> antes do fim do expediente, ou a diária vira espera.'],
+ ['risco','A demanda do Douglas tem de estar pronta e explicada antes de ele chegar','Ele vem depois do horário, quando a coordenação já saiu. Não basta separar: tarefa, material e <b>projeto explicado</b> (desenho, medidas, detalhes) <b>por escrito</b> antes do fim do expediente, ou a diária vira espera ou retrabalho.'],
 ];
 const avh = x => `<div class="aviso${x[0]?' '+x[0]:''}"><div class="h">${x[1]}</div><div class="c">${x[2]}</div></div>`;
-const AV1 = AV.slice(0,4).map(avh).join('');
-const AV2 = AV.slice(4).map(avh).join('');
+const AV1 = AV.slice(0,3).map(avh).join('');
+const AV2 = AV.slice(3).map(avh).join('');
 
 const topo=(tt,meta)=>`<div class="rh"><div><div class="kx">Programação da semana</div>
   <div class="tt">${tt}</div></div>
