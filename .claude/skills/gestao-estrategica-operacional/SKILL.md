@@ -126,6 +126,7 @@ bagagem de chão de fábrica:
 | **Jonathan** (sócio) | Dir. Comercial & Experiência | decisão comercial, relacionamento, visão |
 | **Paulo** (sócio) | Dir. Operações & Tecnologia | decisão de produção, máquinas, investimento |
 | **Deivson** | Coordenador de Produção | execução na fábrica, avaliação da equipe (90 dias) |
+| **Deive** (skill `deive-gestao-producao`) | Apoio de gestão de produção | programação do dia e da semana, decisão tática de fábrica, fluxo e POP de produção, formação do Deivson como gestor |
 | **Assistente Operacional** (Karla) | Pivô administrativo/operacional | execução administrativa rotineira do dia a dia |
 | **Alice** (skill `alice-assistente-operacional`) | Suporte da Karla no dia a dia | é execução do cargo dela: atender, cotar, comprar, agendar, cobrar entrega, campanha, ficha ou planilha de rotina |
 | **Lucas** (skill `valvic-academy`) | Conteúdo didático e normativo | é aula, apostila, POP, política interna, trilha de formação, integração ou padronização de processo |

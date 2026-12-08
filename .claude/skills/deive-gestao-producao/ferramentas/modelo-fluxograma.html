@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Fluxo de processo — Valvic Marcenaria</title>
+<!--
+  MODELO EM BRANCO — fluxograma, raia de responsabilidade e organograma (A4 retrato).
+  Edite SOMENTE os arrays no fim do arquivo.
+
+  Escolha o formato pela pergunta:
+    "o que vem depois do quê"  → FLUXO (caixa = passo, losango = decisão)
+    "de quem é isso"           → RAIAS (uma faixa por pessoa ou área)
+    "quem reporta a quem"      → ORG
+
+  Regra: todo caminho termina em algum lugar. Ponta solta esconde o passo que ninguém faz.
+  Entre [colchetes], o artefato que o passo produz — passo sem artefato costuma não acontecer.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0E2038;--navy2:#16314F;--gold:#C2A05A;--goldsoft:#d8bd80;
+      --goldbg:#F6EDD6;--ink:#1b2733;--muted:#6c7785;--line:#e3e7ec;--pale:#f5f7f9;
+      --red:#B0413F;--ok:#2F6B4F}
+*{margin:0;padding:0;box-sizing:border-box}
+@page{size:A4 portrait;margin:0}
+body{font-family:'Inter',sans-serif;color:var(--ink);background:#8a8a8a}
+.sheet{width:210mm;height:297mm;background:#fff;overflow:hidden;page-break-after:always;
+       display:flex;flex-direction:column}
+.sheet:last-child{page-break-after:auto}
+@media print{body{background:#fff}.sheet{margin:0;box-shadow:none}}
+@media screen{.sheet{margin:10mm auto;box-shadow:0 3px 22px rgba(0,0,0,.35)}}
+.rh{background:var(--navy);color:#fff;padding:7mm 12mm 6mm;display:flex;
+    align-items:flex-end;justify-content:space-between}
+.rh .kx{font-size:7.4pt;letter-spacing:.24em;text-transform:uppercase;color:var(--goldsoft);font-weight:700}
+.rh .tt{font-family:'Cormorant Garamond',serif;font-size:24pt;font-weight:600;line-height:1.04;margin-top:1.4mm}
+.rh .r{text-align:right;font-size:7.6pt;color:#9FB0C4;line-height:1.5}
+.rh .r b{color:#fff;font-weight:700;font-size:9pt}
+.gold-rule{height:1.6mm;background:linear-gradient(90deg,var(--gold),var(--goldsoft))}
+.body{flex:1;padding:7mm 12mm 4mm;display:flex;flex-direction:column;min-height:0}
+.rf{background:var(--goldbg);padding:3mm 12mm;font-size:7.6pt;color:#7A5B17;
+    display:flex;justify-content:space-between;font-weight:500}
+.sec{font-family:'Cormorant Garamond',serif;font-size:14pt;font-weight:600;color:var(--navy);
+     display:flex;align-items:center;gap:3mm;margin:0 0 4mm}
+.sec .bar{width:7mm;height:1.2mm;background:var(--gold)}
+/* ---- fluxo vertical ---- */
+.passo{border:.35mm solid var(--navy2);border-radius:1.4mm;padding:3mm 4mm;background:#fff;
+       position:relative}
+.passo .n{position:absolute;left:-3.5mm;top:3mm;width:7mm;height:7mm;border-radius:50%;
+          background:var(--navy);color:#fff;display:flex;align-items:center;
+          justify-content:center;font-size:8pt;font-weight:800}
+.passo .t{font-size:10pt;font-weight:700;color:var(--navy);padding-left:5mm}
+.passo .q{font-size:8.2pt;color:var(--muted);margin-top:1.2mm;padding-left:5mm;line-height:1.4}
+.passo .a{display:inline-block;font-size:7pt;font-weight:800;letter-spacing:.06em;
+          background:var(--goldbg);color:#7A5B17;padding:.6mm 1.8mm;border-radius:.8mm;margin-top:1.6mm}
+.passo.dec{border-style:dashed;border-color:var(--gold);background:#fffdf7}
+.passo.dec .t{color:#7A5B17}
+.passo.fim{background:var(--navy);border-color:var(--navy)}
+.passo.fim .t,.passo.fim .q{color:#fff}
+.seta{height:6mm;display:flex;align-items:center;justify-content:center;color:var(--gold);
+      font-size:12pt;font-weight:800}
+.fluxo{margin-left:4mm}
+/* ---- raias ---- */
+.raia{display:flex;border:.3mm solid var(--line);border-bottom:0}
+.raia:last-child{border-bottom:.3mm solid var(--line)}
+.raia .quem{width:34mm;flex-shrink:0;background:var(--navy2);color:#fff;padding:3mm;
+            font-size:9pt;font-weight:700;display:flex;align-items:center}
+.raia .cels{flex:1;display:flex;gap:2mm;padding:2.4mm;min-height:16mm}
+.raia .cel{flex:1;border:.3mm solid var(--line);border-radius:1mm;padding:2mm;
+           font-size:8pt;line-height:1.3;background:var(--pale)}
+.raia .cel.vz{background:#fff;border-style:dashed}
+/* ---- organograma ---- */
+.org{display:flex;flex-direction:column;align-items:center;gap:0}
+.org .nivel{display:flex;gap:4mm;justify-content:center;flex-wrap:wrap}
+.org .no{border:.35mm solid var(--navy2);border-radius:1.4mm;overflow:hidden;min-width:44mm}
+.org .no .h{background:var(--navy);color:#fff;padding:2mm 3mm;font-size:10pt;font-weight:700}
+.org .no .c{padding:2mm 3mm;font-size:7.8pt;color:var(--muted);line-height:1.35;background:#fff}
+.org .lig{width:.4mm;height:6mm;background:var(--gold)}
+.nota{border:.3mm solid var(--line);border-left:1.3mm solid var(--gold);border-radius:1mm;
+      padding:2.4mm 3mm;background:#fffdf7;margin-top:auto;font-size:8pt;line-height:1.4}
+.nota b{color:var(--navy)}
+</style></head><body><div id="app"></div><script>
+/* ═══ HELPERS — não mexer ═══ */
+const topo = (kx, tt, meta) => '<div class="rh"><div><div class="kx">' + kx + '</div>' +
+  '<div class="tt">' + tt + '</div></div><div class="r"><b>VALVIC MARCENARIA</b><br>' +
+  'Vargas Decor Ltda<br>' + meta + '</div></div><div class="gold-rule"></div>';
+const rod = a => '<div class="rf"><span>' + a + '</span>' +
+  '<span>Uso interno · Valvic Marcenaria — Vargas Decor Ltda</span></div>';
+
+let NP = 0;
+const passo = (t, q, artefato, tipo) => { NP++;
+  return '<div class="passo' + (tipo ? ' ' + tipo : '') + '"><div class="n">' + NP +
+    '</div><div class="t">' + t + '</div>' + (q ? '<div class="q">' + q + '</div>' : '') +
+    (artefato ? '<div class="a" style="margin-left:5mm">' + artefato + '</div>' : '') + '</div>'; };
+const seta = () => '<div class="seta">▼</div>';
+const raia = (quem, cels) => '<div class="raia"><div class="quem">' + quem + '</div>' +
+  '<div class="cels">' + cels.map(c => '<div class="cel' + (c ? '' : ' vz') + '">' +
+  (c || '') + '</div>').join('') + '</div></div>';
+const no = (nome, desc) => '<div class="no"><div class="h">' + nome + '</div>' +
+  '<div class="c">' + desc + '</div></div>';
+
+/* ═══ DADOS — edite daqui para baixo ═══ */
+
+const FLUXO = [
+  passo('Primeiro passo', 'Quem faz e o que acontece.', '[artefato que sai]'),
+  passo('Decisão', 'Está conforme?', '', 'dec'),
+  passo('Passo seguinte', 'O que acontece quando passa.', '[checklist]'),
+  passo('Fim', 'Onde o fluxo termina.', '', 'fim'),
+].join(seta());
+
+const RAIAS = [
+  raia('Produção',      ['Passo A', '', 'Passo C']),
+  raia('Administrativo',['', 'Passo B', '']),
+].join('');
+
+const ORG =
+  '<div class="nivel">' + no('Nome', 'Cargo') + '</div><div class="lig"></div>' +
+  '<div class="nivel">' + no('Nome', 'Cargo') + no('Nome', 'Cargo') + '</div>';
+
+document.getElementById('app').innerHTML =
+  '<section class="sheet">' + topo('Processo', 'Título do fluxo', 'Folha 1 · fluxo') +
+    '<div class="body"><div class="sec"><span class="bar"></span>O que vem depois do quê</div>' +
+    '<div class="fluxo">' + FLUXO + '</div>' +
+    '<div class="nota"><b>Entre colchetes</b>, o artefato que o passo produz — ficha, ' +
+    'checklist, pedido, peça. Passo sem artefato geralmente é passo que não acontece. ' +
+    '<b>Todo caminho termina em algum lugar:</b> ponta solta esconde exatamente o passo ' +
+    'que ninguém faz.</div></div>' + rod('Fluxo de processo') + '</section>' +
+
+  '<section class="sheet">' + topo('Processo', 'De quem é cada passo', 'Folha 2 · raias') +
+    '<div class="body"><div class="sec"><span class="bar"></span>Raia de responsabilidade</div>' +
+    RAIAS +
+    '<div class="sec" style="margin-top:8mm"><span class="bar"></span>Organograma</div>' +
+    '<div class="org">' + ORG + '</div>' +
+    '<div class="nota">Uma faixa por pessoa ou por área; o passo fica na faixa de quem ' +
+    '<b>executa</b>, não de quem pede. É o formato que resolve discussão de fronteira.</div>' +
+    '</div>' + rod('Raias e organograma') + '</section>';
+</script></body></html>

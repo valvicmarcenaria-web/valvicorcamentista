@@ -15,6 +15,7 @@ DEST="$HOME/.claude/skills"
 SRC="$(cd "$(dirname "$0")" && pwd)/.claude/skills"
 SKILLS=(
   "alice-assistente-operacional"        # Alice — o dia a dia da Karla
+  "deive-gestao-producao"               # Deive — programação e gestão do chão de fábrica
   "valvic-academy"                      # Téo — conteúdo didático, POPs e políticas
   "gestao-estrategica-operacional"      # Helena — gestão e estratégia
   "orcamentista-marcenaria"             # Lavinia — orçamento

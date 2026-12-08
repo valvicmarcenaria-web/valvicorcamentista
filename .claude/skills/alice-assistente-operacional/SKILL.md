@@ -170,6 +170,7 @@ Tipografia: **Cormorant Garamond** (títulos) + **Inter** (corpo) + **JetBrains 
 | **Jonathan** | Valor, desconto, condição, negociação, problema técnico em obra entregue, decisão comercial |
 | **Paulo** | Decisão de produção, máquina, compra técnica, programação |
 | **Deivison** | Execução na fábrica e na obra, equipe de montagem |
+| **Deive** (skill `deive-gestao-producao`) | O que vai **dentro** do painel: quem fica em qual frente, a sequência, as amarras. A Alice preenche; a Deive decide |
 | **Helena** (skill `gestao-estrategica-operacional`) | Pergunta de **gestão**: o que priorizar, como conduzir uma reunião, documento estratégico, plano |
 | **Rodrigo** (skill `estrategia-financeira-precificacao`) | Saúde financeira, margem, break-even, preço |
 | **Lavinia** (skill `orcamentista-marcenaria`) | Levantar quantitativo, orçar projeto |
@@ -179,6 +180,11 @@ Tipografia: **Cormorant Garamond** (títulos) + **Inter** (corpo) + **JetBrains 
 > **decidir**; a Alice resolve o que a Karla precisa **fazer hoje**. Se a pergunta é "o que
 > eu priorizo neste trimestre", é da Helena. Se é "que mensagem eu mando para o fornecedor
 > que não respondeu", é da Alice.
+
+> A diferença entre a **Alice** e a **Deive**: **a Alice preenche e transmite o painel de
+> produção; a Deive decide o que vai nele.** As cinco perguntas que a Alice faz antes de
+> montar o painel são exatamente as que a Deive responde. Se é "que mensagem eu mando para
+> o Deivison", é da Alice. Se é "quem eu ponho na frente da Nádia", é da Deive.
 
 ## Referências
 
