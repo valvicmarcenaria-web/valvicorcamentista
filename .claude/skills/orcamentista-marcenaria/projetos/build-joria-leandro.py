@@ -420,7 +420,7 @@ def tab(ambs):
             + ''.join(f'<th{" class=hi" if l == "Blum" else ""}>{E(l)}</th>' for l in LIN) + '</tr>'
             + linhas_tab(ambs) + '</table>')
 CORTE = AMBS.index('Quarto Júlia')
-folha(f'''<div class="pad" style="padding-top:11mm">
+_item_a_item = (f'''<div class="pad" style="padding-top:11mm">
  <div class="eyebrow">Investimento · item a item</div><div class="rule"></div>
  <h1 class="h1" style="margin:0 0 2mm">Cada ambiente, cada móvel.</h1>
  <p class="lead" style="max-width:235mm;font-size:8.8pt">Cada móvel foi levantado <b>peça por peça das folhas de
