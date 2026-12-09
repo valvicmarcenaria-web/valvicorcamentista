@@ -167,8 +167,13 @@ comportam quinze folhas.
 
 | folha | conteúdo |
 |---|---|
-| **01** | faixa escura de identificação · o **render aprovado** em coluna · o que o quarto pede · os quatro itens, com o que cada um leva e o seu valor |
-| **02** | o investimento · materiais e ferragem · prazo, pagamento, garantia e validade · o que não está incluso · a tira dos três detalhes renderizados · assinatura |
+| **01** | faixa escura de identificação · o **render aprovado** em coluna · o que o quarto pede · os quatro itens, com o que cada um leva |
+| **02** | o escopo em lista · **o investimento total** · materiais e ferragem · prazo, pagamento, garantia e validade · o que não está incluso · a tira dos três detalhes renderizados · assinatura |
+
+⭐ **[Jonathan 09/12] Sem valor por item — só o total.** O preço aparece uma
+vez só, em serifa grande na folha 02, depois de o cliente ter lido o escopo
+inteiro. Preço aberto item a item convida a cortar item a item; o total fechado
+mantém a conversa no conjunto.
 
 ⭐ As imagens são **recortes da própria prancha da Coletividade** — o render
 aprovado e as perspectivas do SketchUp. Mesma lógica da Jaqueline: mostrar ao

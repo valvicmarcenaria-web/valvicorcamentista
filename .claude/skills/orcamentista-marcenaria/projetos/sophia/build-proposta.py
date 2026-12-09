@@ -156,7 +156,7 @@ table{border-collapse:collapse;width:100%}
 .corpo .col{padding:10mm 18mm 0 12mm;overflow:hidden}
 
 .itens{margin-top:7mm;border-top:1.5px solid var(--gold)}
-.itens .it{display:grid;grid-template-columns:11mm 1fr 30mm;gap:4mm;
+.itens .it{display:grid;grid-template-columns:11mm 1fr;gap:4mm;
        padding:4.5mm 0;border-bottom:1px solid var(--line);align-items:baseline}
 .itens .it .n{font-family:Georgia,serif;font-size:15px;color:var(--goldlt);line-height:1}
 .itens .it h3{font-size:10.5px;font-weight:700;margin-bottom:3px}
@@ -172,9 +172,14 @@ table{border-collapse:collapse;width:100%}
 .g3 .fora h3{font-size:9.5px;margin-bottom:3px}
 .g3 .fora p{font-size:8.2px;line-height:1.55;margin-bottom:3.5mm}
 .g3 h2{font-family:Georgia,serif;font-weight:400;font-size:22px;line-height:1.2}
-.tbl .tt td{padding-top:9px;font-size:12px;border-top:1.5px solid var(--ink);
-       border-bottom:0}
-.tbl .tt td.r{font-size:13px}
+.escopo{list-style:none;margin-top:6mm;border-top:1.5px solid var(--gold)}
+.escopo li{position:relative;padding:5.5px 0 5.5px 13px;font-size:10px;
+       color:var(--ink);border-bottom:1px solid var(--line)}
+.escopo li::before{content:"";position:absolute;left:0;top:12px;width:4px;height:4px;
+       background:var(--goldlt)}
+.total{border-top:1px solid var(--ink);margin-top:7mm;padding-top:6mm}
+.total .tot{font-family:Georgia,serif;font-size:34px;color:var(--ink);margin-top:4px}
+.total p{font-size:8.6px;margin-top:5px}
 .cond .b .rot{font-size:7px;letter-spacing:.22em;color:var(--gold);font-weight:700;
        text-transform:uppercase}
 .strip{position:absolute;left:0;right:0;bottom:16mm;height:28mm;display:block}
@@ -184,13 +189,14 @@ table{border-collapse:collapse;width:100%}
 .sign div{border-top:1px solid var(--ink);padding-top:3mm;font-size:9px}
 """
 
+# ⭐ [Jonathan 09/12] "tire os valores de cada item, deixe apenas o valor
+#   total". O preço aparece UMA vez, grande, na folha 2 — e o cliente lê o
+#   escopo inteiro antes de chegar nele.
 linhas = ''.join(
-    '<div class="it"><div class="n">%02d</div><div class="tx"><h3>%s</h3><p>%s</p></div>'
-    '<div class="vl">%s</div></div>' % (i, n, d, brl(v))
-    for i, (n, v, d) in enumerate(ITENS, 1))
+    '<div class="it"><div class="n">%02d</div><div class="tx"><h3>%s</h3><p>%s</p></div></div>'
+    % (i, n, d) for i, (n, _, d) in enumerate(ITENS, 1))
 
-tabela = ''.join('<tr><td>%s</td><td class="r">%s</td></tr>' % (n, brl(v))
-                 for n, v, _ in ITENS)
+escopo = ''.join('<li>%s</li>' % n for n, _, _ in ITENS)
 
 P1 = """<div class="page">
  <div class="topo">
@@ -224,11 +230,12 @@ P2 = """<div class="page">
   <div class="g3" style="margin-top:6mm">
    <div>
     <h2>Quatro peças,<br>um só contrato.</h2>
-    <table class="tbl" style="margin-top:6mm">
-     <tr><th>ITEM</th><th class="r">INVESTIMENTO</th></tr>
-     %s
-     <tr class="tt"><td><b>TOTAL</b></td><td class="r">%s</td></tr>
-    </table>
+    <ul class="escopo">%s</ul>
+    <div class="total">
+     <div class="eyebrow" style="color:#8E8A82">INVESTIMENTO TOTAL</div>
+     <div class="tot">%s</div>
+     <p>Os quatro itens acima, num só contrato e com uma só data.</p>
+    </div>
     <div class="note" style="margin-top:6mm">
      <h4>O QUE ESTÁ INCLUSO</h4>
      <p>Projeto executivo de marcenaria, medição no local, material, usinagem,
@@ -292,7 +299,7 @@ P2 = """<div class="page">
    <div>Valvic Marcenaria · Vargas Decor LTDA</div></div>
  </div>
  <div class="foot"><span>%s</span><span>02 / 02</span></div>
-</div>""" % (tabela, brl(TOT), PRAZO, brl(ENTRADA), '5 parcelas', brl2(PARCELA),
+</div>""" % (escopo, brl(TOT), PRAZO, brl(ENTRADA), '5 parcelas', brl2(PARCELA),
              '<div style="background-image:url(\'%s\')"></div>' % b64('detalhes'),
              CLIENTE, RODAPE)
 
