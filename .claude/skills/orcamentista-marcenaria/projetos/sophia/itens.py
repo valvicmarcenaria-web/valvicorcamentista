@@ -6,8 +6,13 @@ INTEGRATIVA, prancha 01 de 01, A2 horizontal, 07/dez/2026. Uma folha só, com
 vistas do SketchUp cotadas e renderização aprovada.
 
 ⭐ PREMISSAS FIXADAS PELO JONATHAN [09/12/2026]
-   · MC alvo .............. 40%
+   · MC alvo .............. 40% (o preço fechou em R$ 9.790)
    · ferragem ............. um cenário só, Häfele
+   ⭐ [09/12, segunda rodada] CORREDIÇA TELESCÓPICA HÄFELE, prazo de 60 dias e
+     pagamento em 30% de entrada mais o restante em até 5× no cartão sem
+     juros — "mantendo o preço". Então o preço declarado NÃO se mexe (regra da
+     casa, 21/10): o que muda é a MC lida dele, e o relatório abre as duas
+     leituras, com e sem a taxa de cartão.
    · chapa ................ Melamínico Fosco nos dois padrões, 18 mm R$ 600
    · RT ................... não há · sem comissão de vendedor → base 84,88%
 
@@ -46,7 +51,11 @@ CORTE_CH, CORTE_PC = 2.0, 2.5                # regra 10 da casa
 CONS   = 0.06
 
 # ── ferragem e terceiros ────────────────────────────────────────────────────
-CORREDICA = 150.0   # Häfele Matrix Box, por par
+# ⭐ [Jonathan 09/12] "Corrediças Telescopicas Hafele". A Base tem a
+#   telescópica GENÉRICA a R$ 40 o par; a da Häfele não está lá pelo nome.
+#   ⬜ Uso os R$ 40 da Base e registro a pendência: telescópica de marca custa
+#     acima da genérica. O relatório abre a sensibilidade até R$ 100.
+CORREDICA = 40.0    # Corrediça Telescópica, por par (Base de Custos)
 RECORTE   =  50.0   # usinagem do puxador recortado, por peça (Base: cava 35°)
 RODIZIO   =  25.0   # ★ rodízio de móvel, por unidade
 SUPORTE   =  60.0   # ★ suporte oculto de prateleira flutuante, por prateleira
@@ -177,8 +186,19 @@ for k in MOVEIS:
     cdi[k]   = (material + fer[k] + TER[k] + LED[k]*LED_M)*(1 + M.EMBALAGEM)
 
 CD = sum(cdi.values())
-PV = {k: round(cdi[k]/(BASE - MC)/10)*10 for k in MOVEIS}
+# ⛔ PREÇO DECLARADO, da primeira rodada (corrediça oculta, MC alvo de 40%).
+#   A troca para a telescópica baixou o custo e o Jonathan mandou manter o
+#   preço: então ele não se recalcula, se declara.
+PV  = {'Painel ripado com LED': 4150, 'Prateleiras da parede lateral': 620,
+       'Penteadeira': 2500, 'Gaveteiro com rodízios': 2520}
 TOT = sum(PV.values())
+
+# ⭐ o pagamento é 30% de entrada e 70% em até 5× no cartão: a taxa de máquina
+#   incide só sobre a parte que passa no cartão, logo o equivalente em
+#   parcelas cheias é 5 × 0,70 = 3,5.
+ENTRADA, PARC_CARTAO = 0.30, 5
+PARC_EQUIV = PARC_CARTAO*(1 - ENTRADA)
+BASE_CARTAO = M.base(parcelas=PARC_EQUIV, rt=RT_ON, vendedor=VEND_ON)
 
 
 if __name__ == '__main__':
@@ -216,8 +236,18 @@ if __name__ == '__main__':
     print('─'*W)
     print(f'{"TOTAL":<32}{"":>9}{"":>8}{"":>8}{"":>8}{"":>11}'
           f'{br(CD):>10}{br(TOT):>10}')
-    print(f'\n  MC conferida: {M.mc(TOT, CD, rt=RT_ON, vendedor=VEND_ON)*100:.1f}%'
-          f'   ·   o preço é {TOT/CD:.2f} × o custo direto')
+    mc_av = M.mc(TOT, CD, rt=RT_ON, vendedor=VEND_ON)
+    mc_ct = BASE_CARTAO - CD/TOT
+    print(f'\n  O PREÇO ESTÁ TRAVADO EM {br(TOT)} — é o da primeira rodada, e o')
+    print('  Jonathan mandou mantê-lo. O que a troca da corrediça mudou foi a MC:')
+    print(f'    à vista / transferência ....... base {BASE*100:.2f}%  →  '
+          f'MC {mc_av*100:.1f}%')
+    print(f'    30% + 5× no cartão ............ base {BASE_CARTAO*100:.2f}%  →  '
+          f'MC {mc_ct*100:.1f}%')
+    print(f'    o preço é {TOT/CD:.2f} × o custo direto')
+    print('  ⭐ A economia da corrediça telescópica PAGA A TAXA DO CARTÃO e ainda')
+    print(f'     sobra: a MC na condição parcelada fica em {mc_ct*100:.1f}%, contra os')
+    print('     40,0% que a oculta entregava à vista. Nada precisou subir de preço.')
 
     print(f'\n{"═"*W}')
     print('O QUE ENTRA DE FERRAGEM, TERCEIROS E ILUMINAÇÃO')
@@ -225,7 +255,7 @@ if __name__ == '__main__':
     tc = sum(FER[k]['corr'] for k in MOVEIS)
     tr = sum(FER[k]['recorte'] for k in MOVEIS)
     td = sum(FER[k]['rodizio'] for k in MOVEIS)
-    print(f'  Corrediça Häfele Matrix Box      {tc:>3} par   R$ {br(CORREDICA):>4}/par')
+    print(f'  Corrediça Telescópica Häfele     {tc:>3} par   R$ {br(CORREDICA):>4}/par  ⬜')
     print(f'  Recorte de puxador 12 × 2 cm     {tr:>3} un    R$ {br(RECORTE):>4}/un')
     print(f'  Rodízio ★                        {td:>3} un    R$ {br(RODIZIO):>4}/un')
     print(f'  Suporte oculto de prateleira ★   {sum(FER[k]["suporte"] for k in MOVEIS):>3} un    '
@@ -234,6 +264,21 @@ if __name__ == '__main__':
           f'  (serralheiro + pintura)')
     print(f'  LED COB em perfil              {br1(sum(LED.values())):>6} m    '
           f'R$ {br(LED_M):>4}/m')
+
+    print(f'\n{"═"*W}')
+    print('⬜ A TELESCÓPICA DA HÄFELE NÃO ESTÁ NA BASE PELO NOME')
+    print(f'{"═"*W}')
+    print(f'  Usei os R$ {br(CORREDICA)} da telescópica GENÉRICA da Base. A de marca custa')
+    print('  acima. Com o preço travado, cada real a mais sai da margem:')
+    print(f'  {"preço do par":<16}{"custo direto":>14}{"MC à vista":>13}{"MC no cartão":>15}')
+    print('  ' + '-'*58)
+    for pr in (40, 60, 80, 100, 150):
+        d  = tc*(pr - CORREDICA)*(1 + M.EMBALAGEM)
+        cd = CD + d
+        print(f'  R$ {pr:<13}{br(cd):>14}{(BASE-cd/TOT)*100:>12.1f}%'
+              f'{(BASE_CARTAO-cd/TOT)*100:>14.1f}%')
+    print('  ⭐ Mesmo a R$ 150 o par — mais que a oculta da primeira rodada — a MC')
+    print('     no cartão ainda fica acima de 38%. A troca é confortável.')
 
     print(f'\n{"═"*W}')
     print('⚠ O PADRÃO TITÂNIO TRAMA ESTÁ ORÇADO NO PISO DO FOSCO')

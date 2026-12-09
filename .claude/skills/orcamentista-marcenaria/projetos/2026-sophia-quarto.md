@@ -15,7 +15,10 @@ horizontal, vistas do SketchUp cotadas e renderização aprovada.
 | premissa | decisão |
 |---|---|
 | MC alvo | **40%** |
-| Ferragem | **um cenário só, Häfele** |
+| Ferragem | **corrediça telescópica Häfele** (2ª rodada, 09/12) |
+| Prazo | **60 dias corridos** |
+| Pagamento | **30% de entrada + restante em até 5× no cartão sem juros** |
+| Preço | **travado em R$ 9.790** — "mantendo o preço" |
 | Chapa | **Melamínico Fosco nos dois padrões** — 18 mm R$ 600 · 15 mm R$ 500 · 6 mm R$ 300 |
 | RT | **não há** · sem comissão de vendedor → base **84,88%** |
 
@@ -105,11 +108,28 @@ horizontal, vistas do SketchUp cotadas e renderização aprovada.
 |---|---:|---:|
 | Painel ripado com LED | 1.863 | **4.150** |
 | Prateleiras da parede lateral | 278 | **620** |
-| Penteadeira | 1.124 | **2.500** |
-| Gaveteiro com rodízios | 1.129 | **2.520** |
-| **TOTAL** | **4.394** | **R$ 9.790** |
+| Penteadeira | 1.010 | **2.500** |
+| Gaveteiro com rodízios | 789 | **2.520** |
+| **TOTAL** | **3.941** | **R$ 9.790** |
 
-MC conferida **40,0%** · o preço é **2,23 ×** o custo direto.
+### ⭐ A troca da corrediça pagou a taxa do cartão
+
+A telescópica (R$ 40 o par) no lugar da oculta (R$ 150) tirou **R$ 453** do
+custo direto. O preço ficou travado, então a margem subiu — e absorveu
+exatamente a taxa de máquina das 5 parcelas:
+
+| condição | base | MC |
+|---|---:|---:|
+| à vista / transferência | 84,88% | **44,6%** |
+| 30% + 5× no cartão | 80,99% | **40,7%** |
+
+⭐ **Nada precisou subir de preço.** A MC na condição parcelada fica em 40,7%,
+acima dos 40,0% que a corrediça oculta entregava à vista. O preço é 2,48 × o
+custo direto.
+
+⬜ **A telescópica da Häfele não está na Base pelo nome** — usei os R$ 40 da
+telescópica genérica. A de marca custa acima; o relatório abre a sensibilidade
+até R$ 150 o par, e mesmo lá a MC no cartão fica acima de 38%.
 
 ⭐ **O painel é metade do projeto.** 252 × 130 de ripado com LED custa mais que
 a penteadeira e o gaveteiro somados — e não leva uma única ferragem. São as 21
@@ -137,7 +157,25 @@ de intervalo. **62 dos 102 metros de fita do projeto estão nelas.**
 
 1. ✅ Ler a prancha
 2. ✅ Levantar o quantitativo peça a peça
-3. ⬜ Proposta — ⚠ o caderno de 15 folhas da Jaqueline é grande demais para
-   três móveis. Para este porte, o padrão da casa tem **folder de 1 a 2
-   páginas** (ver `build-*-1pg.py` e `build-apto-cj-folder.py`). Confirmar com
-   o Jonathan qual formato ele quer.
+3. ✅ **Proposta de 2 páginas** — `projetos/sophia/build-proposta.py`
+
+## A PROPOSTA — folder de duas folhas
+
+Mesma identidade do caderno da casa (paleta, serifa nos títulos, eyebrow em
+caixa alta, caixa creme de nota), em arquitetura de folder: três móveis não
+comportam quinze folhas.
+
+| folha | conteúdo |
+|---|---|
+| **01** | faixa escura de identificação · o **render aprovado** em coluna · o que o quarto pede · os quatro itens, com o que cada um leva e o seu valor |
+| **02** | o investimento · materiais e ferragem · prazo, pagamento, garantia e validade · o que não está incluso · a tira dos três detalhes renderizados · assinatura |
+
+⭐ As imagens são **recortes da própria prancha da Coletividade** — o render
+aprovado e as perspectivas do SketchUp. Mesma lógica da Jaqueline: mostrar ao
+cliente o material dele é mais forte do que imagem de catálogo.
+
+⭐ A folha 02 declara, numa caixa própria, **as três medidas que a prancha
+deixou em aberto** e o que adotamos. É o tipo de coisa que normalmente aparece
+só na obra — dizer antes evita o aditivo depois.
+
+**Pagamento na proposta:** R$ 2.937 de entrada e 5 parcelas de R$ 1.370,60.

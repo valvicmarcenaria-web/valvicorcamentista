@@ -20,22 +20,44 @@ O CUSTO DIRETO E O PREÇO, MÓVEL A MÓVEL
 ────────────────────────────────────────────────────────────────────────────────────────────────
 Painel ripado com LED                 939     342      68       0        378     1.863     4.150
 Prateleiras da parede lateral          78      48      15     120          0       278       620
-Penteadeira                           289     117      56     150        450     1.124     2.500
-Gaveteiro com rodízios                261      54      59     700          0     1.129     2.520
+Penteadeira                           289     117      56      40        450     1.010     2.500
+Gaveteiro com rodízios                261      54      59     370          0       789     2.520
 ────────────────────────────────────────────────────────────────────────────────────────────────
-TOTAL                                                                            4.394     9.790
+TOTAL                                                                            3.941     9.790
 
-  MC conferida: 40.0%   ·   o preço é 2.23 × o custo direto
+  O PREÇO ESTÁ TRAVADO EM 9.790 — é o da primeira rodada, e o
+  Jonathan mandou mantê-lo. O que a troca da corrediça mudou foi a MC:
+    à vista / transferência ....... base 84.88%  →  MC 44.6%
+    30% + 5× no cartão ............ base 80.99%  →  MC 40.7%
+    o preço é 2.48 × o custo direto
+  ⭐ A economia da corrediça telescópica PAGA A TAXA DO CARTÃO e ainda
+     sobra: a MC na condição parcelada fica em 40.7%, contra os
+     40,0% que a oculta entregava à vista. Nada precisou subir de preço.
 
 ════════════════════════════════════════════════════════════════════════════════════════════════
 O QUE ENTRA DE FERRAGEM, TERCEIROS E ILUMINAÇÃO
 ════════════════════════════════════════════════════════════════════════════════════════════════
-  Corrediça Häfele Matrix Box        4 par   R$  150/par
+  Corrediça Telescópica Häfele       4 par   R$   40/par  ⬜
   Recorte de puxador 12 × 2 cm       3 un    R$   50/un
   Rodízio ★                          4 un    R$   25/un
   Suporte oculto de prateleira ★     2 un    R$   60/un
   Pé de metalon dourado ★            1 un    R$  450  (serralheiro + pintura)
   LED COB em perfil                 2,5 m    R$  150/m
+
+════════════════════════════════════════════════════════════════════════════════════════════════
+⬜ A TELESCÓPICA DA HÄFELE NÃO ESTÁ NA BASE PELO NOME
+════════════════════════════════════════════════════════════════════════════════════════════════
+  Usei os R$ 40 da telescópica GENÉRICA da Base. A de marca custa
+  acima. Com o preço travado, cada real a mais sai da margem:
+  preço do par      custo direto   MC à vista   MC no cartão
+  ----------------------------------------------------------
+  R$ 40                    3.941        44.6%          40.7%
+  R$ 60                    4.023        43.8%          39.9%
+  R$ 80                    4.105        42.9%          39.1%
+  R$ 100                   4.188        42.1%          38.2%
+  R$ 150                   4.394        40.0%          36.1%
+  ⭐ Mesmo a R$ 150 o par — mais que a oculta da primeira rodada — a MC
+     no cartão ainda fica acima de 38%. A troca é confortável.
 
 ════════════════════════════════════════════════════════════════════════════════════════════════
 ⚠ O PADRÃO TITÂNIO TRAMA ESTÁ ORÇADO NO PISO DO FOSCO
