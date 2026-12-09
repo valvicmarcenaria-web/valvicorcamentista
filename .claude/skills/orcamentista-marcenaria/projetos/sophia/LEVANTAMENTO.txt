@@ -1,0 +1,65 @@
+════════════════════════════════════════════════════════════════════════════════════════════════
+SOPHIA · QUARTO — LEVANTAMENTO PEÇA A PEÇA
+COLETIVIDADE / ARQUITETURA INTEGRATIVA · prancha 01 de 01 · 07/dez/2026
+MDF Melamínico Fosco · base 84.88% (sem RT, sem vendedor) · MC alvo 40%
+════════════════════════════════════════════════════════════════════════════════════════════════
+
+CHAPA          área líquida   chapas   R$/chapa      custo
+────────────────────────────────────────────────────────────────────────────────────────────────
+  6 mm                1,5 m²     0.36        300        108
+ 15 mm                6,5 m²     1.60        500        802
+ 18 mm                4,5 m²     1.10        600        657
+────────────────────────────────────────────────────────────────────────────────────────────────
+TOTAL                12,4 m²     3.06                 1.567
+  77 peças cortadas · 102,3 m de fita de borda · 21 ripas de 11 cm
+
+════════════════════════════════════════════════════════════════════════════════════════════════
+O CUSTO DIRETO E O PREÇO, MÓVEL A MÓVEL
+════════════════════════════════════════════════════════════════════════════════════════════════
+                                    chapa    fita   corte   ferr.  terc.+LED     custo     preço
+────────────────────────────────────────────────────────────────────────────────────────────────
+Painel ripado com LED                 939     342      68       0        378     1.863     4.150
+Prateleiras da parede lateral          78      48      15     120          0       278       620
+Penteadeira                           289     117      56     150        450     1.124     2.500
+Gaveteiro com rodízios                261      54      59     700          0     1.129     2.520
+────────────────────────────────────────────────────────────────────────────────────────────────
+TOTAL                                                                            4.394     9.790
+
+  MC conferida: 40.0%   ·   o preço é 2.23 × o custo direto
+
+════════════════════════════════════════════════════════════════════════════════════════════════
+O QUE ENTRA DE FERRAGEM, TERCEIROS E ILUMINAÇÃO
+════════════════════════════════════════════════════════════════════════════════════════════════
+  Corrediça Häfele Matrix Box        4 par   R$  150/par
+  Recorte de puxador 12 × 2 cm       3 un    R$   50/un
+  Rodízio ★                          4 un    R$   25/un
+  Suporte oculto de prateleira ★     2 un    R$   60/un
+  Pé de metalon dourado ★            1 un    R$  450  (serralheiro + pintura)
+  LED COB em perfil                 2,5 m    R$  150/m
+
+════════════════════════════════════════════════════════════════════════════════════════════════
+⚠ O PADRÃO TITÂNIO TRAMA ESTÁ ORÇADO NO PISO DO FOSCO
+════════════════════════════════════════════════════════════════════════════════════════════════
+  São só as 3 frentes do gaveteiro: 0,3 m² de 18 mm, 0.08 chapa.
+  Cada R$ 100 a mais na chapa de 18 mm da trama custa, no preço final:
+      chapa a R$   700  →  + R$   20 no total (0.2%)
+      chapa a R$   750  →  + R$   30 no total (0.3%)
+      chapa a R$   800  →  + R$   40 no total (0.4%)
+      chapa a R$   900  →  + R$   60 no total (0.6%)
+  ⭐ A exposição é pequena porque a trama cobre pouca área. Mas a Base
+     avisa que trama custa acima do fosco, e este é o QUARTO registro
+     do mesmo ponto (Karylen, Eliuton 2ª fase, Nadia & Maurilio).
+
+════════════════════════════════════════════════════════════════════════════════════════════════
+★ OS PREÇOS E AS COTAS QUE SÃO MEUS, NÃO DA PRANCHA NEM DA BASE
+════════════════════════════════════════════════════════════════════════════════════════════════
+  pé de metalon dourado (serralheiro + pintura) ....... R$ 450
+  rodízio de móvel ................................... R$ 25/un
+  suporte oculto de prateleira flutuante ............. R$ 60/un
+  prateleiras da parede lateral: 60 × 20, duas camadas de 18 mm
+    ⬜ a prancha cota só as ALTURAS entre elas (0,31 e 0,32 m).
+  profundidade do gaveteiro: 45 cm, igual à da penteadeira
+    ⬜ a própria prancha diz "profundidade do gaveteiro e espessura
+       dos componentes a confirmar".
+  ⬜ FRETE NÃO ESTÁ NESTE NÚMERO.
+  ⬜ A largura e a seção do pé de metalon a prancha deixa "a definir".
