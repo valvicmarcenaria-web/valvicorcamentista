@@ -184,3 +184,38 @@ deixou em aberto** e o que adotamos. É o tipo de coisa que normalmente aparece
 só na obra — dizer antes evita o aditivo depois.
 
 **Pagamento na proposta:** R$ 2.937 de entrada e 5 parcelas de R$ 1.370,60.
+
+### 🅰 A versão com âncora — `--ancora 13500`
+
+[Jonathan 09/12] *"faça uma versão com um valor de 13.500 mas fechando no valor
+da proposta apresentando como desconto especial."*
+
+```bash
+python3 build-proposta.py img proposta-sophia-desconto.html --ancora 13500
+```
+
+| | |
+|---|---|
+| investimento do projeto | ~~R$ 13.500~~ |
+| condição especial de fechamento | **R$ 9.790** |
+| desconto | **R$ 3.710 · 27,5%** |
+
+⛔ **O que a casa recebe não muda: R$ 9.790, com a mesma MC** (44,6% à vista,
+40,7% no cartão). A âncora é forma de apresentar, não preço novo.
+
+⭐ **O desconto vai com MOTIVO e PRAZO declarados** — "vale para fechamento
+dentro da validade desta proposta, com a entrada na assinatura". Não é
+enfeite: desconto sem razão desvaloriza o produto e vira expectativa de mais
+desconto na conversa seguinte. Com contrapartida, ele tem onde parar.
+
+⚠ **O R$ 13.500 precisa ser um preço que a casa praticaria de fato.** Preço de
+referência que nunca foi praticado é propaganda enganosa pelo CDC (art. 37),
+e quem responde é a Valvic. Em MC, os R$ 13.500 equivalem a **55,7% à vista** —
+alto para a faixa da casa (ideal 35–40%), mas não impossível num projeto
+pequeno. ⬜ Decisão do Jonathan: se esse for o preço de tabela dele para três
+móveis, está coerente; se for número montado só para o desconto, vale ancorar
+em algo verdadeiro — por exemplo o preço sem a condição parcelada, ou o preço
+com a corrediça oculta da primeira rodada.
+
+**As duas versões convivem.** O build gera a original sem argumento e a
+ancorada com `--ancora`. Os dois PDFs ficam fora do git (`.gitignore`).

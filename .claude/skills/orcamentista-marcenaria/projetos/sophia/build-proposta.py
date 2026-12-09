@@ -24,6 +24,16 @@ import base64, os, sys, importlib.util
 AQUI   = os.path.dirname(os.path.abspath(__file__))
 IMGDIR = sys.argv[1] if len(sys.argv) > 1 else os.path.join(AQUI, 'img')
 SAIDA  = sys.argv[2] if len(sys.argv) > 2 else os.path.join(AQUI, 'proposta-sophia.html')
+# ⭐ [Jonathan 09/12] versão com âncora: "um valor de 13.500 mas fechando no
+#   valor da proposta apresentando como desconto especial".
+#     python3 build-proposta.py img saida.html --ancora 13500
+#   ⛔ O PREÇO QUE A CASA RECEBE NÃO MUDA: continua R$ 9.790, com a mesma MC.
+#     A âncora é só a forma de apresentar. Por isso o desconto vem com MOTIVO
+#     e PRAZO declarados — desconto sem razão desvaloriza o produto e vira
+#     expectativa de mais desconto na conversa seguinte.
+ANCORA = 0
+if '--ancora' in sys.argv:
+    ANCORA = int(sys.argv[sys.argv.index('--ancora') + 1])
 
 spec = importlib.util.spec_from_file_location('itens', os.path.join(AQUI, 'itens.py'))
 orc = importlib.util.module_from_spec(spec); sys.modules['itens'] = orc
@@ -165,7 +175,7 @@ table{border-collapse:collapse;width:100%}
 
 .pad2{position:absolute;left:18mm;right:18mm;top:13mm;bottom:13mm}
 .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10mm;
-     height:122mm;overflow:hidden}
+     height:136mm;overflow:hidden}
 .g3 .cond .b{padding-bottom:3.5mm;margin-bottom:3.5mm}
 .g3 .cond .b .v{font-size:12px;margin:4px 0 3px}
 .g3 .cond .b p{font-size:8.2px;line-height:1.55}
@@ -173,13 +183,24 @@ table{border-collapse:collapse;width:100%}
 .g3 .fora p{font-size:8.2px;line-height:1.55;margin-bottom:3.5mm}
 .g3 h2{font-family:Georgia,serif;font-weight:400;font-size:22px;line-height:1.2}
 .escopo{list-style:none;margin-top:6mm;border-top:1.5px solid var(--gold)}
-.escopo li{position:relative;padding:5.5px 0 5.5px 13px;font-size:10px;
+.escopo li{position:relative;padding:4px 0 4px 13px;font-size:9.6px;
        color:var(--ink);border-bottom:1px solid var(--line)}
-.escopo li::before{content:"";position:absolute;left:0;top:12px;width:4px;height:4px;
+.escopo li::before{content:"";position:absolute;left:0;top:10px;width:4px;height:4px;
        background:var(--goldlt)}
-.total{border-top:1px solid var(--ink);margin-top:7mm;padding-top:6mm}
-.total .tot{font-family:Georgia,serif;font-size:34px;color:var(--ink);margin-top:4px}
+.total{border-top:1px solid var(--ink);margin-top:6mm;padding-top:5mm}
+.total .tot{font-family:Georgia,serif;font-size:32px;color:var(--ink);margin-top:3px}
 .total p{font-size:8.6px;margin-top:5px}
+/* ── versão com âncora ─────────────────────────────────────────────────── */
+.total.ancora{border-top:2px solid var(--gold)}
+.total.ancora .linha{display:flex;justify-content:space-between;align-items:center}
+.total.ancora .de{font-family:Georgia,serif;font-size:19px;color:#A8A49C;
+       text-decoration:line-through;margin-top:2px}
+.total.ancora .selo{background:var(--dark);color:var(--goldlt);font-family:Georgia,serif;
+       font-size:17px;padding:6px 11px;line-height:1}
+.total.ancora .tot{font-size:30px}
+.total.ancora p{font-size:8.2px;line-height:1.5}
+.total.ancora .tot{color:var(--gold)}
+.total.ancora .eco{font-size:9px;font-weight:700;color:var(--ink);margin-top:3px}
 .cond .b .rot{font-size:7px;letter-spacing:.22em;color:var(--gold);font-weight:700;
        text-transform:uppercase}
 .strip{position:absolute;left:0;right:0;bottom:16mm;height:28mm;display:block}
@@ -224,6 +245,28 @@ P1 = """<div class="page">
  <div class="foot"><span>%s</span><span>01 / 02</span></div>
 </div>""" % (CLIENTE, AMBIENTE, ARQ, DATA, b64('quarto'), ARQ, linhas, RODAPE)
 
+if ANCORA:
+    eco = ANCORA - TOT
+    BLOCO_TOTAL = """<div class="total ancora">
+     <div class="linha"><div>
+      <div class="eyebrow" style="color:#8E8A82">INVESTIMENTO DO PROJETO</div>
+      <div class="de">%s</div></div>
+      <div class="selo">−%.0f%%</div>
+     </div>
+     <div class="eyebrow" style="margin-top:4mm">CONDIÇÃO ESPECIAL DE FECHAMENTO</div>
+     <div class="tot">%s</div>
+     <div class="eco">%s de desconto sobre o investimento do projeto</div>
+     <p>Os quatro itens acima, num só contrato e com uma só data. Esta condição
+     vale para <b>fechamento dentro da validade desta proposta</b>, com a entrada
+     na assinatura do contrato.</p>
+    </div>""" % (brl(ANCORA), eco/ANCORA*100, brl(TOT), brl(eco))
+else:
+    BLOCO_TOTAL = """<div class="total">
+     <div class="eyebrow" style="color:#8E8A82">INVESTIMENTO TOTAL</div>
+     <div class="tot">%s</div>
+     <p>Os quatro itens acima, num só contrato e com uma só data.</p>
+    </div>""" % brl(TOT)
+
 P2 = """<div class="page">
  <div class="pad2">
   <div class="eyebrow ln">O INVESTIMENTO</div>
@@ -231,17 +274,13 @@ P2 = """<div class="page">
    <div>
     <h2>Quatro peças,<br>um só contrato.</h2>
     <ul class="escopo">%s</ul>
-    <div class="total">
-     <div class="eyebrow" style="color:#8E8A82">INVESTIMENTO TOTAL</div>
-     <div class="tot">%s</div>
-     <p>Os quatro itens acima, num só contrato e com uma só data.</p>
-    </div>
+    %s
     <div class="note" style="margin-top:6mm">
      <h4>O QUE ESTÁ INCLUSO</h4>
      <p>Projeto executivo de marcenaria, medição no local, material, usinagem,
-     ferragens, o suporte oculto das prateleiras, o pé de metalon dourado, a fita
-     e o perfil de LED, embalagem, transporte, montagem e instalação por equipe
-     própria — num só contrato e com uma só data.</p>
+     ferragens, o suporte oculto das prateleiras, o pé de metalon dourado, a fita e
+     o perfil de LED, embalagem, transporte, montagem e instalação por equipe
+     própria.</p>
     </div>
    </div>
    <div>
@@ -299,7 +338,7 @@ P2 = """<div class="page">
    <div>Valvic Marcenaria · Vargas Decor LTDA</div></div>
  </div>
  <div class="foot"><span>%s</span><span>02 / 02</span></div>
-</div>""" % (escopo, brl(TOT), PRAZO, brl(ENTRADA), '5 parcelas', brl2(PARCELA),
+</div>""" % (escopo, BLOCO_TOTAL, PRAZO, brl(ENTRADA), '5 parcelas', brl2(PARCELA),
              '<div style="background-image:url(\'%s\')"></div>' % b64('detalhes'),
              CLIENTE, RODAPE)
 
@@ -310,3 +349,6 @@ with open(SAIDA, 'w', encoding='utf-8') as f:
     f.write(html)
 print('%s · 2 páginas · %.1f MB' % (SAIDA, len(html)/1e6))
 print('TOTAL %s   ·   entrada %s + 5 × %s' % (brl(TOT), brl(ENTRADA), brl2(PARCELA)))
+if ANCORA:
+    print('ÂNCORA %s  →  desconto de %s (%.1f%%)'
+          % (brl(ANCORA), brl(ANCORA-TOT), (ANCORA-TOT)/ANCORA*100))
