@@ -51,10 +51,25 @@ def item(it):
 
 
 # Ajustes de margem por item (pontos percentuais), quando o Jonathan pedir.
-# ⭐ [Jonathan, 09/12/2026] "vamos abaixar a MC para 35%" — MC única em todas as peças, sem pontos de complexidade.
-MC_FIXA = 0.35
+# ⭐ [Jonathan, 09/12/2026] "vamos abaixar a MC para 35%" → depois "pode reduzir a MC para 30%;
+#   gourmet mantém 35%; escritório itens 33 a 36 mantém 35%". MC única, sem pontos de complexidade.
+MC_FIXA = 0.30
+MC_ITEM = {}          # {nº do item (1..63, ordem do levantamento): MC} — preenchido abaixo
+MC_AMB = {'Área gourmet': 0.35}
 AJUSTE = {}
 ABAIXO_DE = {}
+
+
+MC_ITEM.update({n: 0.35 for n in (33, 34, 35, 36)})
+
+# ⭐ [Jonathan, 03/12/2026, U7T06] linhas de ferragem: Häfele em paridade com a Hettich (corrediça R$ 150 o par,
+#   10 anos); Blum com a corrediça da Base (R$ 300, 30 anos). Dobradiça R$ 50 e pistão iguais nas duas.
+LINHA = {'Häfele': {'Corrediça Hettich': 150}, 'Blum': {'Corrediça Hettich': 300}}
+GARANTIA = {'Häfele': 10, 'Blum': 30}
+
+
+def usar(linha):
+    PRECO.update(LINHA[linha])
 
 
 def chave(nome, d): return next((k for k in d if nome.startswith(k)), None)
@@ -67,9 +82,14 @@ def ambientes():
         its = [(i, item(i)) for i in L.ITENS if i['amb'] == a]
         s = sum(v['tot'] for _i, v in its)
         cd = round(s + FRETE + round((s + FRETE) * EMB, 2), 2)
+        # frete rateado pelo MATERIAL (chapa + fita), que não muda de uma linha de ferragem para outra:
+        # assim a peça sem gaveta tem o mesmo preço na Häfele e na Blum
+        sm = sum(v['mdf'] + v['fita'] for _i, v in its)
         for i, v in its:
-            v['cd'] = round(cd * v['tot'] / s, 2)
-            v['mc'] = MC_FIXA if MC_FIXA is not None else MC_ALVO + PTS[v['dif']] + AJUSTE.get(chave(i['movel'], AJUSTE), 0)
+            v['cd'] = round((v['tot'] + FRETE * (v['mdf'] + v['fita']) / sm) * (1 + EMB), 2)
+            n = L.ITENS.index(i) + 1
+            v['n'] = n
+            v['mc'] = MC_ITEM.get(n, MC_AMB.get(a, MC_FIXA))
             v['preco'] = round(v['cd'] / (BASE - v['mc']), 2); precos[i['movel']] = v
         out[a] = dict(itens=its, cd=cd)
     for i in L.ITENS:
