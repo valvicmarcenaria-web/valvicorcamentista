@@ -21,7 +21,8 @@ PRECO = {'MDF Branco TX 18': 400, 'MDF Branco TX 15': 350, 'MDF Branco TX 6': 25
          'Suporte oculto': 30, 'Kit porta de correr de passagem': 700,
          'Usinagem de friso': 5,                               # ⚠ ESTIMADO · a cotar
          'Caixa de tomadas embutida': 150,                     # ⚠ ESTIMADO · a cotar
-         'Porta tempero / pano de prato': 250}                 # ⚠ ESTIMADO · a cotar
+         'Porta tempero / pano de prato': 250,                 # ⚠ ESTIMADO · a cotar
+         'Recorte em espelho': 30}                             # ⚠ ESTIMADO · a cotar (grupo A)
 FITA_COR, FITA_BR, FILET, CORTE, CONS, EMB, FRETE = 3, 2, 2.5, 2.5, 0.06, 0.03, 350 + 180
 CH, AP, MC_ALVO = 2.75 * 1.85, 0.80, 0.40
 BASE = 1 - (0.09 + 0.02 + 0.005 + 0.005 + 0.025 * 0.91 * 2 + 0.01 * 0.91 * 2 + 0.005 * 0.91)
