@@ -53,17 +53,19 @@ def portas_vidro(it, n, l, a, vidro, perfil, L, A):
 
 
 # ══ QUARTO CECÍLIA ════════════════════════════════════════════════════════════
-it = item('Quarto Cecília', 'Armário em Bege Papiro com 2 portas de correr de vidro incolor e perfil dourado, LED interno', '265 × 245 × 67')
+# ⭐ [Jonathan, 09/12/2026] portas com esquadria de alumínio bronze (não dourado); as portas não cobrem os nichos
+it = item('Quarto Cecília', 'Armário em Bege Papiro com 2 portas de correr de vidro incolor e esquadria de alumínio bronze, LED interno', '265 × 245 × 67')
 roupeiro(it, 265, 245, 67, [107, 107], PA18, PA15, PA6, nicho=33)
 F(it, 'Cabideiro de baixo (módulo esquerdo)', 1, 'Cabideiro')
 P(it, 'Prateleira (módulo direito)', 106.6, 64, 2, PA18, 2 * 1.07)
 F(it, 'Suporte de prateleira (jogo)', 2, 'Suporte de prateleira')
-portas_vidro(it, 2, 131, 242, 'incolor', 'dourado', 265, 245)
+portas_vidro(it, 2, 116, 242, 'incolor', 'bronze', 227, 245)   # vão sem a coluna de nichos (265 − 33 − 5)
 led(it, 2.46)
 
 it = item('Quarto Cecília', 'Painel em Rosa Milkshake com cantos superiores arredondados', '160 × 205')
 P(it, 'Painel (uma peça, cantos de raio 20 usinados)', 205, 160, 1, RO18, 2 * 2.05 + 1.6 + 0.4)
 P(it, 'Sarrafo de fixação', 200, 10, 3, BR15, 0)
+led(it, 2.81)   # ⭐ [Jonathan] a linha de 2,81 m da luminotécnica é da marcenaria
 
 # ══ QUARTO FÁBIO ══════════════════════════════════════════════════════════════
 it = item('Quarto Fábio', 'Armário em Cinza Puro com 2 portas de correr de vidro fumê e perfil preto, LED interno', '295 × 245 × 67')
@@ -116,7 +118,8 @@ P(it, 'Prateleira de montar · peças da caixa 35 × 10 × 10', 35, 10, 4 * 5, C
 P(it, 'Prateleira de montar · cabeceiras', 10, 10, 2 * 5, CRU18, 0)
 F(it, 'Fixação invisível das prateleiras', 5, 'Fixação invisível')
 laca(it, 0.75 * 2.45 + 2 * 0.38 * 2.45 + 3.86 * 0.38 + 3.86 * 0.15 + 5 * (4 * 0.35 * 0.10 + 2 * 0.01))
-F(it, 'Pinos em relevo (coluna ≈ 210, teto ≈ 160, prateleiras 30)', 400, 'Pino em relevo')
+# ⭐ [Jonathan] pinos em MDF usinado e laqueado (a laca acima já cobre a face; a usinagem vai por pino)
+F(it, 'Usinagem dos pinos em relevo (coluna ≈ 210, teto ≈ 160, prateleiras 30)', 400, 'Pino em relevo')
 led(it, 4.16)
 
 AREA, APROV = 2.75 * 1.85, 0.80
@@ -157,16 +160,9 @@ def num(v, d=1):
 
 
 DUVIDAS = [
- 'Pinos em relevo do painel de montar (coluna, teto e prateleiras): são peças de MDF aplicadas, usinagem, ou só pintura/adesivo? Contei ≈ 400 pinos a R$ 6 (estimado). É o item que mais pesa entre os incertos.',
- 'Borboletas douradas do painel da Cecília: são decoração da cliente ou nossas? Ficaram fora.',
- 'Portas de vidro com perfil (dourado na Cecília, preto no Fábio): usei R$ 660/m², o preço da porta reflecta com perfil, e sistema de correr de folha alta. O contorno em perfil metálico ("tamponamento") entrou a R$ 60/m, estimado.',
- 'Cecília: a elevação cota 1,17 + 1,47 nas portas. Li como 2 folhas iguais de 131 × 242, cobrindo também a coluna de nichos.',
- 'Fábio: o painel de parede em Savana com a porta de correr de 80 × 210 (folha 02) é da marcenaria? A planta mostra a porta do quarto de giro. Se a porta não for nossa, sai o kit e a folha.',
- 'Fábio: a escrivaninha tem pontas curvas no tampo, nos pés e na coluna de nichos. Fiz em MDF de 6 curvado em 3 camadas, e o item ficou como Complexo.',
- 'MDF cru (peças pintadas) não tem preço na base: usei o do Branco TX 18 (R$ 400).',
- 'Spots dicroicos na escrivaninha: só a furação é nossa; lâmpada, spot e elétrica são da obra.',
- 'Fita de LED do quarto da Cecília: contei só a do armário (2,46 m). A linha de 2,81 m na parede de cima da planta não aparece em nenhuma elevação. Ela é da marcenaria?',
- 'Confirmar se Bege Papiro, Cinza Puro, Rosa Milkshake e Savana Dual Syncro existem em 6, 15 e 18 no fornecedor.',
+ 'RESPONDIDAS [Jonathan, 09/12/2026]: 1 MDF usinado e laqueado · 2 borboletas fora · 3 ok · 4 portas não cobrem os nichos · '
+ '5 painel e porta de correr são nossos · 6 ok · 7 sem resposta (mantido Branco TX 18) · 8 só furação · 9 LED de 2,81 é nosso · 10 ok.',
+ 'Ainda estimados: usinagem por pino R$ 6, perfil de contorno R$ 60/m, MDF cru = Branco TX 18.',
 ]
 
 

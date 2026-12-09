@@ -43,15 +43,15 @@ Sem preço. Chapa 275 × 185 a 80%, número cheio por cor × espessura em cada a
 | Corrediça Hettich | 4 |
 | Dobradiça Hettich | 4 |
 | Fixação invisível | 5 |
-| Fonte de LED | 3 |
+| Fonte de LED | 4 |
 | Furação de spot | 3 |
 | Kit porta de correr de passagem | 1 |
-| LED conjunto | 9,40 |
+| LED conjunto | 12,21 |
 | Laca / pintura | 9,79 |
 | Perfil de proteção de piso | 1,94 |
-| Perfil metálico de acabamento | 21 |
+| Perfil metálico de acabamento | 20,24 |
 | Pino em relevo | 400 |
-| Porta de vidro com perfil | 13,16 |
+| Porta de vidro com perfil | 12,43 |
 | Sistema de correr Dominus | 4 |
 | Suporte de prateleira | 4 |
 
@@ -59,7 +59,7 @@ Sem preço. Chapa 275 × 185 a 80%, número cheio por cor × espessura em cada a
 
 ### Quarto Cecília · 2 itens · 9 chapas
 
-- Armário em Bege Papiro com 2 portas de correr de vidro incolor e perfil dourado, LED interno — 265 × 245 × 67
+- Armário em Bege Papiro com 2 portas de correr de vidro incolor e esquadria de alumínio bronze, LED interno — 265 × 245 × 67
 - Painel em Rosa Milkshake com cantos superiores arredondados — 160 × 205
 
 | Material | m² | Chapas |
@@ -93,13 +93,5 @@ Sem preço. Chapa 275 × 185 a 80%, número cheio por cor × espessura em cada a
 
 ## Dúvidas para a arquiteta
 
-1. Pinos em relevo do painel de montar (coluna, teto e prateleiras): são peças de MDF aplicadas, usinagem, ou só pintura/adesivo? Contei ≈ 400 pinos a R$ 6 (estimado). É o item que mais pesa entre os incertos.
-2. Borboletas douradas do painel da Cecília: são decoração da cliente ou nossas? Ficaram fora.
-3. Portas de vidro com perfil (dourado na Cecília, preto no Fábio): usei R$ 660/m², o preço da porta reflecta com perfil, e sistema de correr de folha alta. O contorno em perfil metálico ("tamponamento") entrou a R$ 60/m, estimado.
-4. Cecília: a elevação cota 1,17 + 1,47 nas portas. Li como 2 folhas iguais de 131 × 242, cobrindo também a coluna de nichos.
-5. Fábio: o painel de parede em Savana com a porta de correr de 80 × 210 (folha 02) é da marcenaria? A planta mostra a porta do quarto de giro. Se a porta não for nossa, sai o kit e a folha.
-6. Fábio: a escrivaninha tem pontas curvas no tampo, nos pés e na coluna de nichos. Fiz em MDF de 6 curvado em 3 camadas, e o item ficou como Complexo.
-7. MDF cru (peças pintadas) não tem preço na base: usei o do Branco TX 18 (R$ 400).
-8. Spots dicroicos na escrivaninha: só a furação é nossa; lâmpada, spot e elétrica são da obra.
-9. Fita de LED do quarto da Cecília: contei só a do armário (2,46 m). A linha de 2,81 m na parede de cima da planta não aparece em nenhuma elevação. Ela é da marcenaria?
-10. Confirmar se Bege Papiro, Cinza Puro, Rosa Milkshake e Savana Dual Syncro existem em 6, 15 e 18 no fornecedor.
+1. RESPONDIDAS [Jonathan, 09/12/2026]: 1 MDF usinado e laqueado · 2 borboletas fora · 3 ok · 4 portas não cobrem os nichos · 5 painel e porta de correr são nossos · 6 ok · 7 sem resposta (mantido Branco TX 18) · 8 só furação · 9 LED de 2,81 é nosso · 10 ok.
+2. Ainda estimados: usinagem por pino R$ 6, perfil de contorno R$ 60/m, MDF cru = Branco TX 18.
