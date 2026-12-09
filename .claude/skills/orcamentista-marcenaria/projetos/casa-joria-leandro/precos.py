@@ -51,6 +51,8 @@ def item(it):
 
 
 # Ajustes de margem por item (pontos percentuais), quando o Jonathan pedir.
+# ⭐ [Jonathan, 09/12/2026] "vamos abaixar a MC para 35%" — MC única em todas as peças, sem pontos de complexidade.
+MC_FIXA = 0.35
 AJUSTE = {}
 ABAIXO_DE = {}
 
@@ -67,7 +69,7 @@ def ambientes():
         cd = round(s + FRETE + round((s + FRETE) * EMB, 2), 2)
         for i, v in its:
             v['cd'] = round(cd * v['tot'] / s, 2)
-            v['mc'] = MC_ALVO + PTS[v['dif']] + AJUSTE.get(chave(i['movel'], AJUSTE), 0)
+            v['mc'] = MC_FIXA if MC_FIXA is not None else MC_ALVO + PTS[v['dif']] + AJUSTE.get(chave(i['movel'], AJUSTE), 0)
             v['preco'] = round(v['cd'] / (BASE - v['mc']), 2); precos[i['movel']] = v
         out[a] = dict(itens=its, cd=cd)
     for i in L.ITENS:
