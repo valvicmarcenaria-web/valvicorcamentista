@@ -26,8 +26,28 @@ emitidas em 24/11/2026 (três atualizadas em 04/12)
 | Cenários de ferragem | **dois**: Blum e Häfele |
 | RT | **10%** · sem comissão de vendedor → base **76,09%** |
 
-⚠ Com RT de 10%, a base cai de 84,88% para **76,09%**. Com MC alvo de 40%
-sobram **36,09 pontos** para o custo, e o preço sai a **2,77 × o custo direto**.
+### ⭐ REVISÃO 02 [Jonathan 10/12/2026] — *"coloque a hafele, com 35%"*
+
+| premissa | revisão 01 | **revisão 02 (vale)** |
+|---|---|---|
+| cenário | dois (Blum e Häfele) | **HÄFELE** · o Blum fica como referência de upgrade |
+| MC alvo | 40% | **35%** |
+| preço | R$ 329.640 | **R$ 289.510** |
+
+⚠ Com RT de 10%, a base cai de 84,88% para **76,09%**. Com MC alvo de 35%
+sobram **41,09 pontos** para o custo, e o preço sai a **2,43 × o custo direto**
+(a 40% eram 36,09 pontos e 2,77 ×).
+
+⛔⛔ **35% É O PISO DA CASA**, não o meio da faixa ideal (35 a 40%). Entregar no
+piso significa que **não há folga para desconto**: cada ponto abaixo daqui sai
+do resultado do projeto, não de gordura.
+
+| desconto | preço | MC resultante | |
+|---|--:|--:|---|
+| 3% | 280.825 | 33,7% | ⛔ abaixo do piso |
+| 5% | 275.034 | 32,8% | ⛔ abaixo do piso |
+| 7% | 269.244 | 31,9% | ⛔ abaixo do piso |
+| 10% | 260.559 | 30,4% | ⛔ abaixo do piso |
 
 ---
 
@@ -348,65 +368,67 @@ antes de fechar este item** — e a prancha diz isso com todas as letras.
 ## 💰 O ORÇAMENTO — `projetos/656-ceara/itens.py`
 
 **33 itens · 12 ambientes com escopo · 141 chapas · 516 m² líquidos de MDF**
-Base de encargos **76,09%** (RT de 10%, sem comissão de vendedor) · MC alvo
-**40% nos dois cenários**.
+Base de encargos **76,09%** (RT de 10%, sem comissão de vendedor).
 
-| | HÄFELE | BLUM |
+### ⭐ O NÚMERO FECHADO — HÄFELE · MC 35%
+
+# **R$ 289.510**
+
+| | **HÄFELE (fechado)** | Blum (referência) |
 |---|--:|--:|
-| **investimento** | **R$ 329.640** | **R$ 376.610** |
+| **investimento** | **R$ 289.510** | R$ 330.770 |
 | custo direto | 118.963 | 135.912 |
-| MC conferida | 40,0% | 40,0% |
-| preço por chapa | 2.338 | 2.671 |
-| preço por m² de ambiente | 1.840 | 2.102 |
+| MC conferida | **35,0%** | 35,0% |
+| preço por chapa | 2.053 | 2.346 |
+| preço por m² de ambiente | 1.616 | 1.846 |
 
-As duas réguas de bolso do setor (R$ 2.000–3.000 por chapa · R$ 1.500–3.000 por
-m² de ambiente) caem no meio da faixa nos dois cenários. **O número grande vem
-do tamanho do projeto, não de margem fora de lugar.**
+⚠ **A 35% o projeto encosta no PISO das duas réguas de bolso do setor**, não no
+meio delas: R$ 2.053 por chapa contra um piso de 2.000, e R$ 1.616 por m² contra
+um piso de 1.500. **Não é preço caro — é preço de piso.**
 
-### Por ambiente
+### Por ambiente · HÄFELE · MC 35%
 
-| ambiente | HÄFELE | BLUM | Δ | % do total |
+| ambiente | HÄFELE | Blum (ref.) | Δ | % do total |
 |---|--:|--:|--:|--:|
-| 01 Cozinha | 61.130 | 70.390 | +9.260 | **19%** |
-| 05 Closet suíte | 50.260 | 61.920 | +11.660 | **16%** |
-| 07 Escritório | 41.910 | 45.720 | +3.810 | 12% |
-| 09 Quarto Gabriel | 27.990 | 36.900 | +8.910 | 10% |
-| 10 Quarto Gustavo | 29.590 | 36.160 | +6.570 | 10% |
-| 12 Sala estar/jantar | 34.350 | 35.030 | +680 | 9% |
-| 11 Estar íntimo | 27.970 | 28.660 | +690 | 8% |
-| 02 Área de serviço | 13.230 | 15.170 | +1.940 | 4% |
-| 04 Banho master | 12.220 | 14.080 | +1.860 | 4% |
-| 13 Circulação | 12.400 | 13.560 | +1.160 | 4% |
-| 06 Suíte master | 9.980 | 9.980 | 0 | 3% |
-| 08 Banho semi suíte | 8.610 | 9.040 | +430 | 2% |
+| 01 Cozinha | **53.690** | 61.840 | +8.150 | **19%** |
+| 05 Closet suíte | **44.140** | 54.380 | +10.240 | **16%** |
+| 07 Escritório | **36.810** | 40.140 | +3.330 | 12% |
+| 12 Sala estar/jantar | **30.170** | 30.770 | +600 | 9% |
+| 10 Quarto Gustavo | **25.990** | 31.760 | +5.770 | 10% |
+| 09 Quarto Gabriel | **24.580** | 32.400 | +7.820 | 10% |
+| 11 Estar íntimo | **24.560** | 25.170 | +610 | 8% |
+| 02 Área de serviço | **11.620** | 13.330 | +1.710 | 4% |
+| 13 Circulação | **10.890** | 11.900 | +1.010 | 4% |
+| 04 Banho master | **10.730** | 12.370 | +1.640 | 4% |
+| 06 Suíte master | **8.770** | 8.770 | 0 | 3% |
+| 08 Banho semi suíte | **7.560** | 7.940 | +380 | 2% |
+| **TOTAL** | **289.510** | 330.770 | +41.260 | 100% |
 
 ⭐ **A cozinha e o closet sozinhos são 35% do orçamento.** A suíte master e o
 Estar Íntimo quase não mudam entre os cenários — são móveis sem ferragem.
 
-### A diferença entre os dois cenários, aberta
+### O upgrade para Blum, se o cliente pedir
 
 | | R$ |
 |---|--:|
 | ferragem a mais, em custo | 16.455 |
 | consumível, embalagem e erro sobre ela | 494 |
 | **custo direto a mais** | **16.949** |
-| margem e encargos sobre o custo a mais | 30.021 |
-| **diferença de preço** | **46.970** (14%) |
+| margem e encargos sobre o custo a mais | 24.311 |
+| **diferença de preço** | **41.260** (14%) |
 
-⭐ **Só 36% da diferença é ferragem de verdade.** O resto é a cascata correndo
-sobre ela. A proposta não pode dizer "só muda a ferragem" sem dizer isso.
+⭐ **41% da diferença é ferragem de verdade**; o resto é a cascata correndo
+sobre ela. Se o upgrade for oferecido, tem que ser dito assim.
 
 ### ⭐ A decisão de custo que mudou o orçamento
 
 O levantamento começou com **toda a caixaria nas cores nobres da prancha** — e
-deu R$ 427 mil no cenário Blum, com perda de chapa de 31%. Está errado: a casa
-faz **caixaria em Branco TX** (6 mm R$ 190 · 15 mm R$ 260 · 18 mm R$ 330, com a
-própria Base anotando *"fundos"*, *"estrutura/caixaria"* e *"portas"*). A cor da
-prancha fica no que **aparece**: portas, frentes, prateleiras e fundos de nicho
-aberto, painéis, ripas, rodapés, rodatetos, testeiras e tampos.
-
-**Diferença: R$ 50.580 no preço** (427.190 → 376.610 no Blum). Foi assim no
-Eliuton 2ª fase, com 213 dos 264 m² em Branco TX.
+deu R$ 427 mil no Blum a 40%. Está errado: a casa faz **caixaria em Branco TX**
+(6 mm R$ 190 · 15 mm R$ 260 · 18 mm R$ 330, com a própria Base anotando
+*"fundos"*, *"estrutura/caixaria"* e *"portas"*). A cor da prancha fica no que
+**aparece**: portas, frentes, prateleiras e fundos de nicho aberto, painéis,
+ripas, rodapés, rodatetos, testeiras e tampos. Foi assim no Eliuton 2ª fase,
+com 213 dos 264 m² em Branco TX.
 
 ⛔ **Duas exceções declaradas no motor, onde o interno É a fachada:** os closets
 ELA e ELE (a prancha não lhes dá portas — são abertos) e as estantes de nichos.
@@ -428,12 +450,12 @@ Seis dos onze padrões são de linha texturizada (Essencial, Velluto, Thera,
 Nude Vel) e **nenhuma tem preço na Base de Custos**. Entram ao piso do
 Melamínico Fosco. **São piso, não teto.**
 
-| texturizado acima do Fosco | HÄFELE | BLUM |
+| texturizado acima do Fosco | HÄFELE | Blum (ref.) |
 |---|--:|--:|
-| **0% (adotado — PISO)** | **329.640** | **376.610** |
-| 10% | 333.850 | 380.820 |
-| 20% | 338.070 | 385.040 |
-| 30% | 342.280 | 389.250 |
+| **0% (adotado — PISO)** | **289.510** | 330.770 |
+| 10% | 293.220 | 334.450 |
+| 20% | 296.900 | 338.150 |
+| 30% | 300.590 | 341.840 |
 
 ---
 

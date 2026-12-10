@@ -8,6 +8,10 @@ Dossiê: `projetos/2026-656-apto-ceara-bruno-ana-lucia.md`.
 ⭐ PREMISSAS FIXADAS PELO JONATHAN [10/12/2026]
    · profundidade: peça a peça, as 22 pranchas
    · MC alvo 40% nos dois cenários
+⭐ REVISÃO 02 [Jonathan 10/12/2026] — "coloque a hafele, com 35%"
+   · cenário fechado: HÄFELE. O Blum fica no motor como referência de upgrade.
+   · MC alvo: 35%. ⚠ É o PISO DA CASA (MC_PISO), não o meio da faixa ideal.
+     Qualquer desconto a partir daqui fura o piso.
    · dois cenários de ferragem: Blum e Häfele
    · RT de 10%, sem comissão de vendedor  →  base 76,09%
 
@@ -769,14 +773,21 @@ def custos(cen, fator_textura=0.0):
                 at=sum(area_ce.values()), CD=sum(cdi.values()))
 
 
-# ⭐ [Jonathan 10/12/2026] RT de 10%, sem comissão de vendedor, MC alvo 40%
-#   nos dois cenários.
+# ⭐ [Jonathan 10/12/2026] RT de 10%, sem comissão de vendedor.
 #     sem RT e sem vendedor ... 84,88%
 #     RT de 10%, sem vendedor . 76,09%   ← o que vale aqui
-#   Com MC alvo de 40% sobram 36,09 pontos para o custo: preço = 2,77 × custo.
+#
+# ⭐⭐ REVISÃO 02 — "coloque a hafele, com 35%".
+#   Com MC alvo de 35% sobram 41,09 pontos para o custo: preço = 2,43 × custo.
+#   (com 40% eram 36,09 pontos e 2,77 × custo)
+# ⚠ 35% É O PISO DA CASA — `motor_mc.MC_PISO`. A faixa ideal é 35 a 40%.
+#   Entregar no piso significa que NÃO HÁ FOLGA PARA DESCONTO: cada ponto
+#   abaixo daqui sai do resultado do projeto, não da gordura.
 RT_ON, VEND_ON = 0.10, False
-BASE    = M.base(parcelas=0, rt=RT_ON, vendedor=VEND_ON)
-MC_ALVO = 0.40
+BASE     = M.base(parcelas=0, rt=RT_ON, vendedor=VEND_ON)
+MC_ALVO  = 0.35
+CENARIO  = 'haf'                 # o cenário fechado com o cliente
+MC_ANT   = 0.40                  # a MC da revisão 01, para a leitura do delta
 C_HAF, C_BLUM = custos('haf'), custos('blum')
 
 preco = lambda custo: round(custo/(BASE - MC_ALVO)/10)*10
@@ -797,7 +808,9 @@ if __name__ == '__main__':
     print('[656] APARTAMENTO CEARÁ · BRUNO E ANA LÚCIA — LEVANTAMENTO PEÇA A PEÇA')
     print('Dubal Arquitetura e Design · rev. R04 · 22 pranchas A2 · 13 ambientes')
     print(f'base de encargos {BASE*100:.2f}% · RT de {RT_ON*100:.0f}% · '
-          f'SEM comissão de vendedor · MC alvo {MC_ALVO:.0%} nos dois cenários')
+          f'SEM comissão de vendedor')
+    print(f'⭐ CENÁRIO FECHADO: HÄFELE · MC alvo {MC_ALVO:.0%} '
+          f'(= o PISO da casa; a faixa ideal é {M.MC_IDEAL[0]:.0%} a {M.MC_IDEAL[1]:.0%})')
     print('═'*W)
 
     # ── 1. chapas por cor ───────────────────────────────────────────────────
@@ -927,13 +940,32 @@ if __name__ == '__main__':
           f'{M.mc(T_HAF, C_HAF["CD"], 0, RT_ON, VEND_ON):>14.1%}'
           f'{M.mc(T_BLUM, C_BLUM["CD"], 0, RT_ON, VEND_ON):>14.1%}'
           f'{"35% piso · 40% alvo":>21}')
-    print(f'\n  As duas réguas caem no meio da faixa nos dois cenários. O número')
-    print(f'  grande vem do tamanho do projeto, não de margem fora de lugar.')
+    print(f'\n  ⚠ A 35% o projeto encosta no PISO das duas réguas, não no meio:')
+    print(f'    R$ {br(T_HAF/tot_ch)} por chapa contra um piso de 2.000, e '
+          f'R$ {br(T_HAF/AREA_M2)} por m²')
+    print(f'    contra um piso de 1.500. Não é preço caro — é preço de piso, '
+          f'e some\n    a folga que havia a 40%.')
+
+    # ── 9. o que a revisão 02 mudou ─────────────────────────────────────────
+    p40 = sum(round(C_HAF['cdi'][k]/(BASE - MC_ANT)/10)*10 for k in MOVEIS)
+    print(f'\n■ O QUE A REVISÃO 02 MUDOU — de MC {MC_ANT:.0%} para {MC_ALVO:.0%}\n')
+    print(f'  {"Häfele · MC 40% (revisão 01)":<44} R$ {br(p40):>9}')
+    print(f'  {"Häfele · MC 35% (revisão 02, fechada)":<44} R$ {br(T_HAF):>9}')
+    print(f'  {"-"*58}')
+    print(f'  {"diferença":<44} R$ {br(p40-T_HAF):>9}   ({T_HAF/p40-1:+.0%})')
+    print(f'\n  São R$ {br(p40-T_HAF)} de margem a menos no mesmo escopo. '
+          f'A 35% a casa entrega\n  no piso da faixa ideal: '
+          f'CADA PONTO DE DESCONTO A PARTIR DAQUI FURA O PISO.')
+    for d in (0.03, 0.05, 0.07, 0.10):
+        pd_ = T_HAF*(1-d)
+        print(f'     desconto de {d:>4.0%} → R$ {br(pd_):>9}   '
+              f'MC cai para {M.mc(pd_, C_HAF["CD"], 0, RT_ON, VEND_ON):>5.1%}'
+              f'{"   ⛔ abaixo do piso" if M.mc(pd_, C_HAF["CD"], 0, RT_ON, VEND_ON) < M.MC_PISO else ""}')
 
     print(f'\n{"═"*W}')
     print(f'  HÄFELE  R$ {br(T_HAF):>9}      BLUM  R$ {br(T_BLUM):>9}      '
           f'custo direto R$ {br(C_HAF["CD"]):>8} / {br(C_BLUM["CD"]):>8}')
     print(f'  {len(MOVEIS)} itens · {len(AMBS)} ambientes com escopo '
           f'(o quarto de serviço não tem) · {tot_ch} chapas · '
-          f'{tot_m2:.0f} m² líquidos · MC {MC_ALVO:.0%}')
+          f'{tot_m2:.0f} m² líquidos · HÄFELE · MC {MC_ALVO:.0%}')
     print('═'*W)
