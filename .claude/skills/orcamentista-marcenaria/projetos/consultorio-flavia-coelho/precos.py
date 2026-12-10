@@ -46,9 +46,10 @@ def item(it):
 
 
 # Ajustes de margem por item (pontos percentuais), quando o Jonathan pedir.
-# MC única no piso da casa (35%), sem pontos de complexidade, até o Jonathan pedir outra.
-MC_FIXA = 0.35
-MC_ITEM = {}          # {nº do item (1..63, ordem do levantamento): MC} — preenchido abaixo
+# ⭐ [Jonathan, 10/12/2026] "pode subir a MC dos itens 16, 17 para 45% e reduzir os demais para 30%"
+#   16 = mesa (item 1 do levantamento), 17 = aparador (item 2); maca, gaveteiro e gabinete a 30%.
+MC_FIXA = 0.30
+MC_ITEM = {1: 0.45, 2: 0.45}          # {nº do item na ordem do levantamento: MC}
 MC_AMB = {}
 AJUSTE = {}
 ABAIXO_DE = {}
