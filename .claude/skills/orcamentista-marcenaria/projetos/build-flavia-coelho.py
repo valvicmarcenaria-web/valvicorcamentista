@@ -1,11 +1,13 @@
 # -*- coding: utf-8 -*-
-"""CONSULTÓRIO FLÁVIA COELHO — caderno de proposta, linhas Häfele e Blum  [10/12/2026]
+"""CONSULTÓRIO FLÁVIA COELHO — caderno de proposta, linha Häfele  [10/12/2026]
 
 ⭐ [Jonathan, 10/12/2026] "pode subir a MC dos itens 16, 17 para 45% e reduzir os demais para 30%" → "suba mais 5%
   nos itens 16 e 17 · pode montar a proposta". Mesa e aparador a 50%; maca, gaveteiro e gabinete a 30%.
+⭐ [Jonathan, 10/12/2026] "corrija a forma de pagamento: 40% de entrada + parcelas de 20% em três parcelas
+  (30/60/90) dias · entrega em 90 dias · deixe apenas a versão em Häfele" → sem a folha da escolha entre linhas.
 Mesmo caderno da Jória e Leandro (estilo do Michell): capa, abertura, empresa, doze etapas, o consultório com as
-imagens do projeto e sem preço, a escolha, a ferragem, a garantia, o investimento nas duas linhas, condições e
-encerramento. Valores: `consultorio-flavia-coelho/precos.py`, por móvel, nas duas linhas, em real cheio.
+imagens do projeto e sem preço, a ferragem, a garantia, o investimento, condições e
+encerramento. Valores: `consultorio-flavia-coelho/precos.py`, por móvel, na linha Häfele, em real cheio.
 Prazo e pagamento: a escada da casa (proposta-comercial.md): 30% na assinatura, 20% aos 30, 20% aos 60 e 30% aos
 90 dias, por transferência; entrega em 60 dias úteis.
 ⛔ Sem metragem e sem contagem nas descrições · nenhum número digitado · nada em inglês.
@@ -25,11 +27,11 @@ CLIENTE = 'Flávia Coelho'
 ARQ = 'Rubia Nascimento'
 OBRA = 'Consultório de geriatria · Belo Horizonte'
 DATA = 'Dezembro de 2026'
-PRAZO, VALIDADE = '60 dias úteis', '7 dias corridos'
-LIN = ('Häfele', 'Blum')
+PRAZO, VALIDADE = '90 dias corridos', '7 dias corridos'
+LIN = ('Häfele',)
 GAR = PR.GARANTIA
 CHAMADA = {'Häfele': 'Ferragem Häfele', 'Blum': 'Ferragem Blum'}
-PARC = [('Na assinatura do contrato', 0.30), ('Aos 30 dias', 0.20), ('Aos 60 dias', 0.20), ('Aos 90 dias', 0.30)]
+PARC = [('Entrada, na assinatura do contrato', 0.40), ('Aos 30 dias', 0.20), ('Aos 60 dias', 0.20), ('Aos 90 dias', 0.20)]
 assert abs(sum(p for _, p in PARC) - 1) < 1e-9
 
 br = lambda v: 'R$ ' + f'{v:,.2f}'.replace(',', '@').replace('.', ',').replace('@', '.')
@@ -63,7 +65,6 @@ VAL = {l: [round(sum(ITEM[n][l] for n in ns)) for *_x, ns in GRUPOS] for l in LI
 TOT = {l: sum(VAL[l]) for l in LIN}
 for l in LIN:
     assert abs(TOT[l] - sum(ITEM[n][l] for n in ITEM)) <= len(GRUPOS), (l, TOT[l])
-assert TOT['Häfele'] < TOT['Blum']
 AMBS = list(dict.fromkeys(g[0] for g in GRUPOS))
 SUB = {l: {a: sum(v for g, v in zip(GRUPOS, VAL[l]) if g[0] == a) for a in AMBS} for l in LIN}
 S, N = [], [0]
@@ -86,7 +87,7 @@ folha(f'''<div class="cv">
   <div class="cv-meta">
    <div><div class="k">Projeto</div><div class="v">{E(ARQ)}</div></div>
    <div><div class="k">Obra</div><div class="v">{E(OBRA)}</div></div>
-   <div><div class="k">Linhas</div><div class="v">Häfele · Blum</div></div>
+   <div><div class="k">Ferragem</div><div class="v">Häfele</div></div>
    <div><div class="k">Data</div><div class="v">{E(DATA)}</div></div>
   </div>
  </div>
@@ -188,40 +189,6 @@ for k in range(0, len(AMB), 2):
     folha(f'<div class="duplo">{"".join(metade(*a) for a in AMB[k:k + 2])}</div>')
 N_AMB = (_a0, N[0])
 
-# ── a escolha: duas linhas, a diferença está na ferragem ────────────────
-DIF = [
- ('Dobradiça', 'Häfele, com amortecimento e regulagem nos três sentidos.',
-  'Blum, com amortecimento integrado e regulagem nos três sentidos.'),
- ('Corrediça', 'Oculta Häfele: o trilho corre por baixo da gaveta, com fechamento amortecido.',
-  'Oculta Blum: o trilho some por baixo, a gaveta sai inteira e fecha amortecida.'),
- ('Pistão da maca e rodízios', 'Os mesmos.', 'Os mesmos.'),
- ('O que não muda', 'Desenho, padrões de MDF, estofado, pés e a equipe própria.', 'Os mesmos.'),
-]
-OPC = {
- 'Häfele': 'Ferragem alemã de linha superior, com amortecimento em toda porta e gaveta. '
-           '<b>Dez anos</b> de garantia sobre a marcenaria.',
- 'Blum': 'A referência mundial em ferragem de movimento. O mesmo desenho, com a ferragem que nos deixa '
-         'responder pelo consultório <b>por trinta anos</b>.',
-}
-ops = ''.join(f'''<div class="c{" hi" if k == "Blum" else ""}">
-     <div class="anos">{GAR[k]}</div><div class="unid">anos de garantia</div>
-     <div class="nm">{E(CHAMADA[k])}</div><div class="x">{OPC[k]}</div></div>''' for k in LIN)
-linhas = ''.join(f'<tr><td class="l">{E(k)}</td><td style="text-align:left;font-size:8.3pt">{E(a)}</td>'
-                 f'<td class="hi" style="text-align:left;font-size:8.3pt">{E(b)}</td></tr>' for k, a, b in DIF)
-folha(f'''<div class="pad">
- <div class="eyebrow">Uma escolha · duas linhas</div><div class="rule"></div>
- <h1 class="h1" style="margin:0 0 3mm">A diferença está na ferragem.</h1>
- <p class="lead" style="max-width:225mm">A ferragem é a única peça da marcenaria que <b>se usa todo dia e
-  se desgasta</b>. O desenho e os materiais são os mesmos nas duas linhas; a garantia do conjunto
-  segue a ferragem escolhida.</p>
- <div class="gar justo duas" style="margin-top:5mm">{ops}</div>
- <table class="cmp" style="margin-top:5mm">
-  <tr><th class="l" style="text-align:left"></th>
-   {''.join(f'<th{" class=hi" if n == "Blum" else ""}>{E(n)}</th>' for n in LIN)}</tr>
-  {linhas}
- </table>
-</div>''')
-
 # ── a ferragem ──────────────────────────────────────────────────────────
 FER = [
  ('Dobradiça', 'Amortecida, com regulagem', [
@@ -232,10 +199,10 @@ FER = [
    'O trilho corre <b>escondido por baixo da gaveta</b>: a lateral fica limpa.',
    'A gaveta sai inteira — é o que o gavetão do gabinete pede.',
    'Fechamento amortecido: a gaveta se recolhe sozinha no fim do curso.']),
- ('Maca e rodízios', 'Iguais nas duas linhas', [
+ ('Maca e rodízios', 'Firmes no atendimento', [
    'A cabeceira da maca <b>sobe a pistão e trava</b> na inclinação escolhida.',
    'Os rodízios travam: maca e volantes ficam firmes no atendimento e se movem na limpeza.',
-   'Esta parte da ferragem é a mesma nas duas linhas: a escolha está na dobradiça e na corrediça.']),
+   'Os volantes se guardam sob a maca e saem dali quando o atendimento pede.']),
 ]
 def fcol(k, nome, pts):
     li = ''.join(f'<li>{x}</li>' for x in pts)
@@ -251,10 +218,10 @@ folha(f'''<div class="pad" style="padding-top:13mm">
    <figure><img src="{IMG['atendimento']}" alt=""><figcaption>A mesa de atendimento</figcaption></figure>
    <figure><img src="{IMG['maca']}" alt=""><figcaption>A maca e os volantes</figcaption></figure></div>
  <div class="fers">{''.join(fcol(*f) for f in FER)}</div>
- <div class="garx"><div class="gselo"><b>{GAR['Blum']}</b><span>anos</span></div>
-  <div><div class="k">Garantia Valvic · linha Blum</div>
-   <div class="t">Trinta anos sobre a marcenaria e a ferragem de movimento do consultório.</div>
-   <div class="s">Na linha Häfele, dez anos. Instalação e regulagem, dois anos em qualquer linha.</div></div>
+ <div class="garx"><div class="gselo"><b>{GAR['Häfele']}</b><span>anos</span></div>
+  <div><div class="k">Garantia Valvic · ferragem Häfele</div>
+   <div class="t">Dez anos sobre a marcenaria e a ferragem de movimento do consultório.</div>
+   <div class="s">Instalação e regulagem, dois anos.</div></div>
   <div class="leg-f">Imagens ilustrativas.</div></div>
 </div>''')
 
@@ -268,18 +235,18 @@ folha(f'''<div class="pad">
  <div class="eyebrow">Garantia</div><div class="rule"></div>
  <h1 class="h1" style="margin:0 0 3mm">A garantia que vale aqui é a nossa.</h1>
  <p class="lead" style="max-width:215mm">A garantia da Valvic é sobre a marcenaria e <b>acompanha a
-  ferragem</b>: dez anos na linha Häfele e trinta na linha Blum, para o consultório inteiro. Quem responde é a casa
+  ferragem</b> Häfele: dez anos para o consultório inteiro. Quem responde é a casa
   que desenhou, produziu e instalou o móvel — e o termo é <b>assinado no dia da entrega</b>, junto com o guia
   de conservação.</p>
  <div class="three" style="margin-top:6mm">
   <div><div class="eyebrow" style="margin-bottom:3mm">Como se aciona</div>{passos}</div>
   <div><div class="eyebrow" style="margin-bottom:3mm">O que o termo cobre</div>
    <div class="term"><div class="k">Marcenaria</div>
-    <div class="s">Estrutura, painéis, frentes e acabamento, pelo prazo da linha escolhida.</div></div>
+    <div class="s">Estrutura, painéis, frentes e acabamento, por dez anos.</div></div>
    <div class="term"><div class="k">Ferragem de movimento</div>
-    <div class="s">Corrediça, dobradiça, o pistão e a articulação da maca, pelo prazo da linha escolhida.</div></div>
+    <div class="s">Corrediça, dobradiça, o pistão e a articulação da maca, por dez anos.</div></div>
    <div class="term"><div class="k">Montagem e instalação</div>
-    <div class="s">Instalações e regulagens têm garantia de dois anos em qualquer linha.</div></div></div>
+    <div class="s">Instalações e regulagens têm garantia de dois anos.</div></div></div>
   <div><div class="eyebrow" style="margin-bottom:3mm">O que fica de fora</div>
    <div class="term"><div class="k">Revestimento do estofado</div>
     <div class="s">Segue a garantia do fabricante e pede a limpeza que ele indica.</div></div>
@@ -301,16 +268,16 @@ def cartao(k):
     inteiro, cent = br(TOT[k]).split(',')
     parc = br(TOT[k] * PARC[0][1])
     return f'''<div class="tq{" hi" if hi else ""}">
-   <div class="tq-top"><div><div class="tq-k">Linha</div><div class="tq-nm">{E(k)}</div></div>
+   <div class="tq-top"><div><div class="tq-k">Ferragem</div><div class="tq-nm">{E(k)}</div></div>
      <div class="tq-g"><b>{GAR[k]}</b><span>anos de<br>garantia</span></div></div>
    <div class="tq-mid"><div class="tq-k">O consultório completo</div>
      <div class="tq-v">{inteiro}<small>,{cent}</small></div></div>
-   <div class="tq-ft"><span>Na assinatura</span><b>{parc}</b></div></div>'''
+   <div class="tq-ft"><span>Entrada</span><b>{parc}</b></div></div>'''
 folha(f'''<div class="pad" style="padding-top:11mm">
  <div class="eyebrow">Investimento</div><div class="rule"></div>
- <h1 class="h1" style="margin:0 0 2mm">O consultório, nas duas linhas.</h1>
- <p class="lead" style="max-width:235mm;font-size:9pt">O mesmo consultório, o mesmo desenho e os mesmos padrões:
-  a diferença é a ferragem — e o tempo pelo qual respondemos por ela.</p>
+ <h1 class="h1" style="margin:0 0 2mm">O investimento do consultório.</h1>
+ <p class="lead" style="max-width:235mm;font-size:9pt">Cada móvel com o desenho e os padrões do projeto, a ferragem Häfele com amortecimento e dez anos
+  de garantia.</p>
  <div class="invx">
   <table class="inv inv13 inv16">
    <tr><th class="l">Móvel</th>
@@ -319,10 +286,10 @@ folha(f'''<div class="pad" style="padding-top:11mm">
    <tr class="tot"><td class="l">O consultório completo</td>
     {''.join(f'<td{" class=hi" if l == "Blum" else ""}>{brs(TOT[l])}</td>' for l in LIN)}</tr>
   </table>
-  <div class="tqs">{cartao('Häfele')}{cartao('Blum')}</div>
+  <div class="tqs">{cartao('Häfele')}</div>
  </div>
- <div class="incl"><b>Incluso nas duas linhas:</b> projeto executivo de marcenaria, material, usinagem,
-  ferragem da linha escolhida, o estofado clínico da maca, o pistão da cabeceira, os rodízios com
+ <div class="incl"><b>Incluso:</b> projeto executivo de marcenaria, material, usinagem,
+  ferragem Häfele, o estofado clínico da maca, o pistão da cabeceira, os rodízios com
   trava, os pés dourados, transporte, montagem e instalação — num só contrato, com uma só data.</div>
 </div>''')
 
@@ -340,16 +307,16 @@ folha(f'''<div class="pad" style="padding-bottom:20mm">
    <div class="term"><div class="k">Prazo de execução</div><div class="v">{E(PRAZO)}</div>
      <div class="s">Contados a partir da medição técnica no local, não da assinatura. A
        medição tem data própria no cronograma.</div></div>
-   <div class="term"><div class="k">Garantia</div><div class="v">Conforme a linha</div>
-     <div class="s">Trinta anos na Blum e dez na Häfele. Instalação e regulagem, dois anos.
+   <div class="term"><div class="k">Garantia</div><div class="v">Dez anos</div>
+     <div class="s">Sobre a marcenaria e a ferragem Häfele. Instalação e regulagem, dois anos.
        Termo assinado na entrega.</div></div>
    <div class="term"><div class="k">Projeto executivo de marcenaria</div><div class="v">Incluso</div>
      <div class="s">Aprovado por você e pela designer antes de qualquer corte.</div></div>
   </div>
   <div>
-   <div class="term"><div class="k">Forma de pagamento</div><div class="v">Quatro parcelas</div>
-     <div class="s">Trinta por cento na assinatura, vinte aos 30 dias, vinte aos 60 e trinta aos 90 dias da
-       assinatura, todas por transferência bancária.</div></div>
+   <div class="term"><div class="k">Forma de pagamento</div><div class="v">Entrada e três parcelas</div>
+     <div class="s">Quarenta por cento de entrada, na assinatura, e três parcelas de vinte por cento, aos 30, 60
+       e 90 dias da assinatura.</div></div>
    <table class="pgc"><tr><th></th><th class="d"></th>{''.join(f'<th class="d{" hi" if l == "Blum" else ""}">{E(l)}</th>' for l in LIN)}</tr>{cron}</table>
   </div>
   <div class="fora">
@@ -441,7 +408,7 @@ HTML = ('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">'
 NF = len(S)
 assert 'R$' not in ''.join(S[:N0 - 1]), '⛔⛔ PREÇO ANTES DA FOLHA DE VALOR'
 _t = re.sub(r'<[^>]+>', ' ', re.sub(r'data:image/[a-z]+;base64,[A-Za-z0-9+/=]+', '', ''.join(S)))
-for _c in ('Ellen', 'Corradi', 'Sollero', 'Michell', 'Arlei', 'Gustavo', 'Raposo', 'Haverson', 'Karylen', 'Odiney',
+for _c in ('Ellen', 'Corradi', 'Sollero', 'Michell', 'Blum', 'Arlei', 'Gustavo', 'Raposo', 'Haverson', 'Karylen', 'Odiney',
            'Phillip', 'Giselle', 'Gisele', 'Alexandre', 'Ana Carolina', 'Attos', 'Kenia', 'Centurion', 'Dayane',
            'Jessica', 'Jéssica', 'Orlando', 'Ivone', 'Isabela', 'Lívia', 'Costa Laguna', 'Hettich', 'Hardt',
            'Paulo', 'Edilene', 'Lado Arq', 'Miriam', 'Daniela', 'Francisco', 'U7T06', 'Telescópica', 'telescópica'):
@@ -463,4 +430,4 @@ subprocess.run(['node', str(P / 'render-pdf.js'), str(OUT), str(PDF)], check=Tru
 print(f'{PDF.name} · {NF} folhas · {PDF.stat().st_size // 1024} kB · primeiro preço na folha {N0}')
 for l in LIN:
     print(f'  {l:7s} {br(TOT[l])} · ' + ' / '.join(br(TOT[l] * p) for _r, p in PARC))
-for g, h, b in zip(GRUPOS, VAL['Häfele'], VAL['Blum']): print(f'  {g[0]:15s} {h:8,d} {b:8,d}  {g[1]}')
+for g, h in zip(GRUPOS, VAL['Häfele']): print(f'  {g[0]:15s} {h:8,d}  {g[1]}')
