@@ -345,6 +345,98 @@ antes de fechar este item** — e a prancha diz isso com todas as letras.
 
 ---
 
+## 💰 O ORÇAMENTO — `projetos/656-ceara/itens.py`
+
+**33 itens · 12 ambientes com escopo · 141 chapas · 516 m² líquidos de MDF**
+Base de encargos **76,09%** (RT de 10%, sem comissão de vendedor) · MC alvo
+**40% nos dois cenários**.
+
+| | HÄFELE | BLUM |
+|---|--:|--:|
+| **investimento** | **R$ 329.640** | **R$ 376.610** |
+| custo direto | 118.963 | 135.912 |
+| MC conferida | 40,0% | 40,0% |
+| preço por chapa | 2.338 | 2.671 |
+| preço por m² de ambiente | 1.840 | 2.102 |
+
+As duas réguas de bolso do setor (R$ 2.000–3.000 por chapa · R$ 1.500–3.000 por
+m² de ambiente) caem no meio da faixa nos dois cenários. **O número grande vem
+do tamanho do projeto, não de margem fora de lugar.**
+
+### Por ambiente
+
+| ambiente | HÄFELE | BLUM | Δ | % do total |
+|---|--:|--:|--:|--:|
+| 01 Cozinha | 61.130 | 70.390 | +9.260 | **19%** |
+| 05 Closet suíte | 50.260 | 61.920 | +11.660 | **16%** |
+| 07 Escritório | 41.910 | 45.720 | +3.810 | 12% |
+| 09 Quarto Gabriel | 27.990 | 36.900 | +8.910 | 10% |
+| 10 Quarto Gustavo | 29.590 | 36.160 | +6.570 | 10% |
+| 12 Sala estar/jantar | 34.350 | 35.030 | +680 | 9% |
+| 11 Estar íntimo | 27.970 | 28.660 | +690 | 8% |
+| 02 Área de serviço | 13.230 | 15.170 | +1.940 | 4% |
+| 04 Banho master | 12.220 | 14.080 | +1.860 | 4% |
+| 13 Circulação | 12.400 | 13.560 | +1.160 | 4% |
+| 06 Suíte master | 9.980 | 9.980 | 0 | 3% |
+| 08 Banho semi suíte | 8.610 | 9.040 | +430 | 2% |
+
+⭐ **A cozinha e o closet sozinhos são 35% do orçamento.** A suíte master e o
+Estar Íntimo quase não mudam entre os cenários — são móveis sem ferragem.
+
+### A diferença entre os dois cenários, aberta
+
+| | R$ |
+|---|--:|
+| ferragem a mais, em custo | 16.455 |
+| consumível, embalagem e erro sobre ela | 494 |
+| **custo direto a mais** | **16.949** |
+| margem e encargos sobre o custo a mais | 30.021 |
+| **diferença de preço** | **46.970** (14%) |
+
+⭐ **Só 36% da diferença é ferragem de verdade.** O resto é a cascata correndo
+sobre ela. A proposta não pode dizer "só muda a ferragem" sem dizer isso.
+
+### ⭐ A decisão de custo que mudou o orçamento
+
+O levantamento começou com **toda a caixaria nas cores nobres da prancha** — e
+deu R$ 427 mil no cenário Blum, com perda de chapa de 31%. Está errado: a casa
+faz **caixaria em Branco TX** (6 mm R$ 190 · 15 mm R$ 260 · 18 mm R$ 330, com a
+própria Base anotando *"fundos"*, *"estrutura/caixaria"* e *"portas"*). A cor da
+prancha fica no que **aparece**: portas, frentes, prateleiras e fundos de nicho
+aberto, painéis, ripas, rodapés, rodatetos, testeiras e tampos.
+
+**Diferença: R$ 50.580 no preço** (427.190 → 376.610 no Blum). Foi assim no
+Eliuton 2ª fase, com 213 dos 264 m² em Branco TX.
+
+⛔ **Duas exceções declaradas no motor, onde o interno É a fachada:** os closets
+ELA e ELE (a prancha não lhes dá portas — são abertos) e as estantes de nichos.
+Nesses, tudo vai na cor.
+
+### ⚠ A sobra morta das onze cores
+
+O custo de chapa **não** é calculado por área total: é por **cor × espessura,
+com chapa inteira** (`ceil`), porque não se compra meia chapa de Ocre Solar.
+
+**141 chapas em 29 grupos · perda real de 28%** contra os 20% do aproveitamento
+padrão da casa. **Os 8 pontos a mais são as onze cores**, e custam ≈ R$ 4.700 de
+chapa. Os piores grupos são os padrões que aparecem uma vez só: Wengue Valencia
+18 mm (77% de perda, 3 portinhas de banho), Hibisco Essencial 18 mm (65%).
+
+### ⚠ Sensibilidade do MDF texturizado
+
+Seis dos onze padrões são de linha texturizada (Essencial, Velluto, Thera,
+Nude Vel) e **nenhuma tem preço na Base de Custos**. Entram ao piso do
+Melamínico Fosco. **São piso, não teto.**
+
+| texturizado acima do Fosco | HÄFELE | BLUM |
+|---|--:|--:|
+| **0% (adotado — PISO)** | **329.640** | **376.610** |
+| 10% | 333.850 | 380.820 |
+| 20% | 338.070 | 385.040 |
+| 30% | 342.280 | 389.250 |
+
+---
+
 ## ⬜ ESTADO DO LEVANTAMENTO
 
 | | |
@@ -353,8 +445,8 @@ antes de fechar este item** — e a prancha diz isso com todas as letras.
 | ✅ | identificação, premissas e mapa |
 | ✅ | **os 13 ambientes lidos peça a peça** (22 folhas) |
 | ✅ | pendências de projeto listadas para a Dubal |
-| ⬜ | quantitativo em `projetos/656-ceara/itens.py` |
-| ⬜ | os dois cenários (Blum e Häfele) e a proposta |
+| ✅ | **quantitativo e preço em `projetos/656-ceara/itens.py`** |
+| ⬜ | a proposta no padrão da casa |
 
 ### O que o levantamento mostrou
 
@@ -364,13 +456,6 @@ serviço).
 
 **33 itens numerados** na legenda das pranchas, de 01 a 33.
 
-**Nove padrões de MDF diferentes** — Azul Profundo Essencial, Nogueira Caiena,
-Gianduia Natural Velluto, Berneck Nude, Berneck Nude Vel, Wengue Valencia,
-Off White Suave, Noce Amêndoa, Ocre Solar, Hibisco Essencial, Carvalho Brun
-Thera — **mais um "a definir"**. Isso é compra fracionada, sobra morta em onze
-cores e risco de lote: **tem que entrar no custo como fator de aproveitamento
-pior que o padrão de 80%.**
-
 ⭐ **As três maiores frentes** são a **cozinha** (611 de parede em dois lados),
-a **sala estar/jantar** (estante de 365,5 + complementação) e o **Estar Íntimo**
-(298 + 185 de estante com palha). Elas devem puxar a maior parte do orçamento.
+o **closet** (duas paredes de 313 com 16 gavetas e 12 sapateiros) e o
+**escritório** (armário de 472 com porta de banheiro integrada).
