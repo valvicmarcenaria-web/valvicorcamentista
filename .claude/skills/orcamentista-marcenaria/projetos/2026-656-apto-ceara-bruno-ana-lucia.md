@@ -106,18 +106,271 @@ do apartamento e, provavelmente, a maior fatia do orçamento.
 
 ---
 
+## 02 · ÁREA DE SERVIÇO — folhas 4 e 5 ✅ lida
+
+8,28 m² · pé-direito 276. MDF **Gianduia Natural · linha Velluto**.
+Elevações: E1 **425** · E2 187 · E3 425 · E4 215.
+
+| nº | móvel | o que a prancha crava |
+|---|---|---|
+| **08** | Armário sob a bancada | nichos para máquina de lavar e tanque |
+| **09** | Armário com cabideiro + 2 gavetões | duas alturas: **147 + 71** |
+| **10** | Prateleiras | Gianduia Natural Velluto |
+
+---
+
+## 03 · QUARTO DE SERVIÇO — folha 6 ✅ lida
+
+⛔ **SEM ESCOPO.** A folha traz um único símbolo, `AR-E` = **armário existente
+a ser mantido**. Nada de marcenaria nova. **Não entra no orçamento** — e isso
+precisa ser dito na proposta, para que ninguém leia a ausência como esquecimento.
+
+---
+
+## 04 · BANHO MASTER — folha 7 ✅ lida
+
+8,63 m² · pé-direito 240. MDF **Berneck Nude**.
+Elevações: E1 198 · E4 209 · E5 337.
+
+| nº | móvel | o que a prancha crava |
+|---|---|---|
+| **01** | Armário sob a bancada | **198** de frente |
+| **02** | Espelheira | portas em **espelho prata**, perfil de alumínio **slim bronze**, **puxador de trespasse** |
+
+⚠ A espelheira é porta de espelho com perfil de alumínio — **revenda com
+margem fixa**, não móvel de chapa. Mesma política da porta de vidro do closet
+da Jaqueline.
+
+---
+
+## 05 · CLOSET SUÍTE — folha 8 ✅ lida
+
+6,58 m² · pé-direito 276 · **313 × 210** de planta. MDF **Berneck Nude**.
+
+| nº | móvel | o que a prancha crava |
+|---|---|---|
+| **05** | Closet **ELA** | gavetas, sapateiras, maleiros, cabideiros |
+| **06** | Closet **ELE** | idem |
+| **07** | Módulo central | **portas de giro em espelho prata com perfil de alumínio slim** |
+
+Soma do ambiente: **~16 gavetas · ~12 sapateiros** · maleiros e cabideiros.
+
+⭐⭐ **A prancha especifica corrediças OCULTAS BLUM pelo nome** e puxadores
+embutidos Zen Smart. É o único ambiente em que o projeto manda na ferragem —
+no cenário Häfele isso vira uma substituição declarada, não silenciosa.
+
+---
+
+## 06 · SUÍTE MASTER — folhas 9 e 10 ✅ lida
+
+17,79 m² · pé-direito 262.
+
+| nº | móvel | o que a prancha crava |
+|---|---|---|
+| **EST4** | Estante / divisória **ripada** | **Nogueira Caiena** · **~155 × 262** · **prateleiras de vidro de 1 cm** |
+
+⛔ **Escrivaninha, mesa Condesa e cama são mobiliário solto** — compra do
+cliente, não marcenaria.
+
+⚠ A palavra **"boiserie"** aparece na suíte, mas dentro de **ACABAMENTO DE
+PAREDE** — é serviço do gesseiro/pintor, não nosso. **Confirmar com a Dubal
+antes de orçar**: se a boiserie for em MDF, muda o escopo do ambiente inteiro.
+
+---
+
+## 07 · ESCRITÓRIO / HÓSPEDES — folhas 11 e 12 ✅ lida
+
+19,66 m² · pé-direito 260.
+Elevações: E1 **544** × 260 · E2 472 · E3 544 · E4 320,5.
+
+| nº | móvel | o que a prancha crava |
+|---|---|---|
+| **20** | Painéis + nicho | **MDF Hibisco · linha Essencial** + **Carvalho Brun · linha Thera** |
+| **21** | Painel envolvendo a escrivaninha | Carvalho Brun Thera |
+| **22** | Armário com **porta de banheiro integrada** | puxador **Zen Sorento granado níquel escovado** |
+
+⚠ **Porta de banheiro integrada ao armário** é o detalhe caro do ambiente:
+folha mais alta, dobradiça reforçada e alinhamento de veio com as portas
+vizinhas. Não é "mais uma porta".
+
+⚠ **Duas linhas novas de MDF** aqui — Hibisco Essencial e Carvalho Brun Thera.
+A Thera é texturizada; vale a mesma ressalva da Velluto.
+
+---
+
+## 08 · BANHO SEMI SUÍTE — folha 13 ✅ lida
+
+3,81 m² · pé-direito 236. MDF **Wengue Valencia Berneck**.
+Elevações: marcenaria **118** na E1 · **59** na E2 (as bancadas são 120 e 60).
+
+| nº | móvel | o que a prancha crava |
+|---|---|---|
+| **03** | Armário sob a bancada | 118 na E1 · 59 na E2, com 2 prateleiras |
+| **04** | Espelheira | portas em **espelho prata**, perfil de alumínio **bronze**, **puxador de trespasse** · prever passagem elétrica para luminárias |
+
+---
+
+## 09 · QUARTO GABRIEL (S. Suíte 02) — folhas 14 e 15 ✅ lida
+
+11,46 m² · pé-direito 260. Elevação E1 **377,5 × 278**.
+
+| nº | móvel | o que a prancha crava |
+|---|---|---|
+| **24** | Armário em **L** · **MDF Duratex Off White Suave** | E2: **302** de frente — 1 coluna de **6 nichos abertos** (36,5 de largura, 42 cada) + **2 portas de abrir de 80,5 × 166** + **8 gavetas** (2 colunas × 4, 21 de altura) · E1: retorno de **65** com 4 gavetas e porta de 164 · dobradiças com amortecedor · puxador **Zen Coin Kids cor menta** |
+| **25** | Marcenaria sob medida · **MDF Duratex Noce Amêndoa** | E4: **302** de frente — **banco com nicho de 95 × 32**, **bancada de escrivaninha de 190** em 4 módulos de 46,5, **painel superior de 188 envolvendo a janela** com **rebaixo para perfil de LED linear embutido** · banco de **60 de profundidade com suporte metálico na parede** e encosto em marcenaria · E3: nicho de 60 × 37 |
+
+**Detalhes:** DET.01 LED em marcenaria · DET.02 rodateto da escrivaninha (H=3,
+recuo 2) · DET.03 fundo da escrivaninha (vão para esconder a fiação) ·
+DET.04 rodateto do armário (H=5, recuo 2) · DET.05 rodapé do armário (H=5,
+recuo 2) · DET.06 e DET.07 nichos · DET.08 **friso de 1,5 de altura e 1 de
+recuo**.
+
+⚠ **Friso de 0,5 × 0,5 e friso de 1,5 × 1** correm pela composição 25 inteira.
+Friso usinado é hora de máquina, não metro de fita — entra como usinagem.
+
+---
+
+## 10 · QUARTO GUSTAVO (S. Suíte 01) — folhas 16 e 17 ✅ lida
+
+11,38 m² · pé-direito 262 · planta 375,5 × 303.
+
+| nº | móvel | o que a prancha crava |
+|---|---|---|
+| **26** | Composição em **U** · **dois acabamentos**: **MDF Duratex Noce Amêndoa** (verticais, painéis, prateleiras, portas superiores) + **MDF Ocre Solar** (painel de fundo e revestimento interno do nicho central) | E1: **222** de frente com armários superiores de portas de abrir, módulos laterais de prateleiras, **nichos abertos** e **nicho central** · E2: módulo estreito junto à porta · E4: coluna de **~50 × 247** · puxador **Zen Coin Kids cor Giallo** |
+| **27** | Armário · **MDF Duratex Off White Suave** | E2: **210 × 260 × ~65** — **4 portas de abrir de ~48,5 × 170** + **8 gavetas inferiores** (2 colunas × 4, 20 de altura) · dobradiças com amortecedor · corrediças adequadas ao sistema de gavetas |
+
+**DET.03_PUXADOR MARCENARIA:** perfil usinado de **4 × 4 com rebaixo de 2 × 2**
+— ou seja, além do Zen Coin Kids há **puxador cava usinado no próprio MDF**.
+Dois sistemas de puxador no mesmo quarto.
+
+⚠ **Duas cores de MDF dentro de uma só peça (26).** Isso dobra a preparação:
+dois planos de corte, duas fitas, risco de sobra morta nas duas cores.
+
+---
+
+## 11 · ESTAR ÍNTIMO — folhas 18 e 19 ✅ lida
+
+16,62 m² · pé-direito 263 · planta 337 × 507.
+Estrutura em **MDF Berneck Nude Vel** · fundos dos nichos em **MDF Nogueira
+Caiena**.
+
+| nº | móvel | o que a prancha crava |
+|---|---|---|
+| **28** | Estante · **298 × 260 × 40** | **3 módulos de 86** entre montantes de **10** · **6 níveis de prateleiras** (24/29/29/22/29/29/35 = 198 de altura útil) · base com **6 portas de abrir de 43 × 60** com **aplicação de TELA TIPO PALHA** · dobradiças com amortecedor · rodapé de **8 cm recuado** (DET.03) |
+| **29** | Estante · **185 × 260 × 40** | **2 módulos de 77,5** entre montantes de 10 · **vão central para TV de ~155 × 87** com **suporte estrutural posterior para fixação e apoio da televisão** · **2 portas inferiores de 77,5 × 60** com tela palha · **fixações ocultas** |
+
+**DET.01_LATERAL MARCENARIA:** montante de **10 cm** (3 + 4 + 3) — estrutura
+tipo caixão, não lateral de 18 mm.
+**DET.02_PORTAS:** porta de **42,5 × 59** com moldura de **5 cm** e vão interno
+de 32,5 × 49 preenchido com a tela.
+
+⚠⚠ **A tela tipo palha não está na Base de Custos.** São **8 portas** com
+moldura usinada + palhinha aplicada. Precisa de cotação de fornecedor antes de
+fechar — e a mão de obra de emoldurar e esticar palha não é a de montar porta
+lisa.
+
+⚠ **Suporte estrutural de TV dentro da estante** pede reforço metálico ou
+compensado estrutural no fundo. Não é chapa de 18 mm com bucha.
+
+---
+
+## 12 · SALA ESTAR / JANTAR — folhas 20 e 21 ✅ lida
+
+49,22 m² · pé-direito 263 · planta **773 × 407**. **O maior ambiente do apto.**
+
+| nº | móvel | o que a prancha crava |
+|---|---|---|
+| **30** | Estante · **365,5 × 260 × 40** | **4 módulos de 79** entre **5 montantes de 10** · **5 níveis de prateleiras** (45,5/45,5/24/24/24 + 33) · **fundo dos nichos com ESPELHO COLADO** (~7 m²) · base com **8 portas de abrir de 39,5 × 59** com moldura de 5 (DET.03) · **fixações ocultas** · dobradiças com amortecedor |
+| **31** | **Complementação da marcenaria existente** | revestimento da parede **e da face inferior do forro do corredor de entrada** · faixa de **24 de altura × ~370** na E2 + faixa de 33 na E3 · exige **continuidade visual dos veios, tonalidade e acabamento** em relação ao existente |
+| **E** | Marcenaria existente | **mantida. Fora de escopo.** Dois blocos: painel de 138 × 33 e o balcão de madeira da foto |
+
+**Detalhes:** DET.01 rodapé escalonado · DET.02 montante de 10 com rebaixo ·
+DET.03 porta de 39,5 × 59.
+
+⛔⛔ **DUAS BOMBAS NESTE AMBIENTE:**
+
+**1. "MDF A DEFINIR".** A legenda do item 30 diz literalmente *"acabamento em
+MDF a definir, devendo ser compatíveis com a marcenaria existente"*. Sem padrão
+definido não há preço fechado — e a diferença entre um branco TX e uma lâmina
+natural na maior estante da casa é de milhares de reais. **Orçar com padrão
+declarado e ressalva escrita.**
+
+**2. O item 31 pede casar veio e tonalidade com madeira antiga.** A foto da
+prancha mostra marcenaria em **madeira natural envernizada**, não MDF. Casar
+veio, tom e brilho de uma peça executada há anos com MDF novo de catálogo é
+tecnicamente impossível de garantir. **Isto tem que entrar na proposta como
+ressalva expressa, ou vira retrabalho e discussão na entrega.**
+
+---
+
+## 13 · CIRCULAÇÃO — folha 22 ✅ lida
+
+6,36 m² · pé-direito 276 · laje (sem forro).
+
+| nº | serviço | o que a prancha crava |
+|---|---|---|
+| **32** | **Novas portas de giro** em MDF similar ao armário existente | instaladas **no armário existente da circulação, substituindo as portas atuais** · ~**250 de frente** · puxador **a definir** |
+| **33** | **Novas portas** em MDF similar ao armário existente | idem · ~**195 de frente** · **sistema ainda não decidido: correr ou abrir** · puxador **a definir** |
+
+⭐ **Não são armários novos — é troca de portas em corpo existente.** O corpo,
+as prateleiras e as ferragens internas ficam. O que se orça são as folhas, as
+dobradiças (ou o kit de correr) e os puxadores, mais a visita de medição.
+
+**A própria arquiteta deixou as pendências escritas na prancha:**
+
+> *(em vermelho)* **VER COM ANA MARIA — 1. Confirmar se o armário 33 vai ser
+> porta de correr ou de abrir. 2. Definir puxadores.**
+
+> *(em azul)* **1. Conferir medidas no local. 2. Atenção para interferência das
+> luminárias de sobrepor na altura das portas. 3. Confirmar acabamento de MDF
+> antes de executar.**
+
+⚠ **A folha 22 não tem cota de marcenaria.** As frentes acima foram medidas na
+escala 1:25 da planta e valem como estimativa. **Medição em obra é obrigatória
+antes de fechar este item** — e a prancha diz isso com todas as letras.
+
+---
+
+## ⛔ AS PENDÊNCIAS QUE PRECISAM VOLTAR PARA A DUBAL
+
+| # | ambiente | o que falta |
+|---|---|---|
+| 1 | **Sala Estar/Jantar** | **o MDF do item 30 está "A DEFINIR"** — sem ele não há preço fechado |
+| 2 | **Sala Estar/Jantar** | o item 31 exige casar veio e tom com madeira antiga — **tecnicamente não garantível** |
+| 3 | **Circulação** | item 33: **correr ou abrir?** · puxadores dos itens 32 e 33 · **medidas de obra** · acabamento do MDF |
+| 4 | **Suíte Master** | a **boiserie** é do pintor ou é marcenaria em MDF? |
+| 5 | **Estar Íntimo** | fornecedor e preço da **tela tipo palha** (8 portas) |
+| 6 | **Closet** | a prancha crava **corrediça oculta Blum** — confirmar que o cenário Häfele pode substituir |
+| 7 | todos | **frete e montagem** estão fora do preço até o Jonathan decidir |
+
+---
+
 ## ⬜ ESTADO DO LEVANTAMENTO
 
 | | |
 |---|---|
 | ✅ | pranchas baixadas e renderizadas (22/22) |
 | ✅ | identificação, premissas e mapa |
-| ✅ | **01 Cozinha** — lida, 9 itens |
-| ⬜ | os outros **12 ambientes** |
+| ✅ | **os 13 ambientes lidos peça a peça** (22 folhas) |
+| ✅ | pendências de projeto listadas para a Dubal |
 | ⬜ | quantitativo em `projetos/656-ceara/itens.py` |
-| ⬜ | os dois cenários e a proposta |
+| ⬜ | os dois cenários (Blum e Häfele) e a proposta |
 
-⭐ **Este é o maior projeto da pasta depois do Karylen** — 13 ambientes contra
-15, mas com 22 pranchas A2 de densidade alta (cada uma com planta, 4 a 6
-elevações e até 10 detalhes construtivos). O levantamento peça a peça é
-trabalho de várias etapas; o dossiê é preenchido ambiente a ambiente.
+### O que o levantamento mostrou
+
+**11 ambientes com marcenaria nova** (a cozinha e mais dez), **1 ambiente só de
+troca de portas** (circulação) e **1 ambiente sem escopo nenhum** (quarto de
+serviço).
+
+**33 itens numerados** na legenda das pranchas, de 01 a 33.
+
+**Nove padrões de MDF diferentes** — Azul Profundo Essencial, Nogueira Caiena,
+Gianduia Natural Velluto, Berneck Nude, Berneck Nude Vel, Wengue Valencia,
+Off White Suave, Noce Amêndoa, Ocre Solar, Hibisco Essencial, Carvalho Brun
+Thera — **mais um "a definir"**. Isso é compra fracionada, sobra morta em onze
+cores e risco de lote: **tem que entrar no custo como fator de aproveitamento
+pior que o padrão de 80%.**
+
+⭐ **As três maiores frentes** são a **cozinha** (611 de parede em dois lados),
+a **sala estar/jantar** (estante de 365,5 + complementação) e o **Estar Íntimo**
+(298 + 185 de estante com palha). Elas devem puxar a maior parte do orçamento.
