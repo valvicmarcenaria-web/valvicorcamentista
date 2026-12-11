@@ -681,6 +681,76 @@ e a MC volta para perto de 40%. Vale decidir qual das duas coisas é.
 
 ---
 
+## 📕 A PROPOSTA — 18 folhas A4 paisagem [11/12/2026]
+
+> *"pode montar a proposta · 120 a 150 dias de entrega · pagamento: Entrada de
+> 20% mais 4 de 20% 60/90/120/150 · monte apenas na Blum"*
+
+`projetos/656-ceara/build-proposta.py` + `texto.py` + `img/`
+→ `proposta-ceara.pdf` (18 folhas · 2,5 MB)
+
+**BLUM · MC 40% → R$ 354.220** · prazo **120 a 150 dias** · entrada de 20% e
+quatro parcelas de 20% em 60/90/120/150.
+
+### As 18 folhas, no padrão do caderno da Karylen
+
+| | folha | bloco |
+|---|---|---|
+| 01 | capa | `.cover` |
+| 02 | doze ambientes, uma empresa só | `.hero` |
+| 03 | a Valvic — quatro cartões | `.cards` |
+| 04 | doze etapas, um só responsável | `.steps` |
+| 05 | quem responde | — |
+| 06 | índice dos doze ambientes | `.idx` **duas colunas** |
+| 07–12 | **os doze ambientes**, dois por folha | `.duo` |
+| 13 | a ferragem | `.cols3` + `.strip dois` |
+| 14 | Blum, folha de produto | `.prod` + `.ims` + `.faixa` |
+| 15 | investimento ambiente a ambiente | `.tbl` + `.strip` |
+| 16 | a decisão e a garantia | `.cmp` |
+| 17 | prazo, pagamento e fronteiras | `.cond` + `.sign` |
+| 18 | contracapa | `.cover` |
+
+⭐ **O `.idx` voltou a DUAS COLUNAS**, que é como foi desenhado no caderno da
+Karylen para 15 ambientes. A classe `.larga`, de uma coluna, era a adaptação
+para os quatro ambientes da Jaqueline e aqui não cabia: doze linhas estouravam
+a folha.
+
+⭐ **As imagens são RENDERS 3D sangrados**, não elevações. Ao contrário do
+executivo da Jaqueline, estas 22 pranchas trazem render em quase todos os
+ambientes — foram recortados com `scratchpad/recorta.sh`, por coordenada
+medida em cada prancha. **Só o closet não tem render**: lá entra a elevação,
+com a classe `.dw` (contain sobre creme), exatamente como na Jaqueline.
+
+### ⛔ Três coisas que a proposta dizia e não eram verdade aqui
+
+O build saiu do modelo da Jaqueline, e o modelo trouxe texto do projeto dela:
+
+1. **A folha de produto prometia AVENTOS e TIP-ON.** O motor conta **zero
+   articuladores e zero pulsadores** neste projeto — não há báscula nem fecho
+   toque em lugar nenhum. A terceira coluna virou **BLUMOTION, o amortecedor**,
+   que esse sim vai nas 217 dobradiças.
+2. **As condições declaravam "padrão de MDF: Melamínico Fosco".** Este projeto
+   tem **onze padrões** Duratex e Berneck. A folha passou a dizer isso, e a
+   declarar os dois pontos em aberto: o preço das linhas texturizadas e o MDF
+   da porta da sala, que a Dubal ainda define.
+3. **Dizia "não há render de 3D neste projeto"** — frase verdadeira na
+   Jaqueline e falsa aqui.
+
+⚠ **Lição para o próximo build copiado:** o modelo traz o texto do cliente
+anterior junto. Varrer por nome de ambiente, de material e de ferragem antes
+de entregar — `grep` por "penteadeira", "gourmet", "reflecta bronze",
+"cenários" pegou sete ocorrências neste.
+
+### ⚠ A última parcela pode vencer depois da entrega
+
+O prazo é de **120 a 150 dias** e a quinta parcela cai aos **150**. Se a obra
+fechar em 120, são **20% recebidos um mês depois de entregue**. Do lado do
+cliente é argumento forte; do nosso, é caixa depois do custo todo gasto. Está
+assim porque foi pedido assim — se a preferência for receber dentro do prazo,
+a escada vira 30/60/90/120.
+
+---
+
 ## ⬜ ESTADO DO LEVANTAMENTO
 
 | | |
@@ -690,7 +760,7 @@ e a MC volta para perto de 40%. Vale decidir qual das duas coisas é.
 | ✅ | **os 13 ambientes lidos peça a peça** (22 folhas) |
 | ✅ | pendências de projeto listadas para a Dubal |
 | ✅ | **quantitativo e preço em `projetos/656-ceara/itens.py`** |
-| ⬜ | a proposta no padrão da casa |
+| ✅ | **a proposta no padrão da casa** — 18 folhas, Blum, MC 40% |
 
 ### O que o levantamento mostrou
 
