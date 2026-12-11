@@ -1,0 +1,351 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Proposta · William e Layana</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap"><style>/* Valvic · CSS de APRESENTAÇÃO — A4 paisagem, padrão premium.
+   Referência de layout: "APRESENTAÇÃO — JUNIOR LAGOA SANTA OFICIAL" (Drive).
+   Deck conduzido por imagem, uma abertura por ambiente, tipografia editorial.
+   A paleta é a mesma de css-proposta.css — a casa tem UMA identidade. */
+:root{
+  --ink:#1A1714; --soft:#5C564C; --mut:#918A7C; --line:#E3DDD1; --hair:#F0EBE1;
+  --paper:#fff; --cream:#FAF7F1; --sand:#F1EBDF;
+  --gold:#9C7A3C; --gold-lt:#C6A567; --gold-pale:#F5EEDF; --deep:#241F1B;
+  --deeper:#15120F;
+}
+@page{size:A4 landscape;margin:0;}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+body{margin:0;font-family:'DM Sans','Liberation Sans',Arial,sans-serif;
+     color:var(--ink);font-size:9.2pt;line-height:1.6;background:#fff;}
+.serif{font-family:'Cormorant Garamond','Liberation Serif',Georgia,serif;}
+
+.slide{position:relative;width:297mm;height:210mm;overflow:hidden;
+       page-break-after:always;background:var(--paper);}
+.slide:last-of-type{page-break-after:avoid;}
+.pad{padding:15mm 18mm 12mm;height:100%;display:flex;flex-direction:column;}
+
+.eyebrow{font-size:6.9pt;letter-spacing:.32em;text-transform:uppercase;
+         color:var(--gold);font-weight:600;}
+.rule{height:1.5px;width:38px;background:var(--gold);margin:6px 0 9px;}
+.h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:30pt;
+    line-height:1.08;font-weight:500;letter-spacing:-.012em;}
+.h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:22pt;
+    line-height:1.12;font-weight:500;letter-spacing:-.01em;}
+.lead{color:var(--soft);font-size:9.4pt;max-width:135mm;}
+/* nas páginas de ambiente o rodapé vive SÓ na coluna de texto — sobre a
+   imagem ele ficaria ilegível e cortaria a foto ao meio. */
+.foot.r{left:186mm;}
+.foot{position:absolute;left:18mm;right:18mm;bottom:7mm;display:flex;
+      justify-content:space-between;font-size:6.4pt;letter-spacing:.26em;
+      text-transform:uppercase;color:var(--mut);
+      border-top:1px solid var(--hair);padding-top:3mm;}
+
+/* ── capa e divisórias escuras ─────────────────────────────────────────── */
+.dark{background:var(--deep);color:#F6F1E7;}
+.dark .eyebrow{color:var(--gold-lt);}
+.dark .rule{background:var(--gold-lt);width:52px;height:2px;}
+.dark .foot{color:#8E8578;border-top-color:rgba(255,255,255,.13);}
+.cv{display:grid;grid-template-columns:1.02fr 1.28fr;height:100%;}
+.cv-l{padding:17mm 12mm 12mm 18mm;display:flex;flex-direction:column;}
+.cv-brand{font-size:8pt;letter-spacing:.44em;text-transform:uppercase;
+          color:var(--gold-lt);font-weight:600;}
+.cv-nome{font-family:'Cormorant Garamond',Georgia,serif;font-size:47pt;
+         line-height:1.02;font-weight:500;margin-top:4mm;letter-spacing:-.015em;}
+.cv-s{font-size:11pt;color:#CFC6B4;margin-top:6mm;font-weight:300;line-height:1.5;}
+.cv-meta{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:5mm 6mm;
+         border-top:1px solid rgba(255,255,255,.15);padding-top:5mm;}
+.cv-meta .k{font-size:6.4pt;letter-spacing:.22em;text-transform:uppercase;
+            color:var(--gold-lt);font-weight:600;}
+.cv-meta .v{font-size:9.6pt;color:#EDE6D9;margin-top:1.4mm;}
+.cv-r{position:relative;overflow:hidden;}
+.cv-r img{width:100%;height:100%;object-fit:cover;display:block;}
+
+/* ── abertura de ambiente: imagem grande + lista de móveis ─────────────── */
+.amb{display:grid;grid-template-columns:1.42fr 1fr;height:100%;}
+.amb-img{position:relative;overflow:hidden;background:var(--sand);}
+.amb-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.amb-img .tag{position:absolute;left:0;bottom:0;background:var(--deep);
+  color:var(--gold-lt);font-size:6.4pt;letter-spacing:.28em;text-transform:uppercase;
+  padding:3mm 6mm;font-weight:600;}
+.amb-txt{padding:15mm 15mm 12mm 12mm;display:flex;flex-direction:column;}
+.amb-n{font-family:'Cormorant Garamond',Georgia,serif;font-size:15pt;
+       color:var(--gold-lt);line-height:1;}
+.mv{padding:2.15mm 0;border-bottom:1px solid var(--hair);display:flex;gap:3.4mm;
+    align-items:baseline;}
+.mv:last-child{border-bottom:none;}
+.mv .b{width:4px;height:4px;border-radius:50%;background:var(--gold-lt);
+       flex:none;transform:translateY(-1px);}
+.mv .t{font-size:8.9pt;font-weight:600;letter-spacing:-.004em;}
+.mv .d{color:var(--soft);font-size:8pt;font-weight:400;}
+.amb-nota{margin-top:7mm;background:var(--cream);border-left:2.5px solid var(--gold);
+          padding:3.2mm 4.4mm;}
+.amb-nota .t{font-size:6.6pt;letter-spacing:.2em;text-transform:uppercase;
+             color:var(--gold);font-weight:600;}
+.amb-nota p{color:var(--soft);font-size:8.2pt;margin:1.4mm 0 0;}
+
+/* ── mosaicos ──────────────────────────────────────────────────────────── */
+.mos{display:grid;gap:3mm;flex:1;min-height:0;}
+.mos img{width:100%;height:100%;object-fit:cover;display:block;}
+.mos figure{margin:0;position:relative;overflow:hidden;background:var(--sand);}
+.mos figcaption{position:absolute;left:0;bottom:0;right:0;
+  background:linear-gradient(transparent,rgba(20,17,14,.82));color:#F6F1E7;
+  font-size:6.6pt;letter-spacing:.2em;text-transform:uppercase;
+  padding:9mm 3.5mm 2.6mm;font-weight:600;}
+
+/* ── frentes de fornecimento ───────────────────────────────────────────── */
+.fr{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin-top:5mm;}
+.fr .c{border:1px solid var(--line);border-radius:2px;padding:4mm 4.4mm;
+       background:var(--paper);}
+.fr .n{font-family:'Cormorant Garamond',Georgia,serif;font-size:17pt;
+       color:var(--gold-lt);line-height:1;}
+.fr .t{font-size:9.2pt;font-weight:700;margin-top:2mm;}
+.fr .d{color:var(--soft);font-size:7.9pt;margin-top:1.4mm;line-height:1.48;}
+
+/* ── garantias ─────────────────────────────────────────────────────────── */
+.gar{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:6mm;
+     flex:1;min-height:0;}
+.gar .c{border:1px solid var(--line);border-radius:2px;padding:6mm 6mm 5mm;
+        display:flex;flex-direction:column;background:var(--paper);}
+.gar .c.hi{background:var(--deep);border-color:var(--deep);color:#F6F1E7;
+           box-shadow:0 3mm 9mm rgba(26,23,20,.14);}
+.gar .anos{font-family:'Cormorant Garamond',Georgia,serif;font-size:52pt;
+           line-height:.86;color:var(--gold);font-weight:500;}
+.gar .c.hi .anos{color:var(--gold-lt);}
+.gar .unid{font-size:7.4pt;letter-spacing:.28em;text-transform:uppercase;
+           color:var(--mut);font-weight:600;margin-top:2mm;}
+.gar .c.hi .unid{color:var(--gold-lt);}
+.gar .nm{font-size:11.5pt;font-weight:700;margin-top:4mm;}
+.gar .x{color:var(--soft);font-size:8.2pt;margin-top:2mm;}
+.gar .c.hi .x{color:#CFC6B4;}
+.gar .l{margin-top:auto;padding-top:4mm;border-top:1px solid var(--hair);}
+.gar .c.hi .l{border-top-color:rgba(255,255,255,.15);}
+.gar .l .k{font-size:6.3pt;letter-spacing:.2em;text-transform:uppercase;
+           color:var(--mut);font-weight:600;margin-top:2.4mm;}
+.gar .c.hi .l .k{color:var(--gold-lt);}
+.gar .l .v{font-size:8.2pt;margin-top:.6mm;}
+.selo{position:absolute;top:0;right:0;background:var(--gold);color:#fff;
+      font-size:6.2pt;letter-spacing:.24em;text-transform:uppercase;
+      padding:1.8mm 4mm;font-weight:700;}
+
+/* ── investimento ──────────────────────────────────────────────────────── */
+.inv{width:100%;border-collapse:collapse;}
+.inv th{font-size:6.6pt;letter-spacing:.18em;text-transform:uppercase;
+        color:var(--mut);font-weight:600;text-align:right;
+        padding:0 0 2.4mm;border-bottom:1px solid var(--line);}
+.inv th.l{text-align:left;}
+.inv td{padding:2.05mm 0;border-bottom:1px solid var(--hair);text-align:right;
+        font-variant-numeric:tabular-nums;font-size:9.4pt;}
+.inv td.l{text-align:left;font-size:9.2pt;}
+.inv td.hi,.inv th.hi{background:var(--gold-pale);padding-right:4mm;padding-left:4mm;}
+.inv td.hi{font-weight:700;}
+.inv tr.tot td{border-bottom:none;border-top:1.5px solid var(--ink);
+               font-size:13.5pt;font-weight:700;padding-top:3mm;}
+.inv tr.tot td.l{font-size:7.4pt;letter-spacing:.2em;text-transform:uppercase;
+                 font-weight:600;color:var(--mut);}
+.box{background:var(--cream);border-left:2.5px solid var(--gold);
+     padding:3.6mm 5mm;margin-top:4mm;}
+.box .t{font-size:6.8pt;letter-spacing:.2em;text-transform:uppercase;
+        color:var(--gold);font-weight:600;}
+.box p{color:var(--soft);font-size:8.5pt;margin:1.6mm 0 0;}
+
+/* ── condições ─────────────────────────────────────────────────────────── */
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8mm;margin-top:6mm;flex:1;}
+.term{padding:2.8mm 0;border-bottom:1px solid var(--hair);}
+.term:last-child{border-bottom:none;}
+.term .k{font-size:6.4pt;letter-spacing:.2em;text-transform:uppercase;
+         color:var(--gold);font-weight:600;}
+.term .v{font-size:9.2pt;margin-top:1mm;}
+.term .s{color:var(--soft);font-size:7.9pt;margin-top:.7mm;line-height:1.46;}
+.pay td{padding:2.1mm 0;border-bottom:1px solid var(--hair);font-size:8.4pt;}
+.pay td.d{text-align:right;font-weight:700;color:var(--gold);
+          font-variant-numeric:tabular-nums;}
+.fora li{margin-bottom:2.6mm;list-style:none;}
+.fora ul{margin:0;padding:0;}
+.fora .k{font-size:8.6pt;font-weight:700;}
+.fora .v{color:var(--soft);font-size:7.8pt;margin-top:.5mm;line-height:1.45;}
+.sig{margin-top:auto;padding-top:7mm;display:grid;grid-template-columns:1fr 1fr;gap:16mm;}
+.sig .ln{border-top:1px solid var(--ink);padding-top:2.4mm;font-size:8.4pt;
+         color:var(--soft);}
+
+/* ── abertura de ambiente, variante LARGA ──────────────────────────────────
+   Para móveis horizontais e longos — um painel de parede inteira, um rack de
+   três metros e meio. Recortar um render panorâmico numa coluna vertical joga
+   fora justamente o que interessa: o comprimento. Aqui a imagem ocupa uma
+   faixa de largura total e a lista de móveis desce em duas colunas. */
+.ambw{display:flex;flex-direction:column;height:100%;}
+.ambw .band{position:relative;overflow:hidden;background:var(--sand);
+            height:97mm;flex:none;}
+.ambw .band img{width:100%;height:100%;object-fit:cover;display:block;}
+.ambw .band .tag{position:absolute;left:0;bottom:0;background:var(--deep);
+  color:var(--gold-lt);font-size:6.4pt;letter-spacing:.28em;text-transform:uppercase;
+  padding:3mm 6mm;font-weight:600;}
+.ambw .low{padding:8mm 18mm 12mm;display:grid;grid-template-columns:1.5fr 1fr;
+           gap:11mm;flex:1;min-height:0;}
+.ambw .low .mv .t{font-size:8.6pt;}
+.ambw .low .mv .d{font-size:7.8pt;}
+
+/* ── variante EMOLDURADA ───────────────────────────────────────────────────
+   Quando o render de origem é pequeno, esticá-lo para sangrar a página só
+   mostra o pixel. Melhor apresentá-lo emoldurado, no tamanho em que ainda é
+   nítido, sobre o campo areia. */
+.amb-img.fit{display:flex;background:var(--sand);}
+.amb-img.fit img{width:auto;height:auto;max-width:76%;max-height:56%;margin:auto;
+                 object-fit:contain;box-shadow:0 3mm 10mm rgba(26,23,20,.20);}
+
+:root{--paper:#FCFAF5}
+.slide{background:var(--paper)}
+.slide.dark{background:var(--deep)}
+.p1{display:grid;grid-template-columns:128mm 1fr;height:100%}
+.p1-l{padding:16mm 12mm 13mm 16mm;display:flex;flex-direction:column;color:#F6F1E7;border-right:1px solid rgba(226,201,142,.18)}
+.p1-nome{font-family:'Cormorant Garamond',Georgia,serif;font-size:44pt;line-height:1;margin-top:12mm}
+.p1-s{color:var(--gold-lt);font-size:9pt;letter-spacing:.06em;margin-top:4mm}
+.p1-t{font-size:9pt;line-height:1.65;color:#D9D2C4;margin-top:9mm}
+.p1-t b{color:#F6F1E7}
+.p1-meta{display:grid;grid-template-columns:1fr 1fr;gap:3mm 6mm;margin-top:auto;padding-top:4mm;border-top:1px solid rgba(255,255,255,.14)}
+.p1-meta .k{font-size:6.2pt;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-lt)}
+.p1-meta .v{font-size:8.4pt;margin-top:.6mm}
+.p1-r{padding:16mm 16mm 13mm 13mm;color:#F6F1E7;display:flex;flex-direction:column}
+.p1-r .h2{color:#F6F1E7}
+.p1-rt{font-size:8.6pt;line-height:1.55;color:#BDB5A6;margin:0 0 5mm}
+.ets{display:grid;grid-template-columns:1fr 1fr;gap:5.5mm 7mm;margin-top:6mm}
+.p1-nt{margin-top:auto;padding-top:4mm;border-top:1px solid rgba(255,255,255,.14);display:flex;gap:8mm;font-size:7.6pt;color:#BDB5A6}
+.p1-nt b{color:var(--gold-lt);font-weight:600;letter-spacing:.06em}
+.et{display:flex;gap:3mm;border-top:1px solid rgba(226,201,142,.3);padding-top:2.6mm}
+.et .n{font-family:'Cormorant Garamond',Georgia,serif;font-size:20pt;line-height:.9;color:var(--gold-lt);flex:none;width:9mm;
+  font-variant-numeric:lining-nums}
+.et b{display:block;font-size:8.6pt;color:#F6F1E7}
+.et span{font-size:7.6pt;color:#BDB5A6;line-height:1.45}
+.p2,.p3{padding-bottom:18mm}
+.p2g{display:grid;grid-template-columns:2.1fr 1fr;gap:7mm;flex:1;min-height:0}
+.mvs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3.6mm 5mm}
+.mv4{display:flex;gap:3mm;border-top:2px solid var(--gold);padding-top:2.4mm}
+.mv4 .cod{font-family:'Cormorant Garamond',Georgia,serif;font-size:13pt;color:var(--gold);line-height:1;flex:none;width:9mm;
+  font-variant-numeric:lining-nums}
+.mv4 .k{font-size:6.2pt;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.mv4 .t{font-family:'Cormorant Garamond',Georgia,serif;font-size:13.5pt;line-height:1.1;margin-top:.6mm}
+.mv4 p{font-size:7.2pt;color:var(--soft);line-height:1.4;margin-top:1mm}
+.mv4 .ac{font-size:6.6pt;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-top:1.2mm}
+.dfs{margin-top:4mm;border:1.4px solid var(--gold);border-radius:4px;background:rgba(201,169,106,.07);padding:3.6mm 4.4mm}
+.dfs .dk{font-size:6.8pt;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.dfs .ds{font-size:7.4pt;color:var(--soft);margin-top:.8mm}
+.dfs ul{list-style:none;margin:2mm 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:6mm}
+.dfs li{display:grid;grid-template-columns:19mm 1fr;gap:2mm;padding:1.2mm 0;border-top:1px solid var(--hair)}
+.dfs li span{font-size:7.4pt;font-weight:700;color:var(--ink)}
+.dfs li p{font-size:7.6pt;line-height:1.4;color:var(--soft);margin:0}
+.dfs li p b{color:var(--ink)}
+.het{background:var(--deep);color:#F6F1E7;border-radius:4px;padding:5mm;display:flex;flex-direction:column}
+.het .hf{height:30mm;background:#fff;border-radius:2px;overflow:hidden}
+.het .hf img{width:100%;height:100%;object-fit:contain;display:block}
+.het .hk{font-size:6.4pt;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-lt);font-weight:600;margin-top:3.6mm}
+.het .ht{font-family:'Cormorant Garamond',Georgia,serif;font-size:15pt;line-height:1.15;margin-top:1mm}
+.het p{font-size:7.8pt;line-height:1.5;color:#D9D2C4;margin-top:1.6mm}
+.het p b{color:#F6F1E7}
+.het .hs{display:flex;gap:4mm;align-items:center;margin-top:3.4mm;padding-top:3.4mm;border-top:1px solid rgba(226,201,142,.3)}
+.het .sl{width:20mm;height:20mm;border-radius:50%;border:1.4px solid var(--gold-lt);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;flex:none}
+.het .sl b{font-family:'Cormorant Garamond',Georgia,serif;font-size:25pt;line-height:.9;color:var(--gold-lt);font-weight:600;
+  font-variant-numeric:lining-nums}
+.het .sl span{font-size:5.8pt;letter-spacing:.24em;text-transform:uppercase}
+.het .hs .hk{margin-top:0}
+.het .hx{font-size:7.4pt;color:#D9D2C4;line-height:1.45;margin-top:.8mm}
+.het .gc{display:grid;gap:2.4mm;margin-top:auto;padding-top:3mm}
+.het .gc b{display:block;font-size:7.2pt;color:var(--gold-lt);letter-spacing:.06em}
+.het .gc span{font-size:7.2pt;color:#BDB5A6;line-height:1.45}
+.p3g{display:grid;grid-template-columns:1.2fr 1fr;gap:9mm;flex:1;min-height:0}
+.inv3 td,.inv3 th{padding-top:2.4mm !important;padding-bottom:2.4mm !important;font-size:10pt}
+.inv3 td .sub{font-size:7.2pt;color:var(--mut);font-weight:400;margin-top:.5mm;letter-spacing:.08em;text-transform:uppercase}
+.inv3 .cd2{font-family:'Cormorant Garamond',Georgia,serif;color:var(--gold);font-size:11pt;margin-right:1.5mm;font-variant-numeric:lining-nums}
+.inv3 tr.tot3 td{border-top:1.4px solid var(--ink);font-weight:700;font-size:11pt}
+.fora{margin-top:6mm;font-size:7.8pt;color:var(--soft);line-height:1.5}
+.cx{display:flex;flex-direction:column;gap:5mm}
+.tot{background:var(--deep);color:#F6F1E7;border-radius:4px;padding:5mm 6mm}
+.tot .k{font-size:6.4pt;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-lt);font-weight:600}
+.tot .v{font-family:'Cormorant Garamond',Georgia,serif;font-size:30pt;line-height:1.05;margin-top:1mm;font-variant-numeric:lining-nums}
+.tot .sp{height:1px;background:rgba(226,201,142,.35);margin:3.6mm 0}
+.tot .pg{width:100%;border-collapse:collapse;font-size:8.4pt}
+.tot .pg td{padding:1.6mm 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.tot .pg td.d{text-align:right;color:var(--gold-lt);white-space:nowrap;padding-left:3mm}
+.tot .ob{font-size:6.8pt;color:#BDB5A6;margin-top:2mm}
+.cd{display:grid;grid-template-columns:1fr 1fr;gap:3.6mm 6mm}
+.cd .k{font-size:6.4pt;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.cd .v{font-family:'Cormorant Garamond',Georgia,serif;font-size:14pt;margin-top:.6mm;font-variant-numeric:lining-nums}
+.cd .s{font-size:7.2pt;color:var(--soft);line-height:1.4;margin-top:.4mm}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:14mm;margin-top:6mm}
+.sig .ln{border-top:1px solid var(--ink);padding-top:1.6mm;font-size:7.4pt;color:var(--soft)}
+</style></head><body><div class="slide dark"><div class="p1">
+ <div class="p1-l">
+  <div class="cv-brand">Valvic Marcenaria</div>
+  <div class="p1-nome">William<br>e Layana</div>
+  <div class="p1-s">A marcenaria do quarto da Luísa e do quarto da Maria Gabriela.</div>
+  <p class="p1-t">Painéis em Sal Rosa de contornos curvos e luz indireta, o cortineiro e as prateleiras em ondas,
+   e o tampo novo em Quartzo, no projeto da <b>Vanessa Azevedo</b>. Uma só empresa responde por tudo o que está nestas folhas,
+   da medição à instalação.</p>
+  <div class="p1-meta">
+   <div><div class="k">Projeto</div><div class="v">Vanessa Azevedo</div></div>
+   <div><div class="k">Obra</div><div class="v">Lagoa dos Ingleses</div></div>
+   <div><div class="k">Acabamento</div><div class="v">Sal Rosa · Quartzo</div></div>
+   <div><div class="k">Data</div><div class="v">Dezembro de 2026</div></div>
+  </div>
+ </div>
+ <div class="p1-r">
+  <div class="eyebrow" style="color:var(--gold)">Como trabalhamos</div><div class="rule"></div>
+  <h2 class="h2" style="margin:0 0 2mm;font-size:23pt">Do projeto à casa pronta,<br>um só responsável.</h2>
+  <p class="p1-rt">Fábrica e equipe próprias. Nenhuma etapa muda de dono — e é por isso que podemos responder
+   pela marcenaria por dez anos.</p>
+  <div class="ets"><div class="et"><div class="n">01</div><div><b>Medição técnica</b><span>Nossa equipe mede a obra pronta para receber a marcenaria, parede por parede.</span></div></div><div class="et"><div class="n">02</div><div><b>Projeto executivo</b><span>Detalhamos cada peça — estrutura, fixação, recortes e luz — sobre o projeto de interiores.</span></div></div><div class="et"><div class="n">03</div><div><b>Aprovação</b><span>Vocês e a designer aprovam o executivo antes de qualquer corte.</span></div></div><div class="et"><div class="n">04</div><div><b>Produção na fábrica</b><span>Corte, usinagem e fita de borda em máquinas industriais, na nossa fábrica.</span></div></div><div class="et"><div class="n">05</div><div><b>Montagem e conferência</b><span>Cada painel é recortado, conferido e testado com a luz aqui antes de ser embalado.</span></div></div><div class="et"><div class="n">06</div><div><b>Instalação e entrega</b><span>Equipe própria instala, regula e entrega com o termo de garantia assinado.</span></div></div></div>
+  <div class="p1-nt"><span><b>02</b> · Os itens contemplados, a luz e a garantia</span>
+   <span><b>03</b> · Investimento, prazo e pagamento</span></div>
+ </div>
+</div></div><div class="slide"><div class="pad p2">
+ <div class="eyebrow">Os itens contemplados</div><div class="rule"></div>
+ <h1 class="h1" style="margin:0 0 4mm">Dois quartos, em Sal Rosa e luz.</h1>
+ <div class="p2g">
+  <div>
+   <div class="mvs"><div class="mv4"><div class="cod">L01</div><div>
+   <div class="k">Quarto Luísa</div><div class="t">O tampo novo</div><p>Tampo em MDF Quartzo assentado sobre o móvel existente, que permanece: a peça ganha a superfície nova sem ser trocada.</p><div class="ac">Quartzo</div></div></div><div class="mv4"><div class="cod">L02</div><div>
+   <div class="k">Quarto Luísa</div><div class="t">O painel da TV</div><p>Painel em Sal Rosa de contorno curvo, com a base em ondas e a luz indireta em volta, sobre o painel em Quartzo que desce até o piso. A passagem dos cabos da TV fica escondida.</p><div class="ac">Sal Rosa Arauco · Quartzo · LED 3000K</div></div></div><div class="mv4"><div class="cod">M01</div><div>
+   <div class="k">Quarto Maria Gabriela</div><div class="t">O painel da cama</div><p>Painel em Sal Rosa em L que emoldura o papel de parede, com o canto arredondado, a luz indireta na borda e os frisos alinhados às emendas. Já sai com o ponto da arandela.</p><div class="ac">Sal Rosa Arauco · LED 3000K</div></div></div><div class="mv4"><div class="cod">M02</div><div>
+   <div class="k">Quarto Maria Gabriela</div><div class="t">O cortineiro</div><p>Em Sal Rosa, com a frente recortada em ondas, no mesmo desenho das prateleiras.</p><div class="ac">Sal Rosa Arauco</div></div></div><div class="mv4"><div class="cod">M03</div><div>
+   <div class="k">Quarto Maria Gabriela</div><div class="t">O painel com prateleiras</div><p>Painel em Sal Rosa ao lado da porta, com a luz indireta no topo e as prateleiras de frente em ondas, fixadas sem suporte aparente.</p><div class="ac">Sal Rosa Arauco · LED 3000K</div></div></div></div>
+   <div class="dfs"><div class="dk">Definições consideradas nesta proposta</div>
+    <div class="ds">Pontos combinados na leitura do projeto; todos estão nos valores.</div>
+    <ul><li><span>Iluminação</span><p><b>LED indireto 3000K com fonte</b>, escondido atrás dos painéis.</p></li><li><span>Curvas e ondas</span><p>Recortadas <b>na máquina</b>, com a borda acabada na cor.</p></li><li><span>Frisos</span><p>Alinhados às <b>emendas das chapas</b>, como pede o projeto.</p></li><li><span>Tampo</span><p>Sobre o <b>móvel existente</b>, que permanece como está.</p></li><li><span>Fixação</span><p>Painéis <b>afastados da parede</b>, para a luz sair pelo contorno.</p></li><li><span>Fora do escopo</span><p>A <b>cabeceira estofada</b> do quarto da Luísa.</p></li></ul></div>
+  </div>
+  <div class="het">
+   <div class="hk" style="margin-top:0">A luz e o acabamento</div>
+   <div class="ht">A luz que desenha o contorno das peças.</div>
+   <p>A fita de LED fica <b>escondida atrás dos painéis</b>, que ficam afastados da parede: a luz sai pela borda e
+    desenha as curvas, sem ponto de luz aparente. Luz quente, de <b>3000K</b>, para quarto de criança.</p>
+   <p>O Sal Rosa e o Quartzo são <b>MDF com acabamento de fábrica</b>: cor uniforme, resistentes ao uso e fáceis
+    de limpar. As bordas recebem fita na mesma cor.</p>
+   <div class="hs"><div class="sl"><b>10</b><span>anos</span></div>
+    <div><div class="hk">Garantia Valvic</div><div class="hx">Dez anos sobre a marcenaria.
+     Instalação e regulagem, dois anos. Termo assinado na entrega.</div></div></div>
+   <div class="gc">
+    <div><b>Como se aciona</b><span>Chamado direto com a fábrica, retorno em 24 horas e visita em até três dias
+     úteis, sem custo no prazo de garantia.</span></div>
+    <div><b>O que fica de fora</b><span>Desgaste de uso, dano por umidade ou infiltração da obra e alteração feita
+     por terceiro depois da entrega.</span></div>
+   </div>
+  </div>
+ </div>
+</div><div class="foot"><span>Valvic&nbsp;·&nbsp;William e Layana</span><span>02 / 03</span></div></div><div class="slide"><div class="pad p3">
+ <div class="eyebrow">Investimento e condições</div><div class="rule"></div>
+ <h1 class="h1" style="margin:0 0 4mm">Os dois quartos.</h1>
+ <div class="p3g">
+  <div>
+   <table class="inv inv3"><tr><th class="l">Item</th><th class="hi">Valor</th></tr><tr><td class="l"><span class="cd2">L01</span> O tampo novo<div class="sub">Quarto Luísa</div></td><td class="hi">1.600</td></tr><tr><td class="l"><span class="cd2">L02</span> O painel da TV<div class="sub">Quarto Luísa</div></td><td class="hi">5.307</td></tr><tr><td class="l"><span class="cd2">M01</span> O painel da cama<div class="sub">Quarto Maria Gabriela</div></td><td class="hi">5.444</td></tr><tr><td class="l"><span class="cd2">M02</span> O cortineiro<div class="sub">Quarto Maria Gabriela</div></td><td class="hi">726</td></tr><tr><td class="l"><span class="cd2">M03</span> O painel com prateleiras<div class="sub">Quarto Maria Gabriela</div></td><td class="hi">4.402</td></tr>
+    <tr class="tot3"><td class="l">O projeto completo</td><td class="hi">17.479</td></tr></table>
+   <div class="fora"><div class="eyebrow" style="margin-bottom:2mm">Não estão nesta proposta</div>
+    A cabeceira estofada do quarto da Luísa, o papel de parede, as cortinas, as arandelas, a cama, a cômoda e os
+    móveis existentes, os pontos elétricos, a pintura e qualquer item não descrito na página 2.</div>
+  </div>
+  <div class="cx">
+   <div class="tot"><div class="k">O projeto completo</div><div class="v">R$ 17.479,00</div>
+    <div class="sp"></div><table class="pg"><tr><td>Entrada, na assinatura do contrato</td><td class="d">40%</td><td class="d">R$ 6.991,60</td></tr><tr><td>Saldo, em até 5 vezes sem juros no cartão</td><td class="d">60%</td><td class="d">R$ 10.487,40</td></tr></table>
+    <div class="ob">Entrada por transferência ou PIX. Saldo no cartão de crédito em 5 parcelas de R$ 2.097,48, sem juros.</div></div>
+   <div class="cd">
+    <div><div class="k">Prazo de entrega</div><div class="v">90 dias corridos</div><div class="s">Contados a partir da medição técnica no local.</div></div>
+    <div><div class="k">Validade</div><div class="v">7 dias corridos</div><div class="s">A partir desta data.</div></div>
+    <div><div class="k">Garantia</div><div class="v">10 anos</div><div class="s">Sobre a marcenaria. Instalação, dois anos.</div></div>
+    <div><div class="k">Incluso</div><div class="v">Do projeto à instalação</div><div class="s">Medição, executivo, material, LED com fonte, transporte, montagem e instalação.</div></div>
+   </div>
+  </div>
+ </div>
+ <div class="sig"><div class="ln">William e Layana</div><div class="ln">Valvic Marcenaria · Vargas Decor LTDA</div></div>
+</div><div class="foot"><span>Valvic&nbsp;·&nbsp;William e Layana</span><span>03 / 03</span></div></div></body></html>
