@@ -25,11 +25,8 @@ def painel_led(it, nome, L, A, mat, piso=True, led_m=0, recorte=0, frisos=0):
 # ══ QUARTO LUÍSA ═════════════════════════════════════════════════════════════
 A1 = 'Quarto Luísa'
 
-# E1 (folha 2) — cabeceira: painel 290 × 110 do piso, lateral curva, luz indireta no topo e na curva.
-# A parte estofada é do fornecedor do cliente; a nossa é o painel que a recebe e a luz.
-it = item(A1, 'Painel da cabeceira com lateral curva e luz indireta, pronto para receber o estofado',
-          '290 × 110 do piso · lateral curva · LED no topo e na curva')
-painel_led(it, 'Painel da cabeceira', 290, 110, BR18, led_m=4.2, recorte=0.6)
+# E1 (folha 2) — cabeceira: painel 290 × 110 do piso, lateral curva, luz indireta, parte estofada.
+# ⭐ [Jonathan, 11/12/2026] "o painel de cabeceira estofada pode tirar" → fora do escopo (o painel, a luz e o estofado).
 
 # E2 (folha 3) — tampo novo em MDF Quartzo sobre o móvel existente, 178 × 40.
 it = item(A1, 'Tampo em MDF Quartzo sobre o móvel existente', '178 × 40 · sobre o móvel existente')

@@ -42,8 +42,10 @@ def item(it):
 
 
 # Ajustes de margem por item (pontos percentuais), quando o Jonathan pedir.
-# MC única no piso da casa (35%) até o Jonathan pedir outra.
-MC_FIXA = 0.35
+# ⭐ [Jonathan, 11/12/2026] "o painel de cabeceira estofada pode tirar · tampo em quartzo pode considerar 1.600 ·
+#   o restante suba a MC para 40%". O tampo tem preço fechado; a MC dele é a que sobra.
+PRECO_FIXO = {'Tampo em MDF Quartzo': 1600.00}
+MC_FIXA = 0.40
 MC_ITEM = {}          # {nº do item na ordem do levantamento: MC}
 MC_AMB = {}
 AJUSTE = {}
@@ -86,6 +88,10 @@ def ambientes():
         v = precos[i['movel']]; ref = next(w for n, w in precos.items() if n.startswith(ABAIXO_DE[k]))
         while v['preco'] >= ref['preco'] * 0.97:          # pelo menos 3% abaixo, MC em pontos inteiros
             v['mc'] = round(v['mc'] - 0.01, 2); v['preco'] = round(v['cd'] / (BASE - v['mc']), 2)
+    for i in L.ITENS:
+        k = chave(i['movel'], PRECO_FIXO)
+        if not k: continue
+        v = precos[i['movel']]; v['preco'] = PRECO_FIXO[k]; v['mc'] = BASE - v['cd'] / v['preco']
     for d in out.values():
         d['preco'] = sum(v['preco'] for _i, v in d['itens'])
         d['mc'] = 1 - (1 - BASE) - d['cd'] / d['preco']

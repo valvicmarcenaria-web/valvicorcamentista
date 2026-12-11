@@ -6,15 +6,13 @@ Sem preço. Chapa 275 × 185 a 80%, número cheio por cor × espessura em cada a
 
 | Material | m² de peças | Chapas |
 |---|---:|---:|
-| MDF Branco TX 15 | 2,5 | 2 |
-| MDF Branco TX 18 | 3,2 | 1 |
+| MDF Branco TX 15 | 2,1 | 2 |
 | MDF Quartzo 18 | 1,9 | 1 |
 | MDF Sal Rosa Arauco 18 | 11,5 | 4 |
-| **Total** | **19,2** | **8** |
+| **Total** | **15,5** | **7** |
 
 | Fita de borda | metros |
 |---|---:|
-| Fita Branco TX 18 | 14 |
 | Fita Quartzo 18 | 12 |
 | Fita Sal Rosa Arauco 18 | 54 |
 
@@ -22,24 +20,22 @@ Sem preço. Chapa 275 × 185 a 80%, número cheio por cor × espessura em cada a
 |---|---:|
 | Caixa de passagem | 2 |
 | Fixação invisível | 3 |
-| Fonte de LED | 4 |
-| LED conjunto | 15,20 |
-| Perfil de proteção de piso | 6,98 |
-| Recorte CNC | 10,10 |
+| Fonte de LED | 3 |
+| LED conjunto | 11 |
+| Perfil de proteção de piso | 4,08 |
+| Recorte CNC | 9,50 |
 | Usinagem de friso | 6 |
 
 ## Por ambiente
 
-### Quarto Luísa · 3 itens · 4 chapas
+### Quarto Luísa · 2 itens · 3 chapas
 
-- Painel da cabeceira com lateral curva e luz indireta, pronto para receber o estofado — 290 × 110 do piso · lateral curva · LED no topo e na curva
 - Tampo em MDF Quartzo sobre o móvel existente — 178 × 40 · sobre o móvel existente
 - Painel da TV em Sal Rosa de contorno curvo com luz indireta, sobre painel em Quartzo — Sal Rosa 130 × 160 (topo a 230) · Quartzo 130 × ≈ 95 do piso · LED no contorno
 
 | Material | m² | Chapas |
 |---|---:|---:|
-| MDF Branco TX 15 | 1,2 | 1 |
-| MDF Branco TX 18 | 3,2 | 1 |
+| MDF Branco TX 15 | 0,7 | 1 |
 | MDF Quartzo 18 | 1,9 | 1 |
 | MDF Sal Rosa Arauco 18 | 2,1 | 1 |
 
