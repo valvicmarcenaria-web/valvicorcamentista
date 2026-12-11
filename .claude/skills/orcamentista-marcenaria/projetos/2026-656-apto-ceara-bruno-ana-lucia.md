@@ -865,7 +865,7 @@ Cozinha, Serviço e Varanda**. Os dois banhos com marcenaria orçada são o
 Perguntado, o Jonathan confirmou: *"de fato nao existe o lavabo"*. A proposta
 saiu com os **sete ambientes** restantes.
 
-### BLUM · MC 40% → **R$ 182.870**
+### BLUM · MC 40% → **R$ 186.870**
 
 | # | ambiente | móveis | R$ |
 |---|---|--:|--:|
@@ -874,14 +874,32 @@ saiu com os **sete ambientes** restantes.
 | 03 | Quarto do Gabriel | 2 | **36.970** |
 | 04 | Quarto do Gustavo | 2 | **36.200** |
 | 05 | Estar íntimo | 2 | 28.650 |
-| 06 | Sala estar e jantar | 2 | 5.210 |
+| 06 | Sala estar e jantar | 2 | 9.210 |
 | | ↳ Porta de correr | | *2.740* |
-| | ↳ Painel da porta | | *2.470* |
+| | ↳ Painel da porta | | *6.470* |
 | 07 | Circulação | 2 | 13.560 |
-| | **TOTAL** | **14** | **182.870** |
+| | **TOTAL** | **14** | **186.870** |
 
 **14 móveis · 64 chapas · 225 m² líquidos.** Dos R$ 354.220 do escopo de doze
-ambientes, ficam **52%**.
+ambientes, ficam **53%**.
+
+⭐ **[Jonathan 11/12] "acrescente mais 4 mil no painel da porta"** — acréscimo
+de preço **no móvel**, não no ambiente. O motor ganhou `AJUSTE_ITEM`, que é a
+versão por item do `AJUSTE` que já existia por ambiente. O painel foi de
+R$ 2.470 para **R$ 6.470**.
+
+⛔ **O build descartava esse acréscimo.** Ele recalcula os preços com a MC de
+40% (a do motor é 35%, do cenário Häfele) e refazia `PV_BLUM` do zero, sem o
+`AJUSTE_ITEM` — a proposta saía R$ 4.000 abaixo do que o motor dizia. Corrigido
+no mesmo lugar onde o recálculo acontece.
+
+### As três estantes do projeto, para referência
+
+| item | onde | preço |
+|---|---|--:|
+| **28** · estante com portas de palha | Estar íntimo ✅ em escopo | 18.710 |
+| **29** · estante com vão de TV | Estar íntimo ✅ em escopo | 9.940 |
+| **30** · estante de 3,65 com espelho | Sala ⛔ **fora, e já não está escrita no motor** | ~30.010 |
 
 ### ⭐ O corte não apagou o levantamento
 
@@ -898,7 +916,7 @@ diferente:
 | | o que leva | R$ |
 |---|---|--:|
 | **Porta de correr** | folha, testeira de trilho, kit embutido, puxador | **2.740** |
-| **Painel da porta** | painel lateral fixo, bandeira superior, montantes | **2.470** |
+| **Painel da porta** | painel lateral fixo, bandeira superior, montantes | **6.470** |
 
 A folha é **esquadria** (trilho, puxador, regulagem); o painel é **marcenaria
 de parede**. Separados, dá para fazer um sem o outro — e é por isso que o

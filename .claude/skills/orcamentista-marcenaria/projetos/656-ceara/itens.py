@@ -823,9 +823,14 @@ FECHADO  = (CENARIO, MC_ALVO) == ('haf', 0.35)
 NOME_CEN = 'BLUM' if CENARIO == 'blum' else 'HÄFELE'
 C_HAF, C_BLUM = custos('haf'), custos('blum')
 
+# ⭐ [Jonathan 11/12] "acrescente mais 4 mil no painel da porta" — acréscimo
+#   de preço no MÓVEL, não no ambiente. Mesma natureza dos de cima: entra
+#   inteiro na margem, porque não há custo novo atrás dele.
+AJUSTE_ITEM = {'Painel da porta · estar íntimo × sala de jantar': 4000.0}
+
 preco = lambda custo: round(custo/(BASE - MC_ALVO)/10)*10
-PV_HAF  = {k: preco(C_HAF ['cdi'][k]) for k in MOVEIS}
-PV_BLUM = {k: preco(C_BLUM['cdi'][k]) for k in MOVEIS}
+PV_HAF  = {k: preco(C_HAF ['cdi'][k]) + AJUSTE_ITEM.get(k, 0.0) for k in MOVEIS}
+PV_BLUM = {k: preco(C_BLUM['cdi'][k]) + AJUSTE_ITEM.get(k, 0.0) for k in MOVEIS}
 
 # ⭐⭐ [Jonathan 11/12/2026] "banho semi suite, acrescente mais 2 mil — suite
 #   master acrescente 4 mil."
@@ -837,6 +842,7 @@ PV_BLUM = {k: preco(C_BLUM['cdi'][k]) for k in MOVEIS}
 #     4 mil são para ela, NÃO são margem: são custo que ainda não foi medido.
 AJUSTE = {'08 Banho semi suíte': 2000.0,
           '06 Suíte master':     4000.0}
+
 
 T_HAF  = sum(PV_HAF.values())  + sum(AJUSTE.values())
 T_BLUM = sum(PV_BLUM.values()) + sum(AJUSTE.values())

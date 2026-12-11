@@ -86,7 +86,10 @@ for amb, d in AMB.items():
 #   que é o do cenário Häfele. Recalculado aqui, explicitamente, para a
 #   proposta não depender de qual foi a última constante mexida no itens.py.
 MC_PROPOSTA = 0.40
+# ⛔ o acréscimo por ITEM (AJUSTE_ITEM) entra aqui também — recalcular o preço
+#   sem ele fazia a proposta sair R$ 4.000 abaixo do que o motor diz.
 orc.PV_BLUM = {k: round(orc.C_BLUM['cdi'][k]/(orc.BASE - MC_PROPOSTA)/10)*10
+                  + orc.AJUSTE_ITEM.get(k, 0.0)
                for k in orc.MOVEIS}
 orc.T_BLUM  = sum(orc.PV_BLUM.values()) + sum(orc.AJUSTE.values())
 TOT_B = orc.T_BLUM
