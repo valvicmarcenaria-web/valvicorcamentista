@@ -29,7 +29,7 @@ Imagens: renders recortados das 22 pranchas (ver scratchpad/recorta.sh)
 
   python3 build-proposta.py <dir-das-imagens> <saida.html>
 """
-import base64, os, sys, importlib.util
+import base64, os, re, sys, importlib.util
 
 AQUI   = os.path.dirname(os.path.abspath(__file__))
 IMGDIR = sys.argv[1] if len(sys.argv) > 1 else os.path.join(AQUI, 'img')
@@ -214,6 +214,26 @@ p{font-size:10.5px;line-height:1.68;color:var(--muted)}
 .duo .note p{font-size:7.6px;line-height:1.5}
 .duo .mat{font-size:6.6px;letter-spacing:.14em;color:#A8A49C;line-height:1.65;
      margin-top:4mm;text-transform:uppercase}
+ /* ⭐ [Jonathan 11/12] "ajuste o layout com 4 ambientes em cada pagina".
+    O bloco não muda: é o mesmo .duo, com duas linhas em vez de uma. Cada
+    célula perde a nota e a descrição longa — o que cabe em meia folha é o
+    nome do móvel, e a descrição de cada um segue no levantamento. */
+.duo.quad{grid-template-rows:1fr 1fr}
+.duo.quad>section{padding:0 0 4mm;border-left:0}
+.duo.quad>section:nth-child(even){border-left:1px solid var(--line)}
+.duo.quad>section:nth-child(n+3){border-top:1px solid var(--line);padding-bottom:13mm}
+.duo.quad .ph{height:40mm}
+.duo.quad .ph .lbl{font-size:6.2px;padding:4px 9px;letter-spacing:.16em}
+.duo.quad .in{padding:5mm 9mm 0 9mm}
+.duo.quad li .it{font-family:Georgia,serif;color:var(--goldlt);font-size:7.6px;
+                 margin-right:5px}
+.duo.quad .num{font-size:13px}
+.duo.quad h1{font-size:15px;margin:3px 0 2mm}
+.duo.quad .cham{font-size:7.6px;line-height:1.45;color:var(--muted);
+                margin-bottom:3mm;font-style:italic}
+.duo.quad li{font-size:7.1px;line-height:1.35;padding:3px 0 3px 9px}
+.duo.quad li::before{top:7px;width:2.5px;height:2.5px}
+.duo.quad .mat{font-size:5.8px;letter-spacing:.12em;margin-top:3mm;line-height:1.6}
 .duo.tight .ph{height:76mm}
 .duo.tight li{font-size:7.2px;line-height:1.38;padding:3px 0 3px 10px}
 .duo.tight li::before{top:7px;width:3px;height:3px}
@@ -531,61 +551,71 @@ P.append(page("""<div class="pad">
  <div class="eyebrow ln">OS AMBIENTES</div>
  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:6mm">
   <h1>Doze ambientes,<br>%d móveis.</h1>
-  <p style="max-width:118mm;text-align:right">Dois ambientes por folha, com o que a Valvic executa
-  ali e o que entra no mesmo contrato. Cada móvel foi levantado sobre o detalhamento executivo.
+  <p style="max-width:118mm;text-align:right">Quatro ambientes por folha, com o que a Valvic
+  executa ali e o que entra no mesmo contrato. Cada móvel foi levantado sobre o detalhamento executivo.
   <b>A pedra, os eletrodomésticos e a elétrica não entram no escopo</b> — a caixaria sai nivelada
   e pronta para recebê-los.</p>
  </div>
  <div class="idx" style="margin-top:8mm">%s</div>
 </div>""" % (N_MOV, rows), n='06'))
 
-# 07 e 08 · dois ambientes por página ────────────────────────────────────────
+# 07 a 09 · QUATRO ambientes por página ──────────────────────────────────────
+# ⭐ [Jonathan 11/12] "ajuste o layout com 4 ambientes em cada pagina".
+#   Doze ambientes passam de seis folhas para três. O bloco é o mesmo .duo,
+#   com duas linhas em vez de uma.
+#   Em meia folha não cabe a nota do ambiente nem a descrição inteira de cada
+#   móvel: a descrição entra CORTADA NA PRIMEIRA ORAÇÃO, que é o que explica
+#   o móvel sem explicar o projeto. O resto volta na reunião.
+
+def curto(desc, lim=96):
+    """A primeira oração da descrição, sem deixar tag aberta."""
+    t, fora, corte = desc.replace('\n', ' '), True, None
+    for k, c in enumerate(t):
+        if   c == '<': fora = False
+        elif c == '>': fora = True
+        elif c == '.' and fora and k > 28:
+            corte = k + 1; break
+    t = t[:corte] if corte else t
+    if len(t) > lim + 40 and corte is None:
+        t = t[:lim].rsplit(' ', 1)[0] + '…'
+    # fecha o que tiver ficado aberto
+    for tag in ('b', 'i'):
+        if t.count('<%s>' % tag) > t.count('</%s>' % tag):
+            t += '</%s>' % tag
+    return ' '.join(t.split())
+
+
 def bloco(n, a, pg, lado):
     d = AMB[a]
-    lis = ''.join('<li><b>%s.</b> %s</li>' % (nome, desc) for nome, desc in d['itens'])
-    rod = ('<div class="pgl">%s</div><div class="pg"></div>' % RODAPE) if lado == 0 else \
-          ('<div class="pg">%s</div>' % pg)
+    # o número do item casa com a prancha; o nome é o que o cliente lê.
+    # ⛔ nem todo móvel tem número: a porta da sala não está na legenda de
+    #   nenhuma das duas pranchas, e partir o nome dela no " · " quebrava a
+    #   linha ao meio.
+    lis = ''
+    for nome, desc in d['itens']:
+        num, _, mov = nome.partition(' · ')
+        m = re.fullmatch(r'(?:Item\s+)?(\d+|P\d|EST\d)', num)
+        if m: tag = '<span class="it">%s</span>' % m.group(1)
+        else: tag, mov = '', nome
+        lis += '<li>%s<b>%s.</b> %s</li>' % (tag, mov, curto(desc))
     return """<section>
  <div class="ph%s" style="background-image:url('%s')"><div class="lbl">%s</div></div>
  <div class="in">
   <div class="num">%02d</div>
-  <div class="eyebrow" style="letter-spacing:.3em;font-size:7.5px">AMBIENTE</div>
   <h1>%s</h1>
+  <div class="cham">%s</div>
   <ul>%s</ul>
-  <div class="note"><h4>%s</h4><p>%s</p></div>
   <div class="mat">%s</div>
- </div>%s</section>""" % (' dw' if d.get('dw') else '', b64(d['img']), d['lbl'], n,
-                          d['nome'], lis, d['nota'][0], d['nota'][1], d['mat'], rod)
+ </div></section>""" % (' dw' if d.get('dw') else '', b64(d['img']), d['lbl'], n,
+                        d['nome'], d['chamada'], lis, d['mat'])
 
 
-def solo(n, a, pg):
-    d = AMB[a]
-    lis = ''.join('<li><b>%s.</b> %s</li>' % (nome, desc) for nome, desc in d['itens'])
-    return """<div class="solo">
- <div class="ph%s" style="background-image:url('%s')"><div class="lbl">%s</div></div>
- <div class="col">
-  <div class="num">%02d</div>
-  <div class="eyebrow" style="letter-spacing:.3em">AMBIENTE</div>
-  <h1>%s</h1>
-  <ul>%s</ul>
-  <div class="note" style="margin-top:6mm"><h4>%s</h4><p>%s</p></div>
-  <div class="mat">%s</div>
-  <div class="cfoot"><span>%s</span><span>%s</span></div>
- </div>
-</div>""" % (' dw' if d.get('dw') else '', b64(d['img']), d['lbl'], n, d['nome'], lis,
-             d['nota'][0], d['nota'][1], d['mat'], RODAPE, pg)
-
-
-for i in range(0, len(ORDEM), 2):
-    pg = '%02d' % (7 + i // 2)
-    par = ORDEM[i:i + 2]
-    if len(par) == 1:
-        P.append(page(solo(i + 1, par[0], pg), foot=False))
-    else:
-        t = ' tight' if max(len(AMB[a]['itens']) for a in par) >= 7 else ''
-        P.append(page('<div class="duo%s">%s</div>'
-                      % (t, ''.join(bloco(i + j + 1, a, pg, j) for j, a in enumerate(par))),
-                      foot=False))
+for i in range(0, len(ORDEM), 4):
+    pg  = '%02d' % (7 + i // 4)
+    qua = ORDEM[i:i + 4]
+    P.append(page('<div class="duo quad">%s</div>'
+                  % ''.join(bloco(i + j + 1, a, pg, j) for j, a in enumerate(qua)),
+                  n=pg))
 
 # 09 · a ferragem ────────────────────────────────────────────────────────────
 # ⭐ [Jonathan 03/12] "na pagina 9 retire os quantitativos de ferragens, e
@@ -761,7 +791,7 @@ P.append(page("""<div class="pad">
 #   comparação que importa passa a ser outra — e é a que o cliente de fato faz
 #   quando pede três orçamentos.
 linhas_cmp = [
-    ('Quem responde pelo móvel', 'A Valvic, uma só', 'Cada ofício, o seu', True),
+    ('Quem responde pelo móvel', 'A Valvic, uma só', 'Cada um pelo seu', True),
     ('Garantia sobre a ferragem', '30 anos · Blum', 'A do fabricante', True),
     ('Garantia sobre a marcenaria', '5 anos', '90 dias a 1 ano', False),
     ('Fábrica', 'Própria', 'Terceirizada', False),
@@ -780,7 +810,7 @@ P.append(page("""<div class="pad">
   <table class="cmp">
    <tr><th style="text-align:left;border-bottom:1px solid #1C1916"></th>
        <th style="background:var(--cream);border-bottom:1px solid #1C1916">ESTA PROPOSTA</th>
-       <th style="border-bottom:1px solid #1C1916">O ARRANJO COMUM</th></tr>
+       <th style="border-bottom:1px solid #1C1916">OFÍCIO POR OFÍCIO</th></tr>
    %s
   </table>
   <div>

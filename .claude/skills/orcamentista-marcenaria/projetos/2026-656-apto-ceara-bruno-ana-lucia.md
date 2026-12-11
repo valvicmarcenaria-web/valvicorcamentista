@@ -687,7 +687,7 @@ e a MC volta para perto de 40%. Vale decidir qual das duas coisas é.
 > 20% mais 4 de 20% 60/90/120/150 · monte apenas na Blum"*
 
 `projetos/656-ceara/build-proposta.py` + `texto.py` + `img/`
-→ `proposta-ceara.pdf` (18 folhas · 2,5 MB)
+→ `proposta-ceara.pdf` (**15 folhas** · 2,5 MB)
 
 **BLUM · MC 40% → R$ 354.220** · prazo **120 a 150 dias** · entrada de 20% e
 quatro parcelas de 20% em 60/90/120/150.
@@ -702,13 +702,13 @@ quatro parcelas de 20% em 60/90/120/150.
 | 04 | doze etapas, um só responsável | `.steps` |
 | 05 | quem responde | — |
 | 06 | índice dos doze ambientes | `.idx` **duas colunas** |
-| 07–12 | **os doze ambientes**, dois por folha | `.duo` |
-| 13 | a ferragem | `.cols3` + `.strip dois` |
-| 14 | Blum, folha de produto | `.prod` + `.ims` + `.faixa` |
-| 15 | investimento ambiente a ambiente | `.tbl` + `.strip` |
-| 16 | a decisão e a garantia | `.cmp` |
-| 17 | prazo, pagamento e fronteiras | `.cond` + `.sign` |
-| 18 | contracapa | `.cover` |
+| 07–09 | **os doze ambientes**, **quatro por folha** | `.duo.quad` |
+| 10 | a ferragem | `.cols3` + `.strip dois` |
+| 11 | Blum, folha de produto | `.prod` + `.ims` + `.faixa` |
+| 12 | investimento ambiente a ambiente | `.tbl` + `.strip` |
+| 13 | a decisão e a garantia | `.cmp` |
+| 14 | prazo, pagamento e fronteiras | `.cond` + `.sign` |
+| 15 | contracapa | `.cover` |
 
 ⭐ **O `.idx` voltou a DUAS COLUNAS**, que é como foi desenhado no caderno da
 Karylen para 15 ambientes. A classe `.larga`, de uma coluna, era a adaptação
@@ -748,6 +748,55 @@ fechar em 120, são **20% recebidos um mês depois de entregue**. Do lado do
 cliente é argumento forte; do nosso, é caixa depois do custo todo gasto. Está
 assim porque foi pedido assim — se a preferência for receber dentro do prazo,
 a escada vira 30/60/90/120.
+
+---
+
+## ✂️ AJUSTES DE LAYOUT [Jonathan 11/12/2026]
+
+> *"O A R R A N J O C O M U M nao ficou um termo legal · ajuste o layout com 4
+> ambientes em cada pagina"*
+
+### 1. O rótulo da coluna de comparação
+
+A folha da decisão opõe duas colunas. A da direita chamava-se **"O ARRANJO
+COMUM"** — que soa a jargão e, pior, qualifica o cliente que contratou assim.
+
+**Virou "OFÍCIO POR OFÍCIO"**, que descreve o cenário em vez de julgá-lo e
+amarra com a folha 03, que já fala da *costura entre os ofícios*. A primeira
+linha da tabela foi junto: *"Cada ofício, o seu"* → **"Cada um pelo seu"**.
+
+### 2. Quatro ambientes por folha
+
+**De 18 folhas para 15.** Os doze ambientes passaram de seis folhas (`.duo`,
+dois por folha) para **três** (`.duo.quad`, quatro por folha).
+
+⭐ **O bloco não mudou.** É o mesmo `.duo` do caderno da Karylen, com
+`grid-template-rows:1fr 1fr` — duas linhas em vez de uma. Não se inventou
+layout; estendeu-se o que já existia.
+
+**O que não cabe em meia folha:**
+
+| sai | fica |
+|---|---|
+| a nota do ambiente (`.note`) | a **chamada**, em itálico |
+| a descrição inteira de cada móvel | a **primeira oração** dela |
+
+A função `curto()` corta a descrição no primeiro ponto final que esteja fora
+de tag HTML e fecha o `<b>` ou `<i>` que tenha ficado aberto. *"4,24 de frente
+em dois trechos, sobre sóculo de 24."* explica o móvel sem explicar o projeto
+— o resto volta na reunião.
+
+⛔ **Duas armadilhas que apareceram ao montar a grade:**
+
+1. **O rodapé caiu no meio da folha.** Na versão de dois ambientes cada célula
+   carregava o seu (`.pgl` / `.pg`); com duas linhas, o da primeira linha
+   aparecia no meio da página. Passou a ser o `.foot` da página, e as células
+   de baixo ganharam `padding-bottom:13mm` para não escrever por cima dele.
+2. **Nem todo móvel tem número de item.** O rótulo parte o nome no `·` para pôr
+   o número em dourado — e a **porta da sala**, que não está na legenda de
+   nenhuma das duas pranchas, virava *"Porta com painel"* em dourado mais
+   *"estar íntimo × sala de jantar"* em negrito. Agora só parte quando o
+   prefixo casa com `Item NN`, `P1` ou `EST4`.
 
 ---
 
