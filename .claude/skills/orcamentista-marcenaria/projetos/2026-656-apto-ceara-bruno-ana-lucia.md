@@ -459,6 +459,102 @@ Melamínico Fosco. **São piso, não teto.**
 
 ---
 
+## 📐 BLUM · MC 40% — a grade pedida [11/12/2026]
+
+> *"quero os valores de todos os ambientes em ferragens Blum em 40%"*
+
+# **R$ 376.610**
+
+Custo direto R$ 135.912 · MC conferida 40,0% · preço por chapa R$ 2.671 ·
+preço por m² de ambiente R$ 2.102.
+
+| ambiente | **BLUM 40%** | Häfele 35% (fechado) | Δ |
+|---|--:|--:|--:|
+| 01 Cozinha | **70.390** | 53.690 | +16.700 |
+| 05 Closet suíte | **61.920** | 44.140 | +17.780 |
+| 07 Escritório | **45.720** | 36.810 | +8.910 |
+| 09 Quarto Gabriel | **36.900** | 24.580 | +12.320 |
+| 10 Quarto Gustavo | **36.160** | 25.990 | +10.170 |
+| 12 Sala estar/jantar | **35.030** | 30.170 | +4.860 |
+| 11 Estar íntimo | **28.660** | 24.560 | +4.100 |
+| 02 Área de serviço | **15.170** | 11.620 | +3.550 |
+| 04 Banho master | **14.080** | 10.730 | +3.350 |
+| 13 Circulação | **13.560** | 10.890 | +2.670 |
+| 06 Suíte master | **9.980** | 8.770 | +1.210 |
+| 08 Banho semi suíte | **9.040** | 7.560 | +1.480 |
+| **TOTAL** | **376.610** | 289.510 | **+87.100** |
+
+### Item a item · Blum 40%
+
+| ambiente | item | R$ |
+|---|---|--:|
+| **Cozinha** | 16 · Armário inferior sob bancada | 19.360 |
+| | 15 · Cristaleira | 13.810 |
+| | 12 · Armário com nicho central | 9.850 |
+| | 17 · Armário superior sobre bancada | 7.700 |
+| | 13 · Torre de forno e microondas | 7.650 |
+| | 18 · Armário da geladeira | 4.350 |
+| | 19 · Banco do canto alemão | 2.790 |
+| | P1 · Porta de correr | 2.570 |
+| | 14 · Estante de nichos do canto alemão | 2.310 |
+| **Closet** | 05 · Closet ELA | 25.970 |
+| | 06 · Closet ELE | 25.970 |
+| | 07 · Módulo central com portas de espelho | 9.980 |
+| **Escritório** | 22 · Armário com porta de banheiro integrada | 22.410 |
+| | 21 · Painel da escrivaninha | 12.760 |
+| | 20 · Painéis com nichos | 10.550 |
+| **Gabriel** | 24 · Armário em L | 30.340 |
+| | 25 · Escrivaninha, banco e painel da janela | 6.560 |
+| **Gustavo** | 27 · Armário de 4 portas e 8 gavetas | 22.310 |
+| | 26 · Composição em U com nicho central | 13.850 |
+| **Sala** | 30 · Estante de 365 com espelho nos nichos | 30.010 |
+| | 31 · Complementação da marcenaria existente | 5.020 |
+| **Estar íntimo** | 28 · Estante de 298 com portas de palha | 18.710 |
+| | 29 · Estante de 185 com vão de TV | 9.950 |
+| **Área de serviço** | 09 · Armário com cabideiro e 2 gavetões | 11.140 |
+| | 08 · Armário sob a bancada | 2.650 |
+| | 10 · Prateleiras | 1.380 |
+| **Suíte master** | EST4 · Estante divisória ripada | 9.980 |
+| **Banho master** | 02 · Espelheira | 7.740 |
+| | 01 · Armário sob a bancada | 6.340 |
+| **Circulação** | 32 · Novas portas do armário | 7.530 |
+| | 33 · Novas portas do segundo armário | 6.030 |
+| **Banho semi suíte** | 03 · Armário sob a bancada | 4.530 |
+| | 04 · Espelheira | 4.510 |
+
+### ⭐ A 40% volta a existir folga para negociar
+
+| | preço | MC |
+|---|--:|--:|
+| tabela | 376.610 | 40,0% |
+| −3% | 365.312 | 38,9% |
+| −5% | 357.780 | 38,1% |
+| −7% | 350.247 | 37,3% |
+| −10% | 338.949 | 36,0% |
+
+**Folga até o piso de 35%: R$ 45.830 (12,2% do preço)** — dá para fechar em
+R$ 330.780 sem furar o piso. A 35% essa folga é zero.
+
+### As quatro combinações apuradas
+
+| | MC 35% | MC 40% |
+|---|--:|--:|
+| **HÄFELE** | **289.510** ← fechado | 329.640 |
+| **BLUM** | 330.770 | **376.610** ← esta grade |
+
+⭐ **O motor agora aceita a combinação pela linha de comando**, para não ter de
+editar constante a cada pergunta — mesmo padrão do `--ancora` da Sophia:
+
+```
+python3 itens.py                         → o fechado: Häfele, MC 35%
+python3 itens.py --cenario blum --mc 40  → esta grade
+```
+
+O **padrão não muda**: continua Häfele a 35%, e o relatório avisa em vermelho
+quando está rodando uma simulação.
+
+---
+
 ## ⬜ ESTADO DO LEVANTAMENTO
 
 | | |

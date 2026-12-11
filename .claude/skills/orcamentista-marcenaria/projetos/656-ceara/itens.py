@@ -788,6 +788,19 @@ BASE     = M.base(parcelas=0, rt=RT_ON, vendedor=VEND_ON)
 MC_ALVO  = 0.35
 CENARIO  = 'haf'                 # o cenário fechado com o cliente
 MC_ANT   = 0.40                  # a MC da revisão 01, para a leitura do delta
+
+# ⭐ Cenário e MC pela linha de comando, para não editar constante a cada
+#   pergunta — mesmo padrão do `--ancora` da proposta da Sophia:
+#       python3 itens.py                        → o fechado: Häfele, MC 35%
+#       python3 itens.py --cenario blum --mc 40 → Blum, MC 40%
+#   O PADRÃO NÃO MUDA. Trocar o fechado é mexer nas duas linhas acima.
+if '--mc' in sys.argv:
+    MC_ALVO = float(sys.argv[sys.argv.index('--mc')+1].replace(',', '.'))/100
+if '--cenario' in sys.argv:
+    CENARIO = sys.argv[sys.argv.index('--cenario')+1].lower()[:4]
+    CENARIO = 'blum' if CENARIO.startswith('b') else 'haf'
+FECHADO  = (CENARIO, MC_ALVO) == ('haf', 0.35)
+NOME_CEN = 'BLUM' if CENARIO == 'blum' else 'HÄFELE'
 C_HAF, C_BLUM = custos('haf'), custos('blum')
 
 preco = lambda custo: round(custo/(BASE - MC_ALVO)/10)*10
@@ -809,8 +822,14 @@ if __name__ == '__main__':
     print('Dubal Arquitetura e Design · rev. R04 · 22 pranchas A2 · 13 ambientes')
     print(f'base de encargos {BASE*100:.2f}% · RT de {RT_ON*100:.0f}% · '
           f'SEM comissão de vendedor')
-    print(f'⭐ CENÁRIO FECHADO: HÄFELE · MC alvo {MC_ALVO:.0%} '
-          f'(= o PISO da casa; a faixa ideal é {M.MC_IDEAL[0]:.0%} a {M.MC_IDEAL[1]:.0%})')
+    print(f'⭐ {"CENÁRIO FECHADO" if FECHADO else "SIMULAÇÃO"}: {NOME_CEN} · '
+          f'MC alvo {MC_ALVO:.0%}'
+          + (f' (= o PISO da casa; a faixa ideal é {M.MC_IDEAL[0]:.0%} a '
+             f'{M.MC_IDEAL[1]:.0%})' if MC_ALVO <= M.MC_PISO else
+             f' (faixa ideal da casa: {M.MC_IDEAL[0]:.0%} a {M.MC_IDEAL[1]:.0%})'))
+    if not FECHADO:
+        print('   ⚠ O fechado com o cliente segue HÄFELE a 35%. Isto é uma '
+              'simulação pedida.')
     print('═'*W)
 
     # ── 1. chapas por cor ───────────────────────────────────────────────────
@@ -940,32 +959,52 @@ if __name__ == '__main__':
           f'{M.mc(T_HAF, C_HAF["CD"], 0, RT_ON, VEND_ON):>14.1%}'
           f'{M.mc(T_BLUM, C_BLUM["CD"], 0, RT_ON, VEND_ON):>14.1%}'
           f'{"35% piso · 40% alvo":>21}')
-    print(f'\n  ⚠ A 35% o projeto encosta no PISO das duas réguas, não no meio:')
-    print(f'    R$ {br(T_HAF/tot_ch)} por chapa contra um piso de 2.000, e '
-          f'R$ {br(T_HAF/AREA_M2)} por m²')
-    print(f'    contra um piso de 1.500. Não é preço caro — é preço de piso, '
-          f'e some\n    a folga que havia a 40%.')
+    TC, CDC = (T_BLUM, C_BLUM['CD']) if CENARIO == 'blum' else (T_HAF, C_HAF['CD'])
+    if MC_ALVO <= M.MC_PISO:
+        print(f'\n  ⚠ A {MC_ALVO:.0%} o projeto encosta no PISO das duas réguas, '
+              f'não no meio:')
+        print(f'    R$ {br(TC/tot_ch)} por chapa contra um piso de 2.000, e '
+              f'R$ {br(TC/AREA_M2)} por m²')
+        print(f'    contra um piso de 1.500. Não é preço caro — é preço de piso.')
+    else:
+        print(f'\n  As duas réguas caem dentro da faixa nos dois cenários. '
+              f'O número grande vem\n  do tamanho do projeto, não de margem '
+              f'fora de lugar.')
 
-    # ── 9. o que a revisão 02 mudou ─────────────────────────────────────────
-    p40 = sum(round(C_HAF['cdi'][k]/(BASE - MC_ANT)/10)*10 for k in MOVEIS)
-    print(f'\n■ O QUE A REVISÃO 02 MUDOU — de MC {MC_ANT:.0%} para {MC_ALVO:.0%}\n')
-    print(f'  {"Häfele · MC 40% (revisão 01)":<44} R$ {br(p40):>9}')
-    print(f'  {"Häfele · MC 35% (revisão 02, fechada)":<44} R$ {br(T_HAF):>9}')
-    print(f'  {"-"*58}')
-    print(f'  {"diferença":<44} R$ {br(p40-T_HAF):>9}   ({T_HAF/p40-1:+.0%})')
-    print(f'\n  São R$ {br(p40-T_HAF)} de margem a menos no mesmo escopo. '
-          f'A 35% a casa entrega\n  no piso da faixa ideal: '
-          f'CADA PONTO DE DESCONTO A PARTIR DAQUI FURA O PISO.')
+    # ── 9. a folga para desconto ────────────────────────────────────────────
+    print(f'\n■ ATÉ ONDE DÁ PARA DESCONTAR — {NOME_CEN} · MC {MC_ALVO:.0%}\n')
+    print(f'  {"preço de tabela":<30} R$ {br(TC):>9}   MC '
+          f'{M.mc(TC, CDC, 0, RT_ON, VEND_ON):>5.1%}')
     for d in (0.03, 0.05, 0.07, 0.10):
-        pd_ = T_HAF*(1-d)
-        print(f'     desconto de {d:>4.0%} → R$ {br(pd_):>9}   '
-              f'MC cai para {M.mc(pd_, C_HAF["CD"], 0, RT_ON, VEND_ON):>5.1%}'
-              f'{"   ⛔ abaixo do piso" if M.mc(pd_, C_HAF["CD"], 0, RT_ON, VEND_ON) < M.MC_PISO else ""}')
+        pd_  = TC*(1-d)
+        mc_  = M.mc(pd_, CDC, 0, RT_ON, VEND_ON)
+        print(f'  {"desconto de %.0f%%" % (d*100):<30} R$ {br(pd_):>9}   '
+              f'MC {mc_:>5.1%}'
+              f'{"   ⛔ abaixo do piso de 35%" if mc_ < M.MC_PISO else ""}')
+    # preço que ainda entrega a MC de piso = TC × (BASE−MC_alvo)/(BASE−MC_piso)
+    folga = TC*(1 - (BASE - MC_ALVO)/(BASE - M.MC_PISO))
+    print(f'\n  Folga até o piso de {M.MC_PISO:.0%}: '
+          + (f'R$ {br(folga)} ({folga/TC:.1%} do preço) — '
+             f'dá para fechar em R$ {br(TC-folga)}.' if folga >= 1 else
+             '⛔ NENHUMA. O preço já ESTÁ no piso.'))
+
+    # ── 10. as combinações apuradas ─────────────────────────────────────────
+    print(f'\n■ AS QUATRO COMBINAÇÕES APURADAS\n')
+    print(f'  {"":<22}{"MC 35%":>14}{"MC 40%":>14}')
+    print('  ' + '-'*(22+14+14))
+    for nome, C in (('HÄFELE', C_HAF), ('BLUM', C_BLUM)):
+        linha = [sum(round(C['cdi'][k]/(BASE - m)/10)*10 for k in MOVEIS)
+                 for m in (0.35, 0.40)]
+        marca = ['', '']
+        for i, m in enumerate((0.35, 0.40)):
+            if (nome == NOME_CEN) and abs(m - MC_ALVO) < 1e-9: marca[i] = ' ←'
+        print(f'  {nome:<22}{br(linha[0]):>12}{marca[0]:<2}'
+              f'{br(linha[1]):>12}{marca[1]:<2}')
 
     print(f'\n{"═"*W}')
-    print(f'  HÄFELE  R$ {br(T_HAF):>9}      BLUM  R$ {br(T_BLUM):>9}      '
-          f'custo direto R$ {br(C_HAF["CD"]):>8} / {br(C_BLUM["CD"]):>8}')
+    print(f'  ⭐ {NOME_CEN} · MC {MC_ALVO:.0%}  →  R$ {br(TC):>9}       '
+          f'(o outro cenário: R$ {br(T_HAF if CENARIO == "blum" else T_BLUM)})')
     print(f'  {len(MOVEIS)} itens · {len(AMBS)} ambientes com escopo '
           f'(o quarto de serviço não tem) · {tot_ch} chapas · '
-          f'{tot_m2:.0f} m² líquidos · HÄFELE · MC {MC_ALVO:.0%}')
+          f'{tot_m2:.0f} m² líquidos · {NOME_CEN} · MC {MC_ALVO:.0%}')
     print('═'*W)
