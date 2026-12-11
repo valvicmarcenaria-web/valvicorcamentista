@@ -687,7 +687,7 @@ e a MC volta para perto de 40%. Vale decidir qual das duas coisas é.
 > 20% mais 4 de 20% 60/90/120/150 · monte apenas na Blum"*
 
 `projetos/656-ceara/build-proposta.py` + `texto.py` + `img/`
-→ `proposta-ceara.pdf` (**15 folhas** · 2,5 MB)
+→ `proposta-ceara.pdf` (**14 folhas** · 2,5 MB)
 
 **BLUM · MC 40% → R$ 354.220** · prazo **120 a 150 dias** · entrada de 20% e
 quatro parcelas de 20% em 60/90/120/150.
@@ -701,7 +701,6 @@ quatro parcelas de 20% em 60/90/120/150.
 | 03 | a Valvic — quatro cartões | `.cards` |
 | 04 | doze etapas, um só responsável | `.steps` |
 | 05 | quem responde | — |
-| 06 | índice dos doze ambientes | `.idx` **duas colunas** |
 | 07–09 | **os doze ambientes**, **quatro por folha** | `.duo.quad` |
 | 10 | a ferragem | `.cols3` + `.strip dois` |
 | 11 | Blum, folha de produto | `.prod` + `.ims` + `.faixa` |
@@ -797,6 +796,55 @@ em dois trechos, sobre sóculo de 24."* explica o móvel sem explicar o projeto
    nenhuma das duas pranchas, virava *"Porta com painel"* em dourado mais
    *"estar íntimo × sala de jantar"* em negrito. Agora só parte quando o
    prefixo casa com `Item NN`, `P1` ou `EST4`.
+
+---
+
+## ✂️ TERCEIRA RODADA DE AJUSTES [Jonathan 11/12/2026]
+
+> *"tire as medidas dos itens · pode tirar a pagina 5 tbm · e tirar essa coluna
+> O F Í C I O P O R O F Í C I O"*
+
+**De 15 folhas para 14.**
+
+### 1. Sem medidas nos itens
+
+As descrições dos 32 móveis foram reescritas sem uma única cota. *"4,24 de
+frente em dois trechos, sobre sóculo de 24"* virou **"Em dois trechos, sobre
+sóculo"**; *"Coluna de 94 por 2,77 de altura"* virou **"Do chão ao teto"**.
+
+⭐ **Os nomes dos itens também carregavam medida** — "Estante de 298 com portas
+de palha", "Estante de 185 com vão de TV", "Armário de 4 portas e 8 gavetas".
+Renomeados **nos dois arquivos ao mesmo tempo**, porque o build valida que
+`itens.py` e `texto.py` falam dos mesmos móveis e a validação quebraria.
+
+⭐ **As chamadas dos ambientes foram junto.** O pedido era "dos itens", mas
+deixar *"Seis metros e onze de parede em dois lados"* logo acima de uma lista
+sem cota nenhuma ficava incoerente. Virou **"Marcenaria em dois lados"**.
+
+**O que ainda tem número, de propósito:**
+
+| onde | o quê | por quê |
+|---|---|---|
+| tarja de cada ambiente | `19,40 m² · PÉ-DIREITO 2,77` | é a **área do ambiente**, da planta da Dubal — não é medida de móvel nossa |
+| elevação do closet | as cotas da prancha | é a imagem técnica, e o closet é o único ambiente **sem render** |
+| folha da ferragem | 54 caixas de gaveta · 217 dobradiças | é quantidade, não dimensão |
+
+### 2. Saiu a folha "quem responde"
+
+Repetia o argumento do interlocutor único, que já está nos cartões da folha 03
+e na caixa **UM INTERLOCUTOR** da folha de condições. A constante `QUEM` do
+build ficou sem uso.
+
+### 3. Saiu a coluna de comparação
+
+A folha da decisão opunha **ESTA PROPOSTA** × **OFÍCIO POR OFÍCIO**. A segunda
+coluna saiu inteira, e com ela o sentido de confronto: o título passou de
+*"O que você está comparando quando compara preço"* para **"O que está
+contratado, escrito pelo nome"**.
+
+O bloco `.cmp` continua — ganhou o modificador `.una`, que dá à coluna de valor
+o espaço da que saiu. Entrou também a linha **"Instalação e regulagem · 2
+anos"**, que antes só aparecia no texto da garantia.
 
 ---
 

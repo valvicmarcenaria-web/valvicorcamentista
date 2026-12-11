@@ -316,7 +316,7 @@ a(K, 18, 'Porta de abrir',           44, 63, 2, 4)
 a(K, 15, 'Prateleira interna',     42.2, 53, 2, 1)
 f(K, dobr=4, puxador=2)
 
-K = 'Item 09 · Armário com cabideiro e 2 gavetões'; mov(K, '02 Área de serviço', GIA)
+K = 'Item 09 · Armário com cabideiro e gavetões'; mov(K, '02 Área de serviço', GIA)
 # E4: 215 de frente · duas alturas na legenda, 147 (cabideiro) + 71 (gavetões),
 # profundidade 55.
 a(K, 15, 'Lateral e divisória',     218, 55, 3, 1)
@@ -466,7 +466,7 @@ a(K, 18, 'Retorno E4 · painel',      40, 240, 1, 4)
 gaveta(K, 4, 66, 55, alt=15, h_frente=18)
 f(K, cava=4)                        # DET.01 — a cava é usinada na frente
 
-K = 'Item 22 · Troca de portas do armário da E2'; mov(K, '07 Escritório', BRU)
+K = 'Item 22 · Troca de portas do armário'; mov(K, '07 Escritório', BRU)
 # ⭐⭐ [Jonathan 11/12/2026] "no escritório o armário da elevação 2 vamos apenas
 #   fazer as trocas de portas e dobradiças." O CORPO FICA: laterais, fundo,
 #   prateleiras, maleiros, base, tampo, rodapé e rodateto saem do escopo.
@@ -610,7 +610,7 @@ a(K,  6, 'Coluna E4 · fundo',        54, 247, 1, 0, OCR)
 a(K, 18, 'Rodapé',                  322, 5, 1, 1)
 f(K, dobr=12, puxador=6, cava=6)     # Zen Coin Kids Giallo + cava do DET.03
 
-K = 'Item 27 · Armário de 4 portas e 8 gavetas'; mov(K, '10 Quarto Gustavo', OFW)
+K = 'Item 27 · Armário de portas e gavetas'; mov(K, '10 Quarto Gustavo', OFW)
 # E2: 210 de frente × 260 × 65 — 4 PORTAS DE ABRIR de 48,5 × 170 + 8 GAVETAS
 # inferiores (2 colunas × 4, 20 de altura). Dobradiças com amortecedor ·
 # DET.01 rodateto · DET.02 rodapé.
@@ -633,7 +633,7 @@ f(K, dobr=8, puxador=12, cabide=2)
 # ════════════════════════════════════════════════════════════════════════════
 NUV = 'Berneck Nude Vel'
 
-K = 'Item 28 · Estante de 298 com portas de palha'; mov(K, '11 Estar íntimo', NUV)
+K = 'Item 28 · Estante com portas de palha'; mov(K, '11 Estar íntimo', NUV)
 # 298 × 260 × 40 — 3 módulos de 86 entre montantes de 10 (DET.01: 3+4+3),
 # 6 níveis de prateleiras (24/29/29/22/29/29/35 = 198 de altura útil),
 # base com 6 PORTAS DE ABRIR de 43 × 60 com TELA TIPO PALHA (DET.02:
@@ -648,7 +648,7 @@ a(K, 15, 'Base · divisória',         60, 38, 3, 1)
 ter(K, 6*PALHA_PT)
 f(K, dobr=12, puxador=6)
 
-K = 'Item 29 · Estante de 185 com vão de TV'; mov(K, '11 Estar íntimo', NUV)
+K = 'Item 29 · Estante com vão de TV'; mov(K, '11 Estar íntimo', NUV)
 # 185 × 260 × 40 — 2 módulos de 77,5 entre montantes de 10, VÃO CENTRAL DE TV
 # de ≈155 × 87 com SUPORTE ESTRUTURAL POSTERIOR, 2 portas inferiores de
 # 77,5 × 60 com tela palha, FIXAÇÕES OCULTAS.
@@ -707,7 +707,7 @@ ter(K, 420.0)                   # ★ kit de correr embutido para folha de MDF
 # ════════════════════════════════════════════════════════════════════════════
 SIM = 'Similar ao existente (a confirmar)'
 
-K = 'Item 32 · Novas portas do armário da circulação'; mov(K, '13 Circulação', SIM)
+K = 'Item 32 · Novas portas do armário maior'; mov(K, '13 Circulação', SIM)
 # ≈ 250 de frente × ≈ 230 de altura — 5 portas de giro de ≈ 50 × 230.
 a(K, 18, 'Porta de giro',            50, 230, 5, 4)
 f(K, dobr=15, puxador=5)

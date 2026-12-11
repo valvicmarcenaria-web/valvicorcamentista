@@ -225,6 +225,7 @@ p{font-size:10.5px;line-height:1.68;color:var(--muted)}
 .duo.quad .ph{height:40mm}
 .duo.quad .ph .lbl{font-size:6.2px;padding:4px 9px;letter-spacing:.16em}
 .duo.quad .in{padding:5mm 9mm 0 9mm}
+.cmp.una td.a,.cmp.una th:nth-child(2){width:52%}
 .duo.quad li .it{font-family:Georgia,serif;color:var(--goldlt);font-size:7.6px;
                  margin-right:5px}
 .duo.quad .num{font-size:13px}
@@ -506,34 +507,12 @@ P.append(page("""<div class="pad">
  <div class="steps">%s</div>
 </div>""" % cols, n='04'))
 
-# 05 · quem responde ─────────────────────────────────────────────────────────
-P.append(page("""<div style="display:flex;height:100%%">
- <div style="width:46%%;padding:16mm 11mm 14mm 18mm;display:flex;flex-direction:column">
-  <div class="eyebrow ln">QUEM RESPONDE</div>
-  <h1 style="margin-top:8mm;font-size:28px">Uma arquiteta responsável, do começo ao fim</h1>
-  <p class="lead" style="margin-top:7mm">Do orçamento aprovado à entrega, o seu projeto tem uma
-  arquiteta responsável. É ela que está na obra no dia da medição, detalha a execução junto com a
-  %s, confere o móvel montado na fábrica e está na sua casa no dia da instalação.</p>
-  <p style="margin-top:5mm">Você não explica o seu projeto duas vezes. Fala sempre com a mesma
-  pessoa — e essa pessoa conhece o projeto inteiro, não um ambiente dele.</p>
-  <div class="note" style="margin-top:auto">
-   <h4>O QUE ISSO MUDA NA PRÁTICA</h4>
-   <p>Quando o espelho da espelheira chega com 3 mm a mais, não é você que descobre. Quando a
-   pedra atrasa e a caixaria da cozinha depende dela, a data se reorganiza dentro da nossa casa,
-   não na sua.</p>
-  </div>
-  <div style="display:flex;justify-content:space-between;font-size:7.5px;letter-spacing:.2em;
-       color:#A8A49C;margin-top:7mm">
-   <span>%s</span><span>05</span></div>
- </div>
- <div style="width:54%%;background-size:cover;background-position:center;position:relative;
-      background-image:url('%s')">
-  <div style="position:absolute;left:0;bottom:11mm;background:rgba(36,31,27,.88);color:#EDE7DC;
-       font-size:8px;letter-spacing:.2em;padding:7px 16px;font-weight:700">ESTAR ÍNTIMO</div>
- </div>
-</div>""" % (ARQ, RODAPE, b64(QUEM)), foot=False))
+# ⛔ [Jonathan 11/12] "pode tirar a pagina 5 tbm" — saiu a folha "quem
+#   responde", que repetia o argumento do interlocutor único já feito nos
+#   cartões da folha 03 e na caixa UM INTERLOCUTOR da folha de condições.
+#   A constante QUEM deixou de ser usada.
 
-# 06 · índice dos ambientes ──────────────────────────────────────────────────
+# 05 · índice dos ambientes ──────────────────────────────────────────────────
 rows = ''
 for n, a in enumerate(ORDEM, 1):
     d = AMB[a]
@@ -557,9 +536,9 @@ P.append(page("""<div class="pad">
   e pronta para recebê-los.</p>
  </div>
  <div class="idx" style="margin-top:8mm">%s</div>
-</div>""" % (N_MOV, rows), n='06'))
+</div>""" % (N_MOV, rows), n='05'))
 
-# 07 a 09 · QUATRO ambientes por página ──────────────────────────────────────
+# 06 a 08 · QUATRO ambientes por página ──────────────────────────────────────
 # ⭐ [Jonathan 11/12] "ajuste o layout com 4 ambientes em cada pagina".
 #   Doze ambientes passam de seis folhas para três. O bloco é o mesmo .duo,
 #   com duas linhas em vez de uma.
@@ -611,7 +590,7 @@ def bloco(n, a, pg, lado):
 
 
 for i in range(0, len(ORDEM), 4):
-    pg  = '%02d' % (7 + i // 4)
+    pg  = '%02d' % (6 + i // 4)
     qua = ORDEM[i:i + 4]
     P.append(page('<div class="duo quad">%s</div>'
                   % ''.join(bloco(i + j + 1, a, pg, j) for j, a in enumerate(qua)),
@@ -791,26 +770,25 @@ P.append(page("""<div class="pad">
 #   comparação que importa passa a ser outra — e é a que o cliente de fato faz
 #   quando pede três orçamentos.
 linhas_cmp = [
-    ('Quem responde pelo móvel', 'A Valvic, uma só', 'Cada um pelo seu', True),
-    ('Garantia sobre a ferragem', '30 anos · Blum', 'A do fabricante', True),
-    ('Garantia sobre a marcenaria', '5 anos', '90 dias a 1 ano', False),
-    ('Fábrica', 'Própria', 'Terceirizada', False),
-    ('Equipe de montagem', 'Própria', 'Contratada por obra', False),
-    ('Medição no local antes de cortar', 'Sempre', 'Nem sempre', False),
-    ('Espelho, vidro e perfil de alumínio', 'No mesmo contrato', 'Contrato à parte', False),
-    ('Prazo de execução', PRAZO, 'Em aberto', False),
+    ('Quem responde pelo móvel',            'A Valvic, uma só',    True),
+    ('Garantia sobre a ferragem',           '30 anos · Blum',      True),
+    ('Garantia sobre a marcenaria',         '5 anos',              False),
+    ('Instalação e regulagem',              '2 anos',              False),
+    ('Fábrica',                             'Própria',             False),
+    ('Equipe de montagem',                  'Própria',             False),
+    ('Medição no local antes de cortar',    'Sempre',              False),
+    ('Espelho, vidro e perfil de alumínio', 'No mesmo contrato',   False),
+    ('Prazo de execução',                   PRAZO,                 False),
 ]
-tr = ''.join('<tr><td class="k">%s</td><td class="a%s">%s</td><td class="b%s">%s</td></tr>'
-             % (k, ' big' if big else '', va, ' big' if big else '', vb)
-             for k, va, vb, big in linhas_cmp)
+tr = ''.join('<tr><td class="k">%s</td><td class="a%s">%s</td></tr>'
+             % (k, ' big' if big else '', v) for k, v, big in linhas_cmp)
 P.append(page("""<div class="pad">
  <div class="eyebrow ln">A DECISÃO E A GARANTIA</div>
- <h1 style="margin-top:7mm">O que você está comparando<br>quando compara preço.</h1>
+ <h1 style="margin-top:7mm">O que está contratado,<br>escrito pelo nome.</h1>
  <div style="display:grid;grid-template-columns:1fr 72mm;gap:10mm;margin-top:7mm">
-  <table class="cmp">
+  <table class="cmp una">
    <tr><th style="text-align:left;border-bottom:1px solid #1C1916"></th>
-       <th style="background:var(--cream);border-bottom:1px solid #1C1916">ESTA PROPOSTA</th>
-       <th style="border-bottom:1px solid #1C1916">OFÍCIO POR OFÍCIO</th></tr>
+       <th style="background:var(--cream);border-bottom:1px solid #1C1916">ESTA PROPOSTA</th></tr>
    %s
   </table>
   <div>
@@ -827,8 +805,8 @@ P.append(page("""<div class="pad">
    metálicos e a tela de palha seguem a garantia do próprio fornecedor — a instalação e a
    interlocução são nossas.</p>
    <div class="note" style="margin-top:6mm">
-    <h4>TRÊS AMBIENTES REAPROVEITAM O QUE JÁ EXISTE</h4>
-    <p>Na circulação e no armário do escritório <b>o corpo fica</b>: trocamos 33 folhas e as
+    <h4>DOIS AMBIENTES REAPROVEITAM O QUE JÁ EXISTE</h4>
+    <p>Na circulação e no armário do escritório <b>o corpo fica</b>: trocamos as folhas e as
     dobradiças. É o trecho de melhor relação entre resultado e investimento do projeto — e exige
     <b>medição no local antes de cortar</b>, porque corpo antigo raramente está em esquadro.</p>
    </div>
@@ -901,7 +879,7 @@ P.append(page("""<div class="pad">
   </div>
  </div>
  <div class="sign"><div>%s</div><div>Valvic Marcenaria · Vargas Decor LTDA</div></div>
-</div>""" % (PRAZO, ARQ, pay, PRAZO, CLIENTE), n='14'))
+</div>""" % (PRAZO, ARQ, pay, PRAZO, CLIENTE), n='13'))
 
 # 14 · contracapa ────────────────────────────────────────────────────────────
 P.append(page("""<div class="cover">
