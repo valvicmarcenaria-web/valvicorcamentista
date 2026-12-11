@@ -734,8 +734,12 @@ P.append(page("""<div class="badge">O CENÁRIO RECOMENDADO</div>
 #   móveis do ambiente — que é o que dá sentido ao número ao lado.
 TIRAHTML = ''.join('<div style="background-image:url(\'%s\')"><span>%s</span></div>'
                    % (b64(i), t) for i, t in TIRA)
-# os ambientes desta lista abrem item a item, com o valor de cada peça
-ABRIR = ['12 Sala estar/jantar']
+# Os ambientes desta lista abrem item a item, com o valor de cada peça.
+# ⛔ NÃO É PARA ABRIR TODOS. A regra da casa, do projeto da Jaqueline, é
+#   "considere os valores apenas pelos ambientes, nao pelos itens" — a folha
+#   de investimento é por ambiente. Abrem só os que o Jonathan pediu:
+#   a passagem da sala (11/12) e as duas estantes do estar íntimo (11/12).
+ABRIR = ['11 Estar íntimo', '12 Sala estar/jantar']
 rows = ''
 for n, k in enumerate(ORDEM, 1):
     itens = [m for m in orc.MOVEIS if orc.AMB[m] == k]
@@ -749,9 +753,15 @@ for n, k in enumerate(ORDEM, 1):
         brl(sum(orc.PV_BLUM[m] for m in itens) + aj))
     if k in ABRIR:
         for m in itens:
+            # ⛔ 'Item 28 · Estante com portas de palha' partido no ' · ' dava
+            #   "Item 28", que não diz nada numa tabela de preço. Quando há
+            #   número de item ele vira o prefixo discreto e o NOME fica.
+            num, _, mov = m.partition(' · ')
+            mm = re.fullmatch(r'(?:Item\s+)?(\d+|P\d|EST\d)', num)
+            txt = ('<span style="font-family:Georgia,serif;color:var(--goldlt);'
+                   'margin-right:6px">%s</span>%s' % (mm.group(1), mov)) if mm else num
             rows += ('<tr class="sub"><td></td><td>%s</td><td></td>'
-                     '<td class="r">%s</td></tr>'
-                     % (m.split(' · ')[0], brl(orc.PV_BLUM[m])))
+                     '<td class="r">%s</td></tr>' % (txt, brl(orc.PV_BLUM[m])))
 P.append(page("""<div class="pad">
  <div class="eyebrow ln">O INVESTIMENTO</div>
  <h1 style="margin-top:6mm">Ambiente a ambiente.</h1>

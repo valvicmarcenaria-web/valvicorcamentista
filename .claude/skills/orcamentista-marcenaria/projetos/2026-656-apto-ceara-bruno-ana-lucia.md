@@ -874,6 +874,8 @@ saiu com os **sete ambientes** restantes.
 | 03 | Quarto do Gabriel | 2 | **36.970** |
 | 04 | Quarto do Gustavo | 2 | **36.200** |
 | 05 | Estar íntimo | 2 | 28.650 |
+| | ↳ 28 · Estante com portas de palha | | *18.710* |
+| | ↳ 29 · Estante com vão de TV | | *9.940* |
 | 06 | Sala estar e jantar | 2 | 9.210 |
 | | ↳ Porta de correr | | *2.740* |
 | | ↳ Painel da porta | | *6.470* |
@@ -892,6 +894,26 @@ R$ 2.470 para **R$ 6.470**.
 40% (a do motor é 35%, do cenário Häfele) e refazia `PV_BLUM` do zero, sem o
 `AJUSTE_ITEM` — a proposta saía R$ 4.000 abaixo do que o motor dizia. Corrigido
 no mesmo lugar onde o recálculo acontece.
+
+### ⭐ Quais ambientes abrem item a item
+
+> *[Jonathan 11/12] "deixe especificado esses valores na proposta"*
+
+A folha de investimento é **por ambiente** — regra da casa, cravada no projeto
+da Jaqueline: *"considere os valores apenas pelos ambientes, nao pelos itens"*.
+A lista `ABRIR` do build é a exceção declarada, e tem **dois ambientes**:
+
+| ambiente | por que abre |
+|---|---|
+| **11 Estar íntimo** | as duas estantes, pedidas em separado |
+| **12 Sala estar/jantar** | a porta e o painel, pedidos em separado |
+
+⛔ **Não é para abrir todos.** Se um dia for, é decisão nova — a folha deixa de
+ser investimento por ambiente e vira lista de preço de móvel.
+
+⚠ A sub-linha partia o nome no `·` e mostrava **"Item 28"**, que não diz nada
+numa tabela de preço. Agora o número vira prefixo discreto em dourado e o
+**nome do móvel** fica: *28 · Estante com portas de palha*.
 
 ### As três estantes do projeto, para referência
 
