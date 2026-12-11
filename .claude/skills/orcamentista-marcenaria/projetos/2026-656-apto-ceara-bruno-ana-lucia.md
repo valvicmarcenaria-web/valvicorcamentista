@@ -555,6 +555,132 @@ quando está rodando uma simulação.
 
 ---
 
+## ✂️ REVISÃO 03 — CORTE DE ESCOPO [Jonathan 11/12/2026]
+
+> *"sala de estar/jantar vamos considerar apenas a porta com painel entre estar
+> intimo e sala de jantar. banho semi suite, acrescente mais 2 mil — suite
+> master acrescente 4 mil. Na circulação e no escritório o armário da elevação 2
+> vamos apenas fazer as trocas de portas e dobradiças."*
+
+### BLUM · MC 40% → **R$ 354.220** (era R$ 376.610)
+
+| ambiente | **Blum 40%** | antes | Δ |
+|---|--:|--:|--:|
+| 01 Cozinha | **70.480** | 70.390 | +90 |
+| 05 Closet suíte | **61.920** | 61.920 | 0 |
+| 07 Escritório | **46.960** | 45.720 | **+1.240** |
+| 09 Quarto Gabriel | **36.960** | 36.900 | +60 |
+| 10 Quarto Gustavo | **36.180** | 36.160 | +20 |
+| 11 Estar íntimo | **28.620** | 28.660 | −40 |
+| 02 Área de serviço | **15.200** | 15.170 | +30 |
+| 04 Banho master | **14.100** | 14.080 | +20 |
+| 06 Suíte master | **13.980** | 9.980 | **+4.000** |
+| 13 Circulação | **13.560** | 13.560 | 0 |
+| 08 Banho semi suíte | **11.040** | 9.040 | **+2.000** |
+| 12 Sala estar/jantar | **5.220** | 35.030 | **−29.810** |
+| **TOTAL** | **354.220** | 376.610 | **−22.390** |
+
+As variações de dezenas em ambientes que não foram tocados são **rateio de
+chapa**: com menos área, o número de chapas inteiras muda e a razão custo/m²
+de cada grupo de cor se reorganiza. É o motor funcionando, não ruído.
+
+### 1. Sala estar/jantar — só a porta com painel
+
+**Saem o item 30** (estante de 365,5 com espelho colado) **e o item 31**
+(complementação da marcenaria existente). **Fica um único item**, desenhado na
+**E2 do Estar Íntimo** (folha 19), não na prancha da sala:
+
+| | |
+|---|---|
+| conjunto | **135 × 260** |
+| folha de correr | 100 × 210 |
+| painel lateral fixo | 35 × 210 |
+| bandeira superior | 135 × 50 |
+| | **R$ 5.220** |
+
+⭐ **O corte levou junto as duas piores pendências do projeto:** o *"MDF A
+DEFINIR"* do item 30 e a continuidade de veio com madeira antiga do item 31.
+O orçamento ficou mais fácil de garantir, não só mais barato.
+
+⚠ **Esta porta não tem número de item na legenda de nenhuma das duas pranchas.**
+Está apenas desenhada. O acabamento precisa ser confirmado com a Dubal.
+
+### 2. ⛔ Escritório — a redução de escopo NÃO baixou o preço
+
+| item 22 | antes (armário completo) | agora (só portas) |
+|---|--:|--:|
+| chapa | 4.552 | **2.116** |
+| ferragem (Blum) | 2.120 | **5.060** |
+| custo direto | 8.086 | **8.414** |
+| **preço** | **22.410** | **23.320** |
+
+**O corpo saiu e o preço subiu R$ 910.** O motivo não é o corte — é que **minha
+leitura anterior da elevação estava errada**. Na prancha inteira, em escala
+pequena, contei 7 folhas no armário. A elevação ampliada mostra que as folhas
+são em **duas alturas, 167,5 em cima e 83 embaixo**:
+
+| trecho | folhas |
+|---|--:|
+| 202 = 4 módulos de 50 | **8** |
+| 64,5 = a porta do banheiro integrada | **1** |
+| 205,5 = 3 módulos de 47 | **6** |
+| coluna de 62 em 6 divisões de 43/45 | **6** |
+| retorno da E1 (1 de 129 + 2 de 41,5) | **3** |
+| **total** | **24 folhas** |
+
+São **58 dobradiças e 24 puxadores**. A ferragem real supera o corpo que saiu.
+⭐ **A correção vale independentemente do corte**: no escopo completo o item 22
+também estava subestimado.
+
+⚠ **Furação nova em corpo antigo raramente aproveita o gabarito da dobradiça
+velha.** Está no ★ da medição, mas se o corpo estiver fora de esquadro a
+regulagem passa do orçado. **Conferir no local.**
+
+### 3. Circulação — já estava assim
+
+Os itens 32 e 33 **sempre foram só troca de portas** (a prancha diz
+"novas portas a serem instaladas no armário existente"). Nada mudou:
+**R$ 13.560**.
+
+⭐ Com o item 22, agora são **três trocas de porta em corpo existente** no mesmo
+orçamento — 33 folhas ao todo. **Uma visita de medição única resolve as três**,
+e é assim que deve ser combinado.
+
+### 4. Os acréscimos de preço
+
+| ambiente | acréscimo |
+|---|--:|
+| 08 Banho semi suíte | **+R$ 2.000** |
+| 06 Suíte master | **+R$ 4.000** |
+
+São acréscimos de **preço**, não de custo: entram inteiros na margem e levam a
+**MC de tabela de 40,0% para 40,6%**.
+
+⚠ **Na suíte master há a boiserie em aberto** (pintor ou marcenaria em MDF?).
+**Se os R$ 4.000 forem para ela, não são margem — são custo ainda não medido**,
+e a MC volta para perto de 40%. Vale decidir qual das duas coisas é.
+
+### A folga para negociar, já com os acréscimos
+
+| | preço | MC |
+|---|--:|--:|
+| tabela | **354.220** | 40,6% |
+| −5% | 336.509 | 38,7% |
+| −10% | 318.798 | 36,7% |
+
+**Folga até o piso de 35%: R$ 48.373 (13,7%)** — dá para fechar em R$ 305.847.
+
+### As quatro combinações, com o escopo novo
+
+| | MC 35% | MC 40% |
+|---|--:|--:|
+| **HÄFELE** | 269.840 | 306.390 |
+| **BLUM** | 311.830 | **354.220** |
+
+**32 itens · 122 chapas · 441 m² líquidos** (eram 33 itens, 141 chapas e 516 m²).
+
+---
+
 ## ⬜ ESTADO DO LEVANTAMENTO
 
 | | |

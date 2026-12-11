@@ -466,31 +466,34 @@ a(K, 18, 'Retorno E4 · painel',      40, 240, 1, 4)
 gaveta(K, 4, 66, 55, alt=15, h_frente=18)
 f(K, cava=4)                        # DET.01 — a cava é usinada na frente
 
-K = 'Item 22 · Armário com porta de banheiro integrada'; mov(K, '07 Escritório', BRU)
-# E2: 472 de frente — 202 (4 portas de 50) | 64,5 (A PORTA DO BANHEIRO) |
-# 205,5 (3 portas de 47 + coluna de 62 com 6 nichos de 43). Altura 260,
-# profundidade 62 · E1: retorno de 61,5 · DET.02 rodateto · DET.03 rodapé.
-a(K, 15, 'Lateral e divisória',     248, 62, 9, 1)
-a(K, 15, 'Base e tampo',            468, 62, 2, 1)
-a(K, 15, 'Maleiro',                  50, 62, 4, 1)
-a(K,  6, 'Fundo',                   472, 248, 1, 0)
-a(K, 18, 'Rodapé',                  472, 12, 1, 1)
-a(K, 18, 'Porta de abrir',           50, 248, 4, 4)
-a(K, 18, 'Porta de abrir',           47, 248, 3, 4)
-a(K, 18, 'Rodateto',                472, 5, 1, 2)
-a(K, 15, 'Prateleira interna',       48, 60, 8, 1)
-a(K, 18, 'Nicho · divisória',        62, 60, 6, 1)
+K = 'Item 22 · Troca de portas do armário da E2'; mov(K, '07 Escritório', BRU)
+# ⭐⭐ [Jonathan 11/12/2026] "no escritório o armário da elevação 2 vamos apenas
+#   fazer as trocas de portas e dobradiças." O CORPO FICA: laterais, fundo,
+#   prateleiras, maleiros, base, tampo, rodapé e rodateto saem do escopo.
+#
+# A elevação 2 (472 de frente) mostra as folhas em DUAS ALTURAS, 167,5 em cima
+# e 83 embaixo — não folhas inteiriças de 250:
+#     202   = 4 módulos de 50  →  4 × 167,5 + 4 × 83  =  8 folhas
+#      64,5 = A PORTA DO BANHEIRO integrada (212 de altura)
+#     205,5 = 3 módulos de 47  →  3 × 167,5 + 3 × 83  =  6 folhas
+#             + coluna de 62 em 6 divisões de 43/45   =  6 folhas
+#   E1: retorno de 61,5 — 1 folha de 129 e 2 de 41,5  =  3 folhas
+#                                            TOTAL    = 23 folhas + a do banho
+a(K, 18, 'Porta superior',           50, 167.5, 4, 4)
+a(K, 18, 'Porta inferior',           50, 83,    4, 4)
+a(K, 18, 'Porta superior',           47, 167.5, 3, 4)
+a(K, 18, 'Porta inferior',           47, 83,    3, 4)
+a(K, 18, 'Porta da coluna lateral',  62, 43,    6, 4)
+a(K, 18, 'Retorno E1 · porta',     61.5, 129,   1, 4)
+a(K, 18, 'Retorno E1 · porta',     61.5, 41.5,  2, 4)
 # ⭐ a porta do banheiro integrada: folha mais alta, dobradiça reforçada e
 #   alinhamento de veio com as portas vizinhas. Não é "mais uma porta".
 a(K, 18, 'PORTA DE BANHEIRO integrada', 64.5, 212, 1, 4)
-a(K, 18, 'Batente da porta integrada',  212, 8, 2, 4)
-a(K, 18, 'Batente da porta integrada', 64.5, 8, 1, 4)
-# retorno da E1
-a(K, 15, 'Retorno E1 · lateral',    248, 62, 2, 1)
-a(K, 15, 'Retorno E1 · horizontal', 58, 62, 3, 1)
-a(K, 18, 'Retorno E1 · porta',     61.5, 129, 1, 4)
-a(K, 18, 'Retorno E1 · porta',     61.5, 41.5, 2, 4)
-f(K, dobr=22, puxador=10, cabide=2)
+f(K, dobr=58, puxador=24)
+ter(K, 2*180.0)        # ★ medição e ajuste de folga em corpo existente
+# ⚠ Furação nova em corpo antigo: o gabarito da dobradiça velha quase nunca
+#   coincide. Está no ★ da medição, mas se o corpo estiver fora de esquadro a
+#   regulagem é maior do que o orçado. CONFERIR NO LOCAL.
 
 
 # ════════════════════════════════════════════════════════════════════════════
@@ -668,35 +671,29 @@ f(K, dobr=4, puxador=2)
 # ════════════════════════════════════════════════════════════════════════════
 ADF = 'A DEFINIR (compatível com o existente)'
 
-K = 'Item 30 · Estante de 365 com espelho nos nichos'; mov(K, '12 Sala estar/jantar', ADF)
-# 365,5 × 260 × 40 — 4 módulos de 79 entre 5 montantes de 10 (DET.02),
-# 5 níveis de prateleiras, FUNDO DOS NICHOS COM ESPELHO COLADO, base com
-# 8 PORTAS DE ABRIR de 39,5 × 59 com moldura de 5 (DET.03), FIXAÇÕES OCULTAS ·
-# DET.01 rodapé escalonado.
-caixao(K, 365.5, 260, 40, 5)
-a(K,  6, 'Fundo dos nichos',      365.5, 260, 1, 0)
-a(K, 15, 'Prateleira',               79, 38, 20, 1)
-a(K, 18, 'Rodapé escalonado',     365.5, 8, 1, 1)
-a(K, 18, 'Porta · moldura vertical', 59, 5, 16, 4)
-a(K, 18, 'Porta · moldura horizontal', 29.5, 5, 16, 4)
-a(K, 18, 'Porta · miolo',          29.5, 49, 8, 2)
-a(K, 15, 'Base · divisória',         59, 38, 4, 1)
-# ⭐ ESPELHO COLADO no fundo dos nichos — 365,5 × 197 de altura útil ≈ 7,2 m².
-#   Vem cortado e lapidado do vidraceiro; a colagem é nossa.
-ter(K, 3.655*1.97*ESPELHO_M2)
-f(K, dobr=16, puxador=8)
-
-K = 'Item 31 · Complementação da marcenaria existente'; mov(K, '12 Sala estar/jantar', ADF)
-# Revestimento da parede E DA FACE INFERIOR DO FORRO do corredor de entrada,
-# em acabamento e padrão IDÊNTICOS à marcenaria original a ser mantida.
-# E2: faixa de 24 × ≈370 · E3: faixa de 33 × 24 · mais a face do forro.
-# ⛔⛔ EXIGE CONTINUIDADE DE VEIO, TONALIDADE E ACABAMENTO COM MADEIRA ANTIGA.
-#     Não é garantível com MDF de catálogo. RESSALVA EXPRESSA NA PROPOSTA.
-a(K, 18, 'Faixa de forro do corredor', 370, 24, 1, 4)
-a(K, 18, 'Faixa de forro · retorno',    33, 24, 1, 4)
-a(K, 18, 'Revestimento de parede',     186, 230, 1, 4)
-a(K, 15, 'Sarrafo de fixação',         370, 5, 4, 1)
-ter(K, 350.0)                   # ★ visita de compatibilização de padrão
+# ⭐⭐ [Jonathan 11/12/2026] "sala de estar/jantar vamos considerar apenas a
+#   porta com painel entre estar intimo e sala de jantar."
+#   SAEM DO ESCOPO o item 30 (estante de 365,5 com espelho) e o item 31
+#   (complementação da marcenaria existente). Com eles saem, de quebra, as
+#   duas piores pendências do projeto: o "MDF A DEFINIR" e a continuidade de
+#   veio com a madeira antiga.
+#
+# O que fica está desenhado na ELEVAÇÃO 2 DO ESTAR ÍNTIMO (folha 19), não na
+# prancha da sala: conjunto de 135 de largura × 260 de altura —
+#     folha de correr de 100 × 210 (a seta da elevação marca o correr)
+#     painel lateral fixo de 35 × 210
+#     bandeira superior de 135 × 50
+# ⚠ ESTA PORTA NÃO TEM NÚMERO DE ITEM na legenda de nenhuma das duas pranchas.
+#   O acabamento precisa ser confirmado com a Dubal.
+K = 'Porta com painel · estar íntimo × sala de jantar'
+mov(K, '12 Sala estar/jantar', ADF)
+a(K, 18, 'Folha de correr',         100, 210, 1, 4)
+a(K, 18, 'Painel lateral fixo',      35, 210, 1, 4)
+a(K, 18, 'Bandeira superior',       135, 50,  1, 4)
+a(K, 15, 'Montante de acabamento',  260, 12,  2, 1)
+a(K, 18, 'Testeira do trilho',      135, 12,  1, 4)
+f(K, puxador=1)
+ter(K, 420.0)                   # ★ kit de correr embutido para folha de MDF
 
 
 # ════════════════════════════════════════════════════════════════════════════
@@ -806,12 +803,26 @@ C_HAF, C_BLUM = custos('haf'), custos('blum')
 preco = lambda custo: round(custo/(BASE - MC_ALVO)/10)*10
 PV_HAF  = {k: preco(C_HAF ['cdi'][k]) for k in MOVEIS}
 PV_BLUM = {k: preco(C_BLUM['cdi'][k]) for k in MOVEIS}
-T_HAF, T_BLUM = sum(PV_HAF.values()), sum(PV_BLUM.values())
+
+# ⭐⭐ [Jonathan 11/12/2026] "banho semi suite, acrescente mais 2 mil — suite
+#   master acrescente 4 mil."
+#   É acréscimo de PREÇO sobre o ambiente, não de custo: entra inteiro na
+#   margem. O relatório abre a MC de cada um antes e depois, porque uma
+#   reserva que vira margem e uma reserva que vai pagar escopo ainda não
+#   levantado são coisas diferentes — e só o Jonathan sabe qual é.
+#   ⚠ Na suíte master há a boiserie em aberto (pintor ou marcenaria?). Se os
+#     4 mil são para ela, NÃO são margem: são custo que ainda não foi medido.
+AJUSTE = {'08 Banho semi suíte': 2000.0,
+          '06 Suíte master':     4000.0}
+
+T_HAF  = sum(PV_HAF.values())  + sum(AJUSTE.values())
+T_BLUM = sum(PV_BLUM.values()) + sum(AJUSTE.values())
 
 
 def por_ambiente(PV):
     d = dict.fromkeys(AMBS, 0.0)
     for k in MOVEIS: d[AMB[k]] += PV[k]
+    for amb, v in AJUSTE.items(): d[amb] = d.get(amb, 0.0) + v
     return d
 
 
@@ -869,6 +880,11 @@ if __name__ == '__main__':
               f'{br(C_HAF["cdi"][k]):>9}{br(C_BLUM["cdi"][k]):>9}'
               f'{br(PV_HAF[k]):>10}{br(PV_BLUM[k]):>10}')
     print('  ' + '-'*(48+9+10+10+9+9+10+10))
+    for amb, v in AJUSTE.items():
+        print(f'  \033[1m{amb}\033[0m')
+        print(f'    {"★ acréscimo de preço pedido pelo Jonathan":<46}'
+              f'{"—":>9}{"—":>10}{"—":>10}{"—":>9}{"—":>9}'
+              f'{br(v):>10}{br(v):>10}')
     print(f'  {"TOTAL":<48}{br(sum(C_HAF["ch"].values())):>9}'
           f'{br(sum(C_HAF["fer"].values())):>10}{br(sum(C_BLUM["fer"].values())):>10}'
           f'{br(C_HAF["CD"]):>9}{br(C_BLUM["CD"]):>9}'
@@ -920,13 +936,15 @@ if __name__ == '__main__':
     # ── 6. ressalvas ────────────────────────────────────────────────────────
     print(f'\n■ O QUE PRECISA VOLTAR PARA A DUBAL ANTES DE FECHAR\n')
     for i, t in enumerate((
-        'Item 30 · o MDF da maior estante da casa está escrito "A DEFINIR" na '
-        'legenda.',
-        'Item 31 · casar veio, tom e acabamento com madeira antiga não é '
-        'garantível\n     com MDF de catálogo. Ressalva expressa na proposta.',
-        'Itens 32 e 33 · a folha 22 não tem cota; a prancha manda conferir no '
-        'local.\n     E ainda não se sabe se o 33 é de correr ou de abrir.',
-        'Suíte master · a "boiserie" é do pintor ou é marcenaria em MDF?',
+        'A PORTA COM PAINEL não tem número de item na legenda de nenhuma das '
+        'duas\n     pranchas — está só desenhada na E2 do Estar Íntimo. '
+        'Acabamento a confirmar.',
+        'Itens 32, 33 e 22 · TRÊS TROCAS DE PORTA EM CORPO EXISTENTE. A folha 22 '
+        'não\n     tem cota, e furação nova em corpo antigo raramente aproveita '
+        'o gabarito\n     da dobradiça velha. MEDIÇÃO NO LOCAL ANTES DE FECHAR.',
+        'Item 33 · de correr ou de abrir? A prancha pergunta, em vermelho.',
+        'Suíte master · a "boiserie" é do pintor ou é marcenaria em MDF? '
+        'Se os\n     R$ 4.000 acrescentados forem para ela, são CUSTO, não margem.',
         'Estar íntimo · a tela tipo palha de 8 portas precisa de cotação.',
         'Closet · a prancha crava corrediça oculta Blum; no cenário Häfele vira\n'
         '     Matrix Box. Substituição declarada, não silenciosa.',
@@ -981,20 +999,22 @@ if __name__ == '__main__':
         print(f'  {"desconto de %.0f%%" % (d*100):<30} R$ {br(pd_):>9}   '
               f'MC {mc_:>5.1%}'
               f'{"   ⛔ abaixo do piso de 35%" if mc_ < M.MC_PISO else ""}')
-    # preço que ainda entrega a MC de piso = TC × (BASE−MC_alvo)/(BASE−MC_piso)
-    folga = TC*(1 - (BASE - MC_ALVO)/(BASE - M.MC_PISO))
+    # preço que ainda entrega a MC de piso, sobre o CUSTO — o acréscimo de
+    # preço não tem custo atrás, então ele inteiro é folga.
+    folga = TC - CDC/(BASE - M.MC_PISO)
     print(f'\n  Folga até o piso de {M.MC_PISO:.0%}: '
           + (f'R$ {br(folga)} ({folga/TC:.1%} do preço) — '
              f'dá para fechar em R$ {br(TC-folga)}.' if folga >= 1 else
              '⛔ NENHUMA. O preço já ESTÁ no piso.'))
 
     # ── 10. as combinações apuradas ─────────────────────────────────────────
-    print(f'\n■ AS QUATRO COMBINAÇÕES APURADAS\n')
+    print(f'\n■ AS QUATRO COMBINAÇÕES APURADAS — já com o acréscimo de '
+          f'R$ {br(sum(AJUSTE.values()))}\n')
     print(f'  {"":<22}{"MC 35%":>14}{"MC 40%":>14}')
     print('  ' + '-'*(22+14+14))
     for nome, C in (('HÄFELE', C_HAF), ('BLUM', C_BLUM)):
         linha = [sum(round(C['cdi'][k]/(BASE - m)/10)*10 for k in MOVEIS)
-                 for m in (0.35, 0.40)]
+                 + sum(AJUSTE.values()) for m in (0.35, 0.40)]
         marca = ['', '']
         for i, m in enumerate((0.35, 0.40)):
             if (nome == NOME_CEN) and abs(m - MC_ALVO) < 1e-9: marca[i] = ' ←'
