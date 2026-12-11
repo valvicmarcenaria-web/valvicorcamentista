@@ -44,7 +44,12 @@ for it in L.ITENS:
     rip = sum(q for n, c, l, q, k, f in pecas if re.search(r'\bripas?\b', low(n)) and 'base' not in low(n))
     if rip and fk('Usinagem de ripa') != rip: ALE.append(f'{t}: {rip} ripas e {fk("Usinagem de ripa"):g} usinagens')
     # LED ↔ fonte
-    if fk('LED conjunto') and not fk('Fonte de LED'): ALE.append(f'{t}: LED sem fonte no item (ok se a fonte está em outro item)')
+    if fk('Fonte de LED'): ERR.append(f'{t}: fonte de LED lançada — a fita é 110 V, não leva fonte')
+    # interior de armário fechado é Branco TX: peça interna na cor é alerta
+    for n, c, l, q, k, f in pecas:
+        if 'Branco' not in k and any(w in n.lower() for w in ('divisória', 'fundo', 'horizontal fixa', 'prateleira solta', 'sapateira', 'gaveta interna', 'teto do corpo', 'base do corpo')) \
+           and not any(w in n.lower() for w in ('nicho', 'aparente', 'flutuante', 'iluminad')):
+            ALE.append(f'{t}: "{n}" em {k} — interior de armário fechado é Branco TX (confirmar se aparece)')
     # fita zero em peça grande aparente
     for n, c, l, q, k, f in pecas:
         if f == 0 and 'fundo' not in low(n) and 'base' not in low(n) and 'enchimento' not in low(n) and 'sarrafo' not in low(n) and 'travessa' not in low(n):

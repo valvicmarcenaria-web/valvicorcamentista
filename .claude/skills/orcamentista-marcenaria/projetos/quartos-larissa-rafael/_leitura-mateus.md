@@ -242,3 +242,18 @@ Agosto (`2026-quartos-larissa-rafael.md` e `corte-quartos-larissa-rafael.py`) le
 - Nicho da cama em caixa oca e cabeceira com 11 módulos.
 - LED de 2,50 e 4,95.
 - Chapas: agosto deu 25 (nesting, só Carvalho e Azul); hoje são 24 pela regra de 80% do levantamento.py. A diferença de composição vem das frentes e aparentes, que passaram de 15 para 18, e das caixas e enchimentos, que agora são Branco.
+
+## Revisão [Jonathan, 11/12/2026]
+
+1. **Interior em Branco TX.** "A quantidade de chapas Branco TX está errada, só os roupeiros gastam mais que isso."
+   Passaram para Branco TX:
+   - a caixaria interna do roupeiro e do rack: laterais internas e de encosto, divisórias, base e teto do corpo, horizontais fixas, prateleiras, frentes das gavetas internas, sapateiras e fundos;
+   - a travessa e a divisória dos gaveteiros;
+   - a horizontal interna e o fundo da mesinha.
+
+   Ficam na cor:
+   - o que aparece com o móvel fechado;
+   - os nichos abertos.
+
+   O rótulo de cor da vista sem portas não vale para o miolo (regra 21).
+2. **LED sem fonte.** A fita é 110 V: entra só por metro (regra 20).

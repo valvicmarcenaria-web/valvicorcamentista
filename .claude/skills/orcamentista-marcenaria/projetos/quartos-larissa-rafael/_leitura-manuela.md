@@ -418,3 +418,18 @@ O número quase não mudou, mas a composição mudou toda:
 - **entra:** o Branco das caixas de gaveta.
 
 Com a Dúvida 16 sai a chapa de BB6. Com a 17, o plano de corte pode economizar parte do RM18.
+
+## Revisão [Jonathan, 11/12/2026]
+
+1. **Interior em Branco TX.** "A quantidade de chapas Branco TX está errada, só os roupeiros gastam mais que isso."
+   Passaram para Branco TX:
+   - a caixaria interna do roupeiro e do rack: laterais internas e de encosto, divisórias, base e teto do corpo, horizontais fixas, prateleiras, frentes das gavetas internas, sapateiras e fundos;
+   - a travessa e a divisória dos gaveteiros;
+   - a horizontal interna e o fundo da mesinha.
+
+   Ficam na cor:
+   - o que aparece com o móvel fechado;
+   - os nichos abertos.
+
+   O rótulo de cor da vista sem portas não vale para o miolo (regra 21).
+2. **LED sem fonte.** A fita é 110 V: entra só por metro (regra 20).

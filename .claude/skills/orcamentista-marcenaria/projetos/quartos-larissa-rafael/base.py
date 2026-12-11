@@ -148,9 +148,10 @@ def interno(it, larg, prof=57, prat=0, cab=0, gav=(), sap=0, sap_larg=None, calc
 def pes(it, n=1): F(it, 'Pés de serralheria (jogo)', n, 'Pé metálico')
 
 
-def led(it, m, fonte=True):
-    F(it, 'LED (m)', m, 'LED conjunto')
-    if fonte: F(it, 'Fonte de LED', 1, 'Fonte de LED')
+def led(it, m, fonte=None):
+    """Fita de LED 110 V com perfil, por metro. ⭐ [Jonathan 11/12/2026] "LED não usamos fonte, a fita já é 110 V"
+    — nunca lançar fonte (o argumento `fonte` fica só para não quebrar chamadas antigas)."""
+    F(it, 'Fita de LED 110 V (m)', m, 'LED conjunto')
 
 
 # ── helpers deste projeto ────────────────────────────────────────────────

@@ -3,10 +3,14 @@
 Fonte: A Urbanística, arq. Paloma Fabíula R. Silva — caderno do Quarto Mateus, 19 folhas (pranchas 01/18 a 18/18,
 nov–dez/2025). Leitura completa, folha por folha, em _leitura-mateus.md. "≈" = medida estimada (ver Dúvidas).
 Cores (legendas e memorial, folha 19): MDF Duratex Carvalho Hanover e MDF Duratex Azul Astral.
-  · Roupeiro: portas e rodapé Azul Astral; caixa, INTERIOR (rótulo da vista sem portas, folha 11), faixa ripada,
-    puxadores de MDF, nicho lateral e faixa superior em Carvalho.
+  · Roupeiro: portas e rodapé Azul Astral; faixa ripada, puxadores de MDF, nicho lateral, face da coluna oculta
+    e faixa superior em Carvalho; INTERIOR (caixa, divisórias, horizontais, prateleiras, gavetas internas,
+    sapateiras, fundos) em Branco TX.
+    ⭐ [Jonathan 11/12/2026] "a quantidade de chapas Branco TX está errada, só os roupeiros gastam mais que isso" —
+    interior de armário fechado (atrás de porta ou gaveta) é Branco TX; cor só no que aparece fechado e em nicho aberto.
   · Nicho da cama e mesinha: Azul Astral (pés da mesinha em Carvalho). Cabeceira: estrutura Carvalho + linho.
-  · Móvel TV: ripado, escrivaninha, rack e prateleiras em Carvalho; painel atrás da TV em Azul Astral.
+  · Móvel TV: ripado, escrivaninha, rack e prateleiras em Carvalho (interior do rack e do gaveteiro em Branco TX);
+    painel atrás da TV em Azul Astral.
   · Painel da porta mimetizada e forro de MDF: Carvalho.
 Peças de 5 cm (nicho da cama, nicho lateral do roupeiro): caixa oca — duas faces de 15 na cor + tira de 5 na
 aresta aparente + enchimento de MDF Branco (mesma construção de base.prat_grossa).
@@ -56,30 +60,30 @@ def ripas(L, ripa=2, vao=2):
 #   corpo sem portas: 18 | 2 | 2 | 78,67 | 2 | 79,67 | 2 | 78,67 | 2 | 23 | 2 = 290; vão interno 247.
 it = item(A, 'Roupeiro 6 portas Azul Astral, faixa de 3 básculas ripadas em Carvalho, nicho lateral iluminado',
           '290 × 266 × 60')
-# corpo — interior em Carvalho (rótulo "MDF Duratex Carvalho Hanover" dentro do nicho superior, folha 11)
-P(it, 'Roupeiro · lateral esquerda do corpo (encosta nas costas do nicho lateral)', 251, 58, 1, CH15, 2.51)
-P(it, 'Roupeiro · divisória entre módulos', 247.4, 57, 2, CH15, 2.47)
-P(it, 'Roupeiro · lateral direita do módulo 3', 251, 58, 1, CH15, 2.51)
-P(it, 'Roupeiro · lateral de encosto na parede direita (fecha a coluna oculta de 23)', 251, 58, 1, CH15, 0)
-P(it, 'Roupeiro · teto do corpo', 266.4, 58, 1, CH15, 2.66)
-P(it, 'Roupeiro · base do corpo', 266.4, 58, 1, CH15, 2.66)
-P(it, 'Roupeiro · fundo do módulo 1 (esquerdo)', 249, 80.5, 1, CH6, 0)
-P(it, 'Roupeiro · fundo do módulo 2 (central)', 249, 81.5, 1, CH6, 0)
-P(it, 'Roupeiro · fundo do módulo 3 (direito)', 249, 80.5, 1, CH6, 0)
+# corpo — interior em Branco TX [Jonathan 11/12/2026] (o executivo rotula Carvalho na folha 11; vale a regra da casa)
+P(it, 'Roupeiro · lateral esquerda do corpo (encosta nas costas do nicho lateral)', 251, 58, 1, BR15, 2.51)
+P(it, 'Roupeiro · divisória entre módulos', 247.4, 57, 2, BR15, 2.47)
+P(it, 'Roupeiro · lateral direita do módulo 3', 251, 58, 1, BR15, 2.51)
+P(it, 'Roupeiro · lateral de encosto na parede direita (fecha a coluna oculta de 23)', 251, 58, 1, BR15, 0)
+P(it, 'Roupeiro · teto do corpo', 266.4, 58, 1, BR15, 2.66)
+P(it, 'Roupeiro · base do corpo', 266.4, 58, 1, BR15, 2.66)
+P(it, 'Roupeiro · fundo do módulo 1 (esquerdo)', 249, 80.5, 1, BR6, 0)
+P(it, 'Roupeiro · fundo do módulo 2 (central)', 249, 81.5, 1, BR6, 0)
+P(it, 'Roupeiro · fundo do módulo 3 (direito)', 249, 80.5, 1, BR6, 0)
 # coluna de 23 atrás da ponta do nicho da cama: perspectiva f. 9 rotula a face de Carvalho; sem prateleiras (⚠ Dúvida 2)
 P(it, 'Roupeiro · face fixa de 25 da coluna oculta (atrás da ponta do nicho da cama)', 251, 25, 1, CH18)
 # horizontais fixas (fecham bloco — regra 18, sem suporte) e prateleiras soltas (com suporte)
-prat(it, 2, 78.67, 58, CH18, False, 'Roupeiro · horizontal fixa no topo das folhas (sob o maleiro) · módulos 1 e 3')
-prat(it, 1, 79.67, 58, CH18, False, 'Roupeiro · horizontal fixa no topo das folhas (sob o maleiro) · módulo 2')
-prat(it, 1, 78.67, 58, CH18, False, 'Roupeiro · horizontal fixa sobre o gaveteiro · módulo 1')
-prat(it, 2, 79.67, 58, CH18, False, 'Roupeiro · horizontal fixa (topo e pé da divisória dos nichos) · módulo 2')
-P(it, 'Roupeiro · divisória vertical dos nichos de 38,83 · módulo 2', 90, 55, 1, CH15, 0.90)
-prat(it, 4, 78.67, 58, CH18, True, 'Roupeiro · prateleira solta 78,67 (mód. 1: 1 · mód. 3: 3)')
-prat(it, 4, 38.83, 58, CH15, True, 'Roupeiro · prateleira solta 38,83 dos nichos · módulo 2')
+prat(it, 2, 78.67, 58, BR18, False, 'Roupeiro · horizontal fixa no topo das folhas (sob o maleiro) · módulos 1 e 3')
+prat(it, 1, 79.67, 58, BR18, False, 'Roupeiro · horizontal fixa no topo das folhas (sob o maleiro) · módulo 2')
+prat(it, 1, 78.67, 58, BR18, False, 'Roupeiro · horizontal fixa sobre o gaveteiro · módulo 1')
+prat(it, 2, 79.67, 58, BR18, False, 'Roupeiro · horizontal fixa (topo e pé da divisória dos nichos) · módulo 2')
+P(it, 'Roupeiro · divisória vertical dos nichos de 38,83 · módulo 2', 90, 55, 1, BR15, 0.90)
+prat(it, 4, 78.67, 58, BR18, True, 'Roupeiro · prateleira solta 78,67 (mód. 1: 1 · mód. 3: 3)')
+prat(it, 4, 38.83, 58, BR15, True, 'Roupeiro · prateleira solta 38,83 dos nichos · módulo 2')
 F(it, 'Cabideiro · módulos 1 e 3 (vão de 90)', 2, 'Cabideiro')
-# gaveteiro (módulo 1: 4 × 20) e calçados (módulo 2: 4 × 18,5) — frentes internas na cor do interior
-gaveta(it, 4, 78.67, 20, 55, CH15, 'Roupeiro · gaveta interna', larg_int=78.67)
-P(it, 'Roupeiro · sapateira deslizante (4 × 18,5) · módulo 2', 77, 50, 4, CH15, 0.77)
+# gaveteiro (módulo 1: 4 × 20) e calçados (módulo 2: 4 × 18,5) — frentes internas em Branco TX, como o interior
+gaveta(it, 4, 78.67, 20, 55, BR15, 'Roupeiro · gaveta interna', larg_int=78.67)
+P(it, 'Roupeiro · sapateira deslizante (4 × 18,5) · módulo 2', 77, 50, 4, BR15, 0.77)
 F(it, 'Corrediça · sapateiras deslizantes', 4, 'Corrediça Hettich')
 # frentes
 P(it, 'Roupeiro · porta de giro Azul Astral 40,83 × 200', 200, 40.83, 6, AZ18)
@@ -150,8 +154,8 @@ it = item(A, 'Mesinha de cabeceira Azul Astral, 2 gavetas com frente ripada, pé
 P(it, 'Mesinha · tampo', 43, 40, 1, AZ18, (2 * 43 + 40) / 100)
 P(it, 'Mesinha · lateral', 35, 43, 2, AZ18, (35 + 43) / 100)
 P(it, 'Mesinha · base', 36.4, 43, 1, AZ15, 0.36)
-P(it, 'Mesinha · horizontal fixa entre as gavetas', 36.4, 41, 1, AZ15, 0.36)
-P(it, 'Mesinha · fundo', 39, 36, 1, AZ6, 0)
+P(it, 'Mesinha · horizontal fixa entre as gavetas', 36.4, 41, 1, BR15, 0.36)
+P(it, 'Mesinha · fundo', 39, 36, 1, BR6, 0)
 gaveta(it, 2, 40, 18.5, 40, AZ18, 'Mesinha · gaveta', larg_int=36)
 n_r = ripas(40)                                                      # 11 por frente
 P(it, 'Mesinha · ripa 2 cm aplicada nas frentes (18,5)', 18.5, 2, 2 * n_r, AZ18, 2 * 18.5 / 100)
@@ -185,8 +189,8 @@ it = item(A, 'Móvel TV · escrivaninha em Carvalho com 2 gavetas (puxador cava)
 P(it, 'Escrivaninha · lateral', 73, 48, 2, CH18, 0.73)
 P(it, 'Escrivaninha · tampo', 100, 48, 1, CH18, (100 + 2 * 48) / 100)
 P(it, 'Escrivaninha · base do gaveteiro (aparente por baixo)', 96.4, 46, 1, CH15, 0.96)
-P(it, 'Escrivaninha · divisória entre as gavetas', 46, 6.5, 1, CH15, 0.07)
-P(it, 'Escrivaninha · travessa traseira do gaveteiro', 96.4, 8, 1, CH15, 0)
+P(it, 'Escrivaninha · divisória entre as gavetas', 46, 6.5, 1, BR15, 0.07)
+P(it, 'Escrivaninha · travessa traseira do gaveteiro', 96.4, 8, 1, BR15, 0)
 gaveta(it, 2, 47.8, 8, 45, CH18, 'Escrivaninha · gaveta', larg_int=47.3, alt_caixa=5, pux='cava')
 piso(it, 0.96)                                                       # as duas laterais tocam o piso (2 × 48)
 
@@ -196,11 +200,11 @@ piso(it, 0.96)                                                       # as duas l
 it = item(A, 'Móvel TV · rack em Carvalho, 4 portas com Puxador Slim Prata, rodapé recuado', '155 × 75 × 35')
 P(it, 'Rack · tampo', 155, 33, 1, CH18, (155 + 33) / 100)
 P(it, 'Rack · lateral aparente (lado do espelho)', 63, 33, 1, CH18, (63 + 33) / 100)
-P(it, 'Rack · lateral de encosto (junto à escrivaninha)', 63, 33, 1, CH15, 0.63)
-P(it, 'Rack · base', 151.4, 33, 1, CH15, 1.51)
-P(it, 'Rack · divisória central (dobradiças dos pares)', 61.2, 32, 1, CH15, 0.61)
-P(it, 'Rack · fundo', 152, 62, 1, CH6, 0)
-prat(it, 2, 74.8, 33, CH18, True, 'Rack · prateleira solta (1 por vão, premissa)')
+P(it, 'Rack · lateral de encosto (junto à escrivaninha)', 63, 33, 1, BR15, 0.63)
+P(it, 'Rack · base', 151.4, 33, 1, BR15, 1.51)
+P(it, 'Rack · divisória central (dobradiças dos pares)', 61.2, 32, 1, BR15, 0.61)
+P(it, 'Rack · fundo', 152, 62, 1, BR6, 0)
+prat(it, 2, 74.8, 33, BR18, True, 'Rack · prateleira solta (1 por vão, premissa)')
 P(it, 'Rack · porta de giro 38,75 × 65', 65, 38.75, 4, CH18)
 F(it, 'Dobradiça · portas do rack', ndob(65) * 4, 'Dobradiça Hettich')
 slim(it, 4)

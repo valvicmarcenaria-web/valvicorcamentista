@@ -254,3 +254,29 @@ nosso. Existe sem o móvel? Não é.
 ⛔ **Dois estados, só dois:** ou é nosso COM VALOR na linha, ou está nomeado
 na proposta como fora. Linha a zero com promessa de fornecimento é prometer
 com o dinheiro do lucro.
+
+---
+
+## 20 · LED NÃO LEVA FONTE — a fita é 110 V
+
+> *"led nao usamos fonte, a fita ja é 110v"* [Jonathan, 11/12/2026, quartos Mateus e Manuela]
+
+Fita de LED se lança **só por metro** (fita + perfil). ⛔ Nenhuma linha de "Fonte de LED", nem uma por
+móvel. O `led()` da base não lança mais fonte, e o `conferir.py` acusa erro se alguma aparecer.
+
+---
+
+## 21 · INTERIOR DE ARMÁRIO FECHADO É BRANCO TX
+
+> *"a quantidade de chapas branco tx esta errada. só os roupeiros de cada um gasta mais que isso"*
+> [Jonathan, 11/12/2026, quartos Mateus e Manuela]
+
+Atrás de porta ou de gaveta, a caixaria é **Branco TX**: laterais internas e de encosto, divisórias,
+base e teto do corpo, horizontais fixas, prateleiras soltas, frentes de gaveta interna, sapateiras,
+caixas de gaveta e fundos (Branco 6). **Na cor** fica só o que aparece com o móvel fechado (portas,
+frentes, laterais aparentes, tampos, rodapé, testeira, puxador de MDF) e o **nicho aberto**.
+
+⛔ O rótulo da arquiteta na vista "sem portas" ("MDF <cor>") **não** muda isso: ele diz a cor do
+móvel, não manda pintar o miolo. A primeira leitura dos quartos Mateus e Manuela seguiu o rótulo e
+deu 7 chapas de Branco TX para dois quartos; o certo eram 21.
+Onde o interior também aparece (nicho aberto colado a corpo fechado), vale a regra 16: material duplo.

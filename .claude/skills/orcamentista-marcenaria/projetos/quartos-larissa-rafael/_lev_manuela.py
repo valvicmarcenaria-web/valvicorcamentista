@@ -61,30 +61,31 @@ def fecho(it, n=1):
 # ══ 1 · GUARDA-ROUPA (folhas 9, 10 e 11; planta folha 2; Elevação D folha 8) ══════════════
 # 295 × 267 × 60: corpo de 4 portas (2 + 102 + 2 + 102 + 2 = 210) + maleiro com báscula sobre a
 # porta do quarto (2 + 81 + 2 = 85, caixa de 42 entre 220 e 262). Altura 7 rodapé + 255 + 5 testeira.
-# Tudo Rosa Milkshake (o único rótulo da vista sem portas aponta o interior em Rosa); puxador das
+# Por fora Rosa Milkshake; INTERIOR em Branco TX [Jonathan 11/12/2026] "a quantidade de chapas Branco TX está errada, só os roupeiros gastam mais que isso"
+# (o executivo rotula o interior em Rosa; vale a regra da casa: interior de armário fechado é Branco TX); puxador das
 # portas em MDF Bilbao aplicado; báscula com "puxador estilo cava". Profundidade 60 (planta).
 it = item(AMB, 'Guarda-roupa: 4 portas de abrir + maleiro basculante sobre a porta, Rosa Milkshake, '
                'puxador MDF Bilbao, 10 gavetas, 4 sapateiras, 3 cabideiros', '295 × 267 × 60')
 # corpo de 210
 P(it, 'Guarda-roupa · lateral aparente (lado da porta do quarto, até o gesso)', 260, 60, 1, RM18, (260 + 60) / 100)
-P(it, 'Guarda-roupa · lateral contra a parede C (interior Rosa)', 255, 58, 1, RM15, 2.55)
-P(it, 'Guarda-roupa · divisória central col. 1 | col. 2', 251, 57, 1, RM15, 2.51)
-P(it, 'Guarda-roupa · base do corpo', 206, 58, 1, RM15, 2.06)
-P(it, 'Guarda-roupa · teto do corpo', 206, 58, 1, RM15, 2.06)
-P(it, 'Guarda-roupa · fundo do corpo (um por coluna)', 253, 104, 2, RM6, 0)
+P(it, 'Guarda-roupa · lateral contra a parede C', 255, 58, 1, BR15, 2.55)
+P(it, 'Guarda-roupa · divisória central col. 1 | col. 2', 251, 57, 1, BR15, 2.51)
+P(it, 'Guarda-roupa · base do corpo', 206, 58, 1, BR15, 2.06)
+P(it, 'Guarda-roupa · teto do corpo', 206, 58, 1, BR15, 2.06)
+P(it, 'Guarda-roupa · fundo do corpo (um por coluna)', 253, 104, 2, BR6, 0)
 # coluna 1 (102): nicho 38 · prateleira · nicho 32 · horizontal · cabideiro 95 · horizontal · gaveteiro 49,5 + sapateira 50,5
-prat(it, 1, 102, 58, RM18, nome='Guarda-roupa col. 1 · prateleira solta entre os nichos 38 e 32')
-P(it, 'Guarda-roupa col. 1 · horizontal fixa sobre o cabideiro (sem suporte)', 102, 56, 1, RM18, 1.02)
-P(it, 'Guarda-roupa col. 1 · horizontal fixa sobre o bloco de baixo (sem suporte)', 102, 56, 1, RM18, 1.02)
-P(it, 'Guarda-roupa col. 1 · divisória gaveteiro | sapateira (80)', 80, 56, 1, RM15, 0.80)
-gav(it, 4, 49.5, 20, 55, RM18, 'Guarda-roupa col. 1 · gaveta interna 49,5 × 20')
-sap(it, 4, 50.5, 50, RM15, 'Guarda-roupa col. 1 · sapateira deslizante 50,5')
+prat(it, 1, 102, 58, BR18, nome='Guarda-roupa col. 1 · prateleira solta entre os nichos 38 e 32')
+P(it, 'Guarda-roupa col. 1 · horizontal fixa sobre o cabideiro (sem suporte)', 102, 56, 1, BR18, 1.02)
+P(it, 'Guarda-roupa col. 1 · horizontal fixa sobre o bloco de baixo (sem suporte)', 102, 56, 1, BR18, 1.02)
+P(it, 'Guarda-roupa col. 1 · divisória gaveteiro | sapateira (80)', 80, 56, 1, BR15, 0.80)
+gav(it, 4, 49.5, 20, 55, BR15, 'Guarda-roupa col. 1 · gaveta interna 49,5 × 20')
+sap(it, 4, 50.5, 50, BR15, 'Guarda-roupa col. 1 · sapateira deslizante 50,5')
 # coluna 2 (102): nicho 72 · horizontal · (50,5: cabideiro 137 + 2 gavetas) | (49,5: cabideiro 95 + horizontal + 4 gavetas)
-P(it, 'Guarda-roupa col. 2 · horizontal fixa sob o nicho de 72 (sem suporte)', 102, 56, 1, RM18, 1.02)
-P(it, 'Guarda-roupa col. 2 · divisória 50,5 | 49,5 (177)', 177, 56, 1, RM15, 1.77)
-P(it, 'Guarda-roupa col. 2 dir. · horizontal fixa sobre o gaveteiro (sem suporte)', 49.5, 56, 1, RM15, 0.495)
-gav(it, 2, 50.5, 20, 55, RM18, 'Guarda-roupa col. 2 esq. · gaveta interna 50,5 × 20')
-gav(it, 4, 49.5, 20, 55, RM18, 'Guarda-roupa col. 2 dir. · gaveta interna 49,5 × 20')
+P(it, 'Guarda-roupa col. 2 · horizontal fixa sob o nicho de 72 (sem suporte)', 102, 56, 1, BR18, 1.02)
+P(it, 'Guarda-roupa col. 2 · divisória 50,5 | 49,5 (177)', 177, 56, 1, BR15, 1.77)
+P(it, 'Guarda-roupa col. 2 dir. · horizontal fixa sobre o gaveteiro (sem suporte)', 49.5, 56, 1, BR15, 0.495)
+gav(it, 2, 50.5, 20, 55, BR15, 'Guarda-roupa col. 2 esq. · gaveta interna 50,5 × 20')
+gav(it, 4, 49.5, 20, 55, BR15, 'Guarda-roupa col. 2 dir. · gaveta interna 49,5 × 20')
 F(it, 'Guarda-roupa · recorte de puxador 15 × 3 nas 10 frentes internas (m)', round(10 * 0.15, 2), 'Cava usinada')
 F(it, 'Guarda-roupa · cabideiros (102 · 50,5 · 49,5)', 3, 'Cabideiro')
 # portas
@@ -92,11 +93,11 @@ P(it, 'Guarda-roupa · porta de abrir 52,5 × 255', 255, 52.5, 4, RM18)
 F(it, 'Guarda-roupa · dobradiças das portas (5 por porta de 255)', 4 * ndob(255), 'Dobradiça Hettich')
 P(it, 'Guarda-roupa · puxador MDF Bilbao 3 × 120 aplicado na borda da porta', 120, 3, 4, BB18)
 # maleiro sobre a porta (85 × 42 de caixa, 220 a 262 do piso)
-P(it, 'Guarda-roupa maleiro · lateral junto ao corpo', 42, 58, 1, RM15, (42 + 58) / 100)
-P(it, 'Guarda-roupa maleiro · lateral contra a parede A', 42, 58, 1, RM15, (42 + 58) / 100)
+P(it, 'Guarda-roupa maleiro · lateral junto ao corpo', 42, 58, 1, BR15, (42 + 58) / 100)
+P(it, 'Guarda-roupa maleiro · lateral contra a parede A', 42, 58, 1, BR15, (42 + 58) / 100)
 P(it, 'Guarda-roupa maleiro · base aparente (vista de quem passa na porta)', 81, 58, 1, RM18, 0.81)
-P(it, 'Guarda-roupa maleiro · teto', 81, 58, 1, RM15, 0.81)
-P(it, 'Guarda-roupa maleiro · fundo', 83, 40, 1, RM6, 0)
+P(it, 'Guarda-roupa maleiro · teto', 81, 58, 1, BR15, 0.81)
+P(it, 'Guarda-roupa maleiro · fundo', 83, 40, 1, BR6, 0)
 P(it, 'Guarda-roupa maleiro · báscula 85 × 44', 44, 85, 1, RM18)
 F(it, 'Guarda-roupa maleiro · articulador da báscula', 1, 'Articulador Blum HK-xs')
 puxador(it, 85, 'cava')                                       # "puxador estilo cava" na borda da báscula
@@ -154,14 +155,14 @@ led(it, 3.15)
 # ══ 5 · MESINHA DE CABECEIRA (folha 13; planta folha 2: uma só, à direita da cama) ═══════════
 # 50 × 50 × 40 (caixa 38 + frente ripada 2): corpo 40 sobre pés de 10 em Bilbao, 2 gavetas de 20
 # com frente ripada Rosa (13 ripas 2 × 2 por frente), puxador Slim Prata no topo de cada gaveta.
-# Vista sem gavetas: 2 + 46 + 2 × 2 + 17 + 2 + 17 + 2, interior Rosa (rótulo).
+# Vista sem gavetas: 2 + 46 + 2 × 2 + 17 + 2 + 17 + 2; horizontal interna e fundo em Branco TX (regra da casa).
 it = item(AMB, 'Mesinha de cabeceira, 2 gavetas com frente ripada Rosa, pés Bilbao, puxador Slim Prata',
           '50 × 50 × 40')
 P(it, 'Mesinha · tampo', 50, 38, 1, RM18)
 P(it, 'Mesinha · lateral', 38, 38, 2, RM18, (38 + 38) / 100)
 P(it, 'Mesinha · base (aparente por baixo)', 46.4, 38, 1, RM18, 0.46)
-P(it, 'Mesinha · horizontal fixa entre as gavetas (sem suporte)', 46.4, 37, 1, RM15, 0.46)
-P(it, 'Mesinha · fundo', 46.4, 38, 1, RM6, 0)
+P(it, 'Mesinha · horizontal fixa entre as gavetas (sem suporte)', 46.4, 37, 1, BR15, 0.46)
+P(it, 'Mesinha · fundo', 46.4, 38, 1, BR6, 0)
 gav(it, 2, 50, 20, 36, RM18, 'Mesinha · gaveta 50 × 20', sufixo=' (base do ripado)')
 slim(it, 2)
 ripas(it, 'Mesinha · ripas das frentes (13 em cada uma das 2)', 20, 26, RM18)
@@ -187,16 +188,16 @@ P(it, 'Painel do rack · enchimento da borda esquerda (aparente)', 192, 10, 1, R
 # ══ 7 · RACK (folhas 14, 15, 17, 18) ═══════════════════════════════════════════════════════
 # 190 × 75 × 35: 2 + 92 + 2 + 92 + 2; 7 rodapé recuado 5 + 2 + 64 + 2. Esquerda: 3 sapateiras
 # (deslizantes, decisão de agosto); direita: nicho livre 92 × 64. 4 portas de abrir 47,5 × 68,
-# puxador no topo das portas (desenho e render: Slim Prata — premissa). Interior sem rótulo → Rosa.
+# puxador no topo das portas (desenho e render: Slim Prata — premissa). Interior (atrás das portas) em Branco TX.
 it = item(AMB, 'Rack sob a TV, 4 portas de abrir, 3 sapateiras deslizantes e nicho, Rosa Milkshake',
           '190 × 75 × 35')
 P(it, 'Rack · tampo', 190, 33, 1, RM18, (190 + 33) / 100)
 P(it, 'Rack · lateral esquerda aparente', 66, 33, 1, RM18, (66 + 33) / 100)
-P(it, 'Rack · lateral direita (encostada na escrivaninha)', 66, 33, 1, RM15, 0.66)
-P(it, 'Rack · base', 186, 33, 1, RM15, 1.86)
-P(it, 'Rack · divisória central', 64, 31, 1, RM15, 0.64)
-P(it, 'Rack · fundo', 186, 66, 1, RM6, 0)
-sap(it, 3, 92, 30, RM18, 'Rack · sapateira deslizante 92')    # 92 > 70: em 18
+P(it, 'Rack · lateral direita (encostada na escrivaninha)', 66, 33, 1, BR15, 0.66)
+P(it, 'Rack · base', 186, 33, 1, BR15, 1.86)
+P(it, 'Rack · divisória central', 64, 31, 1, BR15, 0.64)
+P(it, 'Rack · fundo', 186, 66, 1, BR6, 0)
+sap(it, 3, 92, 30, BR18, 'Rack · sapateira deslizante 92')    # 92 > 70: em 18
 P(it, 'Rack · porta de abrir 47,5 × 68', 68, 47.5, 4, RM18)
 F(it, 'Rack · dobradiças', 4 * ndob(68), 'Dobradiça Hettich')
 slim(it, 4)
@@ -213,8 +214,8 @@ it = item(AMB, 'Escrivaninha com 2 gavetas e estante de 6 nichos iluminados (int
 # mesa
 P(it, 'Escrivaninha · lateral (pé) 75 × 50', 75, 50, 2, RM18)
 P(it, 'Escrivaninha · tampo', 96.4, 50, 1, RM18, 0.96)
-P(it, 'Escrivaninha · travessa traseira sob o tampo', 96.4, 10, 1, RM15, 0)
-P(it, 'Escrivaninha · divisória central do gaveteiro', 45, 10, 1, RM15, 0.10)
+P(it, 'Escrivaninha · travessa traseira sob o tampo', 96.4, 10, 1, BR15, 0)
+P(it, 'Escrivaninha · divisória central do gaveteiro', 45, 10, 1, BR15, 0.10)
 P(it, 'Escrivaninha · fundo do gaveteiro (aparente de quem senta)', 96.4, 45, 1, RM15, 0.96)
 gav(it, 2, 48, 10, 45, RM18, 'Escrivaninha · gaveta 48 × 10')
 slim(it, 2)
