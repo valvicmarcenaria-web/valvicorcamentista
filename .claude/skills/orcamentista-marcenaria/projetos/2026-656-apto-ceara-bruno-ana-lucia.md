@@ -848,6 +848,84 @@ anos"**, que antes só aparecia no texto da garantia.
 
 ---
 
+## ✂️ ESCOPO REDUZIDO A SETE AMBIENTES [Jonathan 11/12/2026]
+
+> *"considere apenas esses itens: lavabo, sala de estar e jantar, estar íntimo,
+> circulação, suíte master, escritório, quarto Gabriel e quarto Gustavo ·
+> preciso que o painel com a porta entre sala de jantar e tv esteja com os
+> valores separados"*
+
+### ⛔ O LAVABO NÃO EXISTE
+
+As 22 pranchas não têm nenhum ambiente chamado lavabo. A planta-chave traz
+**Hóspede, S. Suíte 01 e 02, S. Master, Estar Íntimo, Sala Estar e Jantar,
+Cozinha, Serviço e Varanda**. Os dois banhos com marcenaria orçada são o
+**Banho Master** e o **Banho Semi Suíte**.
+
+Perguntado, o Jonathan confirmou: *"de fato nao existe o lavabo"*. A proposta
+saiu com os **sete ambientes** restantes.
+
+### BLUM · MC 40% → **R$ 182.870**
+
+| # | ambiente | móveis | R$ |
+|---|---|--:|--:|
+| 01 | Suíte master | 1 | 13.310 |
+| 02 | Escritório e hóspedes | 3 | **46.970** |
+| 03 | Quarto do Gabriel | 2 | **36.970** |
+| 04 | Quarto do Gustavo | 2 | **36.200** |
+| 05 | Estar íntimo | 2 | 28.650 |
+| 06 | Sala estar e jantar | 2 | 5.210 |
+| | ↳ Porta de correr | | *2.740* |
+| | ↳ Painel da porta | | *2.470* |
+| 07 | Circulação | 2 | 13.560 |
+| | **TOTAL** | **14** | **182.870** |
+
+**14 móveis · 64 chapas · 225 m² líquidos.** Dos R$ 354.220 do escopo de doze
+ambientes, ficam **52%**.
+
+### ⭐ O corte não apagou o levantamento
+
+`itens.py` ganhou duas listas, `ESCOPO` e `FORA`. **Os cinco ambientes que
+saíram — cozinha, área de serviço, banho master, closet e banho semi suíte —
+continuam levantados peça a peça no arquivo.** Devolver qualquer um é
+acrescentar uma linha em `ESCOPO`; não é refazer trabalho.
+
+### ⭐ A porta e o painel, separados
+
+O conjunto da passagem virou **dois móveis**, porque são coisas de natureza
+diferente:
+
+| | o que leva | R$ |
+|---|---|--:|
+| **Porta de correr** | folha, testeira de trilho, kit embutido, puxador | **2.740** |
+| **Painel da porta** | painel lateral fixo, bandeira superior, montantes | **2.470** |
+
+A folha é **esquadria** (trilho, puxador, regulagem); o painel é **marcenaria
+de parede**. Separados, dá para fazer um sem o outro — e é por isso que o
+investimento abre o ambiente em duas linhas, com o valor de cada peça.
+
+### ⛔ As imagens tiveram de mudar junto
+
+**Os renders `sal1`–`sal4` mostram a estante de 3,65 da sala, que saiu do
+escopo.** Usar um deles na capa seria vender o que não está orçado. Trocados:
+
+| | antes | agora |
+|---|---|---|
+| capa | `sal1`, a sala com estante | `sui4`, a divisória ripada |
+| abertura | `coz1`, a cozinha | `est2`, o estar íntimo |
+| contracapa | `sui4` | `gab1`, o quarto do Gabriel |
+| tira do investimento | cozinha, Gabriel, estar | estar, escritório, Gustavo |
+| a sala | `est1` + `sal2` | **`porta`**, a elevação da passagem, com `.dw` |
+
+⚠ **Lição:** cortar escopo não é só tirar linha da tabela. Sete textos
+corridos citavam ambiente, material ou ofício que tinha saído — a lista dos
+doze ambientes na folha 02, o "espelho prata e vidro canelado" dos ofícios, a
+pedra "na cozinha e nos dois banhos", a tapeçaria do banco do canto alemão, o
+armário do quarto de serviço, o "onze padrões de MDF" e o que está incluso.
+**Varrer os textos é parte do corte.**
+
+---
+
 ## ⬜ ESTADO DO LEVANTAMENTO
 
 | | |

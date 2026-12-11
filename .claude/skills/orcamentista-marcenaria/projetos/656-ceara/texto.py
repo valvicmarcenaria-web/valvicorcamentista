@@ -226,18 +226,23 @@ AMB = {
    ]),
 
  '12 Sala estar/jantar': dict(
-   nome='Sala estar e jantar', img='est1', img2='sal2',
-   lbl='SALA ESTAR / JANTAR · 49,22 m² · PÉ-DIREITO 2,63',
-   chamada='Uma peça só — e é ela que separa os dois ambientes.',
-   nota=('POR QUE SÓ A PORTA',
-     'A estante de 3,65 e a complementação da marcenaria existente <b>saíram do escopo por '
-     'decisão sua</b>. O que fica é a peça que resolve a transição: a porta de correr com '
-     'painel entre o estar íntimo e a sala de jantar, em 1,35 por 2,60.'),
+   nome='Sala estar e jantar', img='porta', img2='porta', dw=True,
+   lbl='A PASSAGEM ENTRE O JANTAR E O ESTAR DA TV · ELEVAÇÃO DO EXECUTIVO',
+   chamada='Uma passagem só — e é ela que separa os dois ambientes.',
+   nota=('A FOLHA E O PAINEL VÃO SEPARADOS',
+     'A estante e a complementação da marcenaria existente <b>saíram do escopo por decisão '
+     'sua</b>. O que fica é a peça que resolve a transição entre a sala de jantar e o estar '
+     'da TV — e ela vem com <b>a folha e o painel orçados em separado</b>, porque são coisas '
+     'diferentes: a folha é esquadria, com trilho, puxador e regulagem; o painel é marcenaria '
+     'de parede. Dá para fazer uma sem a outra.'),
    mat='MDF A DEFINIR, COMPATÍVEL COM A MARCENARIA EXISTENTE · CORRER EMBUTIDO',
    itens=[
-    ('Porta com painel · estar íntimo × sala de jantar',
-     '<b>Folha de correr</b> com painel lateral fixo e bandeira superior, do chão ao '
-     'teto.'),
+    ('Porta de correr · estar íntimo × sala de jantar',
+     '<b>Folha em correr embutido</b> com testeira de trilho, puxador e regulagem. É a peça '
+     'que abre e fecha a passagem.'),
+    ('Painel da porta · estar íntimo × sala de jantar',
+     '<b>Painel lateral fixo e bandeira superior</b>, do chão ao teto. É o que faz a '
+     'passagem virar um vão desenhado em vez de um buraco na parede.'),
    ]),
 
  '13 Circulação': dict(

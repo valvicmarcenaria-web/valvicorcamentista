@@ -685,15 +685,22 @@ ADF = 'A DEFINIR (compatível com o existente)'
 #     bandeira superior de 135 × 50
 # ⚠ ESTA PORTA NÃO TEM NÚMERO DE ITEM na legenda de nenhuma das duas pranchas.
 #   O acabamento precisa ser confirmado com a Dubal.
-K = 'Porta com painel · estar íntimo × sala de jantar'
+# ⭐⭐ [Jonathan 11/12] "preciso que o painel com a porta entre sala de jantar e
+#   tv esteja com os valores separados". São duas peças com naturezas
+#   diferentes: a FOLHA é esquadria (leva trilho, puxador e regulagem) e o
+#   PAINEL é marcenaria de parede. Separadas, dá para tirar uma sem a outra.
+K = 'Porta de correr · estar íntimo × sala de jantar'
 mov(K, '12 Sala estar/jantar', ADF)
 a(K, 18, 'Folha de correr',         100, 210, 1, 4)
-a(K, 18, 'Painel lateral fixo',      35, 210, 1, 4)
-a(K, 18, 'Bandeira superior',       135, 50,  1, 4)
-a(K, 15, 'Montante de acabamento',  260, 12,  2, 1)
 a(K, 18, 'Testeira do trilho',      135, 12,  1, 4)
 f(K, puxador=1)
 ter(K, 420.0)                   # ★ kit de correr embutido para folha de MDF
+
+K = 'Painel da porta · estar íntimo × sala de jantar'
+mov(K, '12 Sala estar/jantar', ADF)
+a(K, 18, 'Painel lateral fixo',      35, 210, 1, 4)
+a(K, 18, 'Bandeira superior',       135, 50,  1, 4)
+a(K, 15, 'Montante de acabamento',  260, 12,  2, 1)
 
 
 # ════════════════════════════════════════════════════════════════════════════
@@ -723,8 +730,24 @@ ter(K, 180.0)                   # ★ visita de medição e ajuste em corpo exis
 # ════════════════════════════════════════════════════════════════════════════
 # CUSTO
 # ════════════════════════════════════════════════════════════════════════════
-MOVEIS = list(PCS)
-AMBS   = sorted(set(AMB.values()))
+# ⭐⭐ [Jonathan 11/12/2026] ESCOPO REDUZIDO — "considere apenas esses itens:
+#   lavabo, sala de estar e jantar, estar íntimo, circulação, suíte master,
+#   escritório, quarto Gabriel e quarto Gustavo".
+#   ⛔ O LAVABO NÃO EXISTE nas 22 pranchas: a planta-chave traz Hóspede, as
+#     duas semissuítes, a suíte master, o estar íntimo, a sala, a cozinha e o
+#     serviço. Os dois banhos com marcenaria são o Master e o Semi Suíte.
+#     Confirmado com o Jonathan em 11/12: "de fato nao existe o lavabo".
+#   ⭐ O LEVANTAMENTO DOS CINCO AMBIENTES QUE SAÍRAM CONTINUA AQUI, inteiro.
+#     Devolver qualquer um deles é acrescentar uma linha nesta lista — não é
+#     refazer levantamento.
+ESCOPO = ['06 Suíte master', '07 Escritório', '09 Quarto Gabriel',
+          '10 Quarto Gustavo', '11 Estar íntimo', '12 Sala estar/jantar',
+          '13 Circulação']
+FORA   = ['01 Cozinha', '02 Área de serviço', '04 Banho master',
+          '05 Closet suíte', '08 Banho semi suíte']
+
+MOVEIS = [k for k in PCS if AMB[k] in ESCOPO]
+AMBS   = sorted(set(AMB[k] for k in MOVEIS))
 
 
 def custos(cen, fator_textura=0.0):
@@ -1024,7 +1047,7 @@ if __name__ == '__main__':
     print(f'\n{"═"*W}')
     print(f'  ⭐ {NOME_CEN} · MC {MC_ALVO:.0%}  →  R$ {br(TC):>9}       '
           f'(o outro cenário: R$ {br(T_HAF if CENARIO == "blum" else T_BLUM)})')
-    print(f'  {len(MOVEIS)} itens · {len(AMBS)} ambientes com escopo '
-          f'(o quarto de serviço não tem) · {tot_ch} chapas · '
+    print(f'  {len(MOVEIS)} itens · {len(AMBS)} ambientes em escopo '
+          f'({len(FORA)} fora, levantados e guardados) · {tot_ch} chapas · '
           f'{tot_m2:.0f} m² líquidos · {NOME_CEN} · MC {MC_ALVO:.0%}')
     print('═'*W)

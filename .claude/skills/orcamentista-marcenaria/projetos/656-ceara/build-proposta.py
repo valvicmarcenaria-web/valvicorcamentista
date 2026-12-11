@@ -44,8 +44,10 @@ def _carrega(nome):
 
 orc = _carrega('itens')
 txt = _carrega('texto')
-AMB = txt.AMB
-ORDEM = list(AMB)
+# ⭐ [Jonathan 11/12] escopo reduzido a sete ambientes (ver ESCOPO em itens.py).
+#   O texto.py mantém os doze; a proposta leva só os que o orçamento tem.
+AMB   = {k: v for k, v in txt.AMB.items() if k in orc.ESCOPO}
+ORDEM = [a for a in orc.ESCOPO if a in AMB]
 
 CLIENTE  = 'Bruno e Ana Lúcia'
 LOCAL    = 'Funcionários · Belo Horizonte/MG'
@@ -65,10 +67,10 @@ PARCELAS = [('Entrada, na assinatura do contrato', '20%'),
             ('90 dias após a assinatura',  '20%'),
             ('120 dias após a assinatura', '20%'),
             ('150 dias após a assinatura', '20%')]
-CAPA, FIM = 'sal1', 'sui4'      # a sala com a estante · a divisória ripada
-HERO, QUEM = 'coz1', 'est2'     # abertura: a cozinha · quem responde: o estar
-TIRA = [('coz3', 'COZINHA'), ('gab1', 'QUARTO DO GABRIEL'),
-        ('est3', 'ESTAR ÍNTIMO')]
+CAPA, FIM = 'sui4', 'gab1'      # a divisória ripada · o quarto do Gabriel
+HERO = 'est2'                   # abertura: o estar íntimo
+TIRA = [('est3', 'ESTAR ÍNTIMO'), ('esc1', 'ESCRITÓRIO'),
+        ('gus1', 'QUARTO DO GUSTAVO')]
 
 # ── confere que proposta e orçamento falam dos mesmos móveis ────────────────
 for amb, d in AMB.items():
@@ -226,6 +228,13 @@ p{font-size:10.5px;line-height:1.68;color:var(--muted)}
 .duo.quad .ph .lbl{font-size:6.2px;padding:4px 9px;letter-spacing:.16em}
 .duo.quad .in{padding:5mm 9mm 0 9mm}
 .cmp.una td.a,.cmp.una th:nth-child(2){width:52%}
+ /* sub-linha da tabela de investimento: o ambiente que abre item a item */
+.tbl tr.sub td{font-size:8.6px;color:#8E8A82;padding-top:4px;padding-bottom:4px;
+               border-bottom:1px solid var(--line)}
+.tbl tr.sub td:nth-child(2){padding-left:7mm;position:relative}
+.tbl tr.sub td:nth-child(2)::before{content:"";position:absolute;left:3mm;top:11px;
+               width:9px;height:1px;background:var(--goldlt)}
+.tbl tr.sub td.r{background:var(--soft);font-weight:400;color:#6E6A64}
 .duo.quad li .it{font-family:Georgia,serif;color:var(--goldlt);font-size:7.6px;
                  margin-right:5px}
 .duo.quad .num{font-size:13px}
@@ -385,7 +394,7 @@ P.append(page("""<div class="cover">
  <div class="txt">
   <div class="brand">VALVIC MARCENARIA</div>
   <h1>Bruno e<br>Ana Lúcia</h1>
-  <div class="sub">Doze ambientes de um projeto executivo,<br>do primeiro desenho ao dia da
+  <div class="sub">Sete ambientes de um projeto executivo,<br>do primeiro desenho ao dia da
   instalação.</div>
   <div class="grid">
    <div><div class="k">PROJETO</div><div class="v">%s</div></div>
@@ -399,16 +408,17 @@ P.append(page("""<div class="cover">
 </div>""" % (ARQ, LOCAL, DATA, b64(CAPA)), foot=False))
 
 # 02 · o que este projeto pede ───────────────────────────────────────────────
-P.append(page(hero(HERO, 'COZINHA · IMAGEM DO PROJETO EXECUTIVO') + """
+P.append(page(hero(HERO, 'ESTAR ÍNTIMO · IMAGEM DO PROJETO EXECUTIVO') + """
 <div style="position:absolute;left:18mm;right:18mm;top:100mm;bottom:17mm">
  <div class="eyebrow ln">O QUE ESTE PROJETO PEDE</div>
- <h1 style="margin-top:8mm">Doze ambientes. Uma empresa só.</h1>
- <p class="lead" style="margin-top:7mm;max-width:215mm">Cozinha, área de serviço, dois banhos,
- closet, suíte master, escritório, dois quartos, estar íntimo, a transição para a sala e a
- circulação — num executivo só da %s. Dentro dele, mais ofícios do que marcenaria: espelho prata
- com perfil de alumínio, vidro canelado, tela de palha aplicada em porta, prateleira de vidro
- temperado e iluminação em perfil embutido. Uma só empresa respondendo por tudo o que está nestas
- folhas: um contrato, uma data, um nome para chamar.</p>
+ <h1 style="margin-top:8mm">Sete ambientes. Uma empresa só.</h1>
+ <p class="lead" style="margin-top:7mm;max-width:215mm">Suíte master, escritório e hóspedes, os
+ quartos do Gabriel e do Gustavo, o estar íntimo, a passagem para a sala de jantar e a
+ circulação — sete ambientes de um executivo só da %s. Dentro deles, mais ofícios do que
+ marcenaria: tela de palha aplicada em porta, prateleira de vidro temperado, perfil de LED
+ embutido, uma porta de correr embutida e duas trocas de porta em armário que já existe. Uma só
+ empresa respondendo por tudo o que está nestas folhas: um contrato, uma data, um nome para
+ chamar.</p>
  <div class="note alerta" style="position:absolute;left:0;right:0;bottom:0">
   <h4>O QUE FOI ORÇADO — LEIA ANTES DOS NÚMEROS</h4>
   <p>As imagens deste caderno <b>saíram das próprias pranchas da %s</b>. E o preço não veio delas:
@@ -431,10 +441,10 @@ P.append(page("""<div class="pad">
  escopo, no mesmo contrato e na mesma data.</p>
  <div class="cards" style="margin-top:10mm">
   <div class="c"><div class="n">01</div><h3>O projeto pede mais que marcenaria.</h3>
-   <p>O detalhamento da %s pede espelho prata com perfil de alumínio, vidro canelado, tela de
-   palha aplicada em porta, prateleira de vidro temperado e iluminação em perfil embutido — e
-   nada disso é marcenaria. Tudo o que este caderno lista entra no nosso escopo e sai no mesmo
-   contrato: uma só especificação, uma só medição, uma só data.</p></div>
+   <p>O detalhamento da %s pede tela de palha aplicada em porta, prateleira de vidro temperado,
+   iluminação em perfil embutido e uma porta de correr embutida — e nada disso é marcenaria de
+   chapa. Tudo o que este caderno lista entra no nosso escopo e sai no mesmo contrato: uma só
+   especificação, uma só medição, uma só data.</p></div>
   <div class="c"><div class="n">02</div><h3>A peça sai daqui conferida.</h3>
    <p>Detalhamento, programação, usinagem, montagem e conferência acontecem dentro da nossa
    fábrica. Cada módulo é montado aqui antes de ser embalado: porta regulada, gaveta corrida,
@@ -451,7 +461,7 @@ P.append(page("""<div class="pad">
    isso que a fábrica executa.</p></div>
  </div>
  <div class="note" style="position:absolute;left:0;right:0;bottom:0">
-  <p>Doze ambientes, %d móveis, uma só empresa respondendo por tudo. Na próxima folha, o caminho
+  <p>Sete ambientes, %d móveis, uma só empresa respondendo por tudo. Na próxima folha, o caminho
   que o projeto percorre — etapa por etapa, até o dia em que ele está em uso.</p>
  </div>
 </div>""" % (ARQ, ARQ, N_MOV), n='03'))
@@ -529,7 +539,7 @@ for n, a in enumerate(ORDEM, 1):
 P.append(page("""<div class="pad">
  <div class="eyebrow ln">OS AMBIENTES</div>
  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:6mm">
-  <h1>Doze ambientes,<br>%d móveis.</h1>
+  <h1>Sete ambientes,<br>%d móveis.</h1>
   <p style="max-width:118mm;text-align:right">Quatro ambientes por folha, com o que a Valvic
   executa ali e o que entra no mesmo contrato. Cada móvel foi levantado sobre o detalhamento executivo.
   <b>A pedra, os eletrodomésticos e a elétrica não entram no escopo</b> — a caixaria sai nivelada
@@ -721,6 +731,8 @@ P.append(page("""<div class="badge">O CENÁRIO RECOMENDADO</div>
 #   móveis do ambiente — que é o que dá sentido ao número ao lado.
 TIRAHTML = ''.join('<div style="background-image:url(\'%s\')"><span>%s</span></div>'
                    % (b64(i), t) for i, t in TIRA)
+# os ambientes desta lista abrem item a item, com o valor de cada peça
+ABRIR = ['12 Sala estar/jantar']
 rows = ''
 for n, k in enumerate(ORDEM, 1):
     itens = [m for m in orc.MOVEIS if orc.AMB[m] == k]
@@ -732,6 +744,11 @@ for n, k in enumerate(ORDEM, 1):
              '<td class="r">%s</td></tr>') % (
         n, AMB[k]['nome'], len(itens),
         brl(sum(orc.PV_BLUM[m] for m in itens) + aj))
+    if k in ABRIR:
+        for m in itens:
+            rows += ('<tr class="sub"><td></td><td>%s</td><td></td>'
+                     '<td class="r">%s</td></tr>'
+                     % (m.split(' · ')[0], brl(orc.PV_BLUM[m])))
 P.append(page("""<div class="pad">
  <div class="eyebrow ln">O INVESTIMENTO</div>
  <h1 style="margin-top:6mm">Ambiente a ambiente.</h1>
@@ -748,10 +765,10 @@ P.append(page("""<div class="pad">
   </div>
   <div>
    <div class="note"><h4>O QUE ESTÁ INCLUSO</h4><p>Projeto executivo de marcenaria, medição no
-   local, material, usinagem, ferragens Blum, os espelhos e vidros com os seus perfis de alumínio,
-   a tela de palha das portas do estar íntimo, as prateleiras de vidro temperado, o perfil de LED,
-   embalagem, montagem e instalação por equipe própria — num só contrato, com uma só data e uma só
-   responsável.</p></div>
+   local, material, usinagem, ferragens Blum, a tela de palha das portas do estar íntimo, as
+   prateleiras de vidro temperado da suíte, o perfil de LED do quarto do Gabriel, o trilho
+   embutido da passagem da sala, embalagem, montagem e instalação por equipe própria — num só
+   contrato, com uma só data e uma só responsável.</p></div>
    <div class="note" style="margin-top:5mm"><h4>GARANTIA</h4><p>Cinco anos sobre a marcenaria e
    <b>trinta anos sobre a ferragem Blum</b>. Instalação e regulagem, 2 anos. Vidro, espelho e
    metal, 1 ano.</p></div>
@@ -801,8 +818,8 @@ P.append(page("""<div class="pad">
    Instalação e regulagem têm dois anos. O termo é assinado na entrega, com o número de cada
    ambiente deste caderno.</p>
    <p style="margin-top:6px;font-size:9.5px"><b>Não cobre</b> mau uso, excesso de carga, umidade
-   por vazamento ou obra, nem peça trocada por terceiro. Os espelhos, os vidros, os perfis
-   metálicos e a tela de palha seguem a garantia do próprio fornecedor — a instalação e a
+   por vazamento ou obra, nem peça trocada por terceiro. As prateleiras de vidro, o trilho da
+   passagem e a tela de palha seguem a garantia do próprio fornecedor — a instalação e a
    interlocução são nossas.</p>
    <div class="note" style="margin-top:6mm">
     <h4>DOIS AMBIENTES REAPROVEITAM O QUE JÁ EXISTE</h4>
@@ -842,7 +859,7 @@ P.append(page("""<div class="pad">
     <p>O levantamento foi feito peça a peça sobre as <b>22 pranchas</b> da %s, folha por folha e
     cota por cota. As imagens deste caderno saíram dessas mesmas pranchas.</p></div>
    <div class="b"><div class="eyebrow">PADRÃO DE MDF</div>
-    <div class="v">Os onze do executivo</div>
+    <div class="v">Oito, mais o Branco TX</div>
     <p>O projeto especifica <b>onze padrões</b> — Duratex e Berneck — e esta proposta está orçada
     neles. <b>Dois pontos ficam em aberto</b>: a linha de alguns deles é texturizada, cujo preço
     confirmamos na compra, e o MDF da porta da sala a Dubal ainda vai definir.</p></div>
@@ -859,22 +876,23 @@ P.append(page("""<div class="pad">
   </div>
   <div class="fora">
    <div class="eyebrow" style="margin-bottom:10px">O QUE NÃO ESTÁ NESTA PROPOSTA</div>
-   <h3>Pedra</h3><p>Granito, quartzito e qualquer bancada, sóculo ou tampo em pedra — na cozinha,
-   nos dois banhos e na área de serviço — não entram no escopo da Valvic. A caixaria sai nivelada
-   e pronta para recebê-los, e a data é coordenada por nós.</p>
-   <h3>Eletrodomésticos, cuba e metais</h3><p>Forno, microondas, lava-louça, cooktop, coifa,
-   geladeira, cubas, torneiras e metais. O nicho e o ponto de cada um são nossos; o equipamento,
-   não.</p>
+   <h3>Os cinco ambientes que ficaram de fora</h3><p>Esta proposta cobre <b>sete dos doze
+   ambientes</b> com marcenaria no executivo. <b>Cozinha, área de serviço, closet da suíte e os
+   dois banhos não estão aqui</b> — foram levantados e podem ser orçados a qualquer momento, sem
+   refazer trabalho.</p>
+   <h3>A estante da sala</h3><p>Na sala estar/jantar entra <b>apenas a passagem</b> entre o
+   jantar e o estar da TV. A estante de parede e a complementação da marcenaria existente não
+   fazem parte deste escopo.</p>
+   <h3>Pedra e eletrodomésticos</h3><p>Qualquer bancada, sóculo ou tampo em pedra sai da
+   marmoraria; a caixaria vai nivelada e pronta para recebê-los. Televisão, equipamentos e metais
+   são do cliente — o nicho e o reforço são nossos.</p>
    <h3>Obra civil e instalações</h3><p>Alvenaria, elétrica, hidráulica, pintura de parede, forro e
    piso. Fonte, driver, circuito, tomada e interruptor da iluminação são da elétrica; a fita, o
    perfil e a usinagem são nossos.</p>
-   <h3>Tapeçaria</h3><p>A espuma e o tecido do banco do canto alemão da cozinha e do banco do
-   quarto do Gabriel. A caixaria dos dois é nossa; o estofamento, do tapeceiro.</p>
+   <h3>Tapeçaria</h3><p>A espuma e o tecido do <b>banco do quarto do Gabriel</b>. A caixaria é
+   nossa; o estofamento, do tapeceiro.</p>
    <h3>Decoração</h3><p>Mobiliário solto, cortinas, tapetes, objetos e quadros. A escrivaninha, a
    mesa e a cama da suíte master são mobiliário solto.</p>
-   <h3>O armário do quarto de serviço</h3><p>A folha 6 do executivo traz apenas armário existente
-   a ser mantido. <b>Não há marcenaria nova nesse ambiente</b>, e por isso ele não aparece na
-   lista de investimento.</p>
    <h3>Frete</h3><p>A ser confirmado conforme o número de viagens até Funcionários.</p>
   </div>
  </div>
