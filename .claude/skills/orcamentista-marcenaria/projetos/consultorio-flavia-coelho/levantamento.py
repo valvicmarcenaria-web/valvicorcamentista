@@ -1,11 +1,8 @@
 # -*- coding: utf-8 -*-
 """CONSULTÓRIO FLÁVIA COELHO — levantamento de material (sem preço)  [10/12/2026]
 
-Fonte: "R1_A3_Jória_Leandro.pdf", Gabriela Viana, projeto de reforma e decoração nº 180-2026 (emissão set/2026),
-38 folhas A3 · Rua José Silva Martins, 414/201 · Cidade Nova · BH. Marcenaria nas folhas 15 a 28.
-Leitura em quatro grupos (_leitura-A..D.md) e o código das peças em _lev_A..D.py, sobre `base.py`:
-  A · sala integrada e cozinha (15–17) · B · área gourmet, lavanderia, lavabo, demi suíte, banhos (18–22)
-  C · despensa, escritório/quarto Júlia, penteadeira e cabeceira da Laís (23–25) · D · quarto Laís e casal (26–28)
+Fonte: "PRJ_EXEC_FLAVIA_COELHO_rn.pdf", Rubia Nascimento, executivo de 12/2026, 10 folhas (8 pranchas).
+Peças em _lev.py, sobre `base.py`.
 Regra de chapa da casa: 275 × 185 a 80%, número CHEIO por cor × espessura POR AMBIENTE. Fita: arestas + 10%.
 Roda: `python3 levantamento.py` → imprime o resumo e grava QUANTITATIVO.md.
 """
