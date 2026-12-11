@@ -3,7 +3,8 @@
 
 ⭐ [Jonathan, 11/12/2026] "o painel de cabeceira estofada pode tirar · tampo em quartzo pode considerar 1.600 · o
   restante suba a MC para 40%" → "pode gerar a proposta de 3 páginas · entrega em 90 dias · entrada de 40% +
-  restante em até 5 vezes sem juros no cartão"
+  restante em até 5 vezes sem juros no cartão" → "vamos reduzir a MC em 5% · pode colocar apenas o valor geral,
+  sem desmembrar por item": a página 3 lista os itens sem valor e mostra só o total.
 Valores de `quartos-william-layana/precos.py`, em real cheio. Layout: o da Daniela e Francisco (que é o da Miriam
 e Marcos). Sem ferragem de movimento neste projeto: o quadro escuro da página 2 fala da luz e do acabamento.
 ⛔ Nenhum número digitado · sem metragem nem contagem nas descrições dos itens · sem imagem com cota · nada em inglês.
@@ -141,8 +142,8 @@ folha(f'''<div class="pad p2">
 </div>''')
 
 # ── 03 · investimento e condições ───────────────────────────────────────
-rows = ''.join(f'<tr><td class="l"><span class="cd2">{c}</span> {E(t)}<div class="sub">{E(a)}</div></td>'
-               f'<td class="hi">{brs(VAL[c])}</td></tr>' for c, a, t, _d, _ac in ITENS)
+rows = ''.join(f'<tr><td class="l"><span class="cd2">{c}</span> {E(t)}<div class="sub">{E(a)}</div></td></tr>'
+               for c, a, t, _d, _ac in ITENS)
 PARCELA = TOTAL * PAGTO[1][1] / PARC
 pay = ''.join(f'<tr><td>{E(r)}</td><td class="d">{p*100:.0f}%</td><td class="d">{br(TOTAL * p)}</td></tr>'
               for r, p in PAGTO)
@@ -151,8 +152,7 @@ folha(f'''<div class="pad p3">
  <h1 class="h1" style="margin:0 0 4mm">Os dois quartos.</h1>
  <div class="p3g">
   <div>
-   <table class="inv inv3"><tr><th class="l">Item</th><th class="hi">Valor</th></tr>{rows}
-    <tr class="tot3"><td class="l">O projeto completo</td><td class="hi">{brs(TOTAL)}</td></tr></table>
+   <table class="inv inv3"><tr><th class="l">Itens contemplados</th></tr>{rows}</table>
    <div class="fora"><div class="eyebrow" style="margin-bottom:2mm">Não estão nesta proposta</div>
     A cabeceira estofada do quarto da Luísa, o papel de parede, as cortinas, as arandelas, a cama, a cômoda e os
     móveis existentes, os pontos elétricos, a pintura e qualquer item não descrito na página 2.</div>

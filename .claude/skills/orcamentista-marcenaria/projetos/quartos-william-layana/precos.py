@@ -44,8 +44,9 @@ def item(it):
 # Ajustes de margem por item (pontos percentuais), quando o Jonathan pedir.
 # ⭐ [Jonathan, 11/12/2026] "o painel de cabeceira estofada pode tirar · tampo em quartzo pode considerar 1.600 ·
 #   o restante suba a MC para 40%". O tampo tem preço fechado; a MC dele é a que sobra.
+#   Depois: "vamos reduzir a MC em 5%" → 35% nos demais; o tampo segue no preço fechado de R$ 1.600.
 PRECO_FIXO = {'Tampo em MDF Quartzo': 1600.00}
-MC_FIXA = 0.40
+MC_FIXA = 0.35
 MC_ITEM = {}          # {nº do item na ordem do levantamento: MC}
 MC_AMB = {}
 AJUSTE = {}
