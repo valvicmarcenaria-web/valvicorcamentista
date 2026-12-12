@@ -64,7 +64,7 @@ NOME = {'Dobradiça Hettich': 'Dobradiça Hettich com amortecimento', 'Corrediç
         'LED conjunto': 'Fita de LED 110 V com perfil', 'Suporte de prateleira': 'Suporte de prateleira (conjunto de 4)'}
 UNID = {'Corrediça oculta Hettich': 'par', 'Suporte de prateleira (conjunto de 4)': 'prateleira',
         'Articulador Blum HK-xs': 'conjunto', 'Pé metálico': 'jogo',
-        'Perfil de metalon anti-empeno': 'un'}
+        'Perfil de metalon anti-empeno': 'un', 'Suspensor de armário': 'par'}
 
 
 def servico(k):
