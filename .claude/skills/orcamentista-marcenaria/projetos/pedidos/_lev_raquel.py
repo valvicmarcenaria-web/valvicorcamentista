@@ -28,7 +28,8 @@ NA18 = 'MDF Noce Amêndoa Duratex 18'
 CA18, CA15 = 'MDF Cancún Sudati 18', 'MDF Cancún Sudati 15'
 LU18, LU15, LU6 = 'MDF Lume Guararapes 18', 'MDF Lume Guararapes 15', 'MDF Lume Guararapes 6'
 SR18 = 'MDF Sal Rosa Arauco 18'
-CRU18, CRU15 = 'MDF Cru 18', 'MDF Cru 15'
+# ⭐ [Jonathan 12/12/2026] "nós vamos utilizar MDF branco na cama, não vamos utilizar MDF cru" — no máximo 2 chapas
+CRU18, CRU15 = BR18, BR15
 # chapa flexível (canto curvo) — espessura 6 é premissa: o projeto não especifica
 FX_NA = 'MDF flexível Noce Amêndoa Duratex 6'
 FX_CA = 'MDF flexível Cancún Sudati 6'
@@ -311,3 +312,12 @@ P(it, 'Acabamento espelho · fundo', 24.6, 79.8, 1, BR6, 0)
 P(it, 'Acabamento espelho · porta de giro 26,4 × 81,4', 81.4, 26.4, 1, LU18)
 F(it, 'Dobradiça · acabamento do espelho', ndob(81.4), 'Dobradiça Hettich')
 F(it, 'Puxador passante (peça comprada) · acabamento do espelho', 1, 'Puxador')
+
+
+# ══ FERRAGENS DE FIXAÇÃO DOS MÓVEIS SUSPENSOS ═════════════════════════════
+# ⭐ [Jonathan 12/12/2026] "não deixe de considerar as ferragens em todos".
+#   ⚠ PREMISSA: um par de suspensores por módulo suspenso de até 1 m (o gabinete do banheiro lido como suspenso).
+_MEUS = [i for i in ITENS if i['amb'] in (Q, B)]
+for _nome, _pares in (('Armário aéreo maior', 1), ('Armário aéreo menor · 2 un', 2), ('Mesa de cabeceira', 1),
+                      ('Gabinete do banheiro', 1), ('Acabamento do espelho · 2 un', 1)):
+    F(next(i for i in _MEUS if i['movel'] == _nome), 'Suspensor de armário (par)', _pares, 'Suspensor de armário')

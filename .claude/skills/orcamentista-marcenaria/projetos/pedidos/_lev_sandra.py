@@ -23,8 +23,12 @@ Cores (legenda da folha 01 e "materiais usados" da folha 02): MDF Guararapes Lin
 from base import *
 
 A = 'Sala de TV'
-MC15 = 'MDF Metalic Champagne Guararapes 15'
-MC18 = 'MDF Metalic Champagne Guararapes 18'
+# ⭐ [Jonathan 12/12/2026] "não tem branco TX em nada, será apenas metallic suede. Pode considerar 2 chapas."
+#   Todas as camadas (aparente e oculta) e as peças de 1,8 vão no mesmo MDF; a compra é fixada em 2 chapas.
+MC15 = 'MDF Metallic Suede 15'
+MC18 = MC15
+BR15 = MC15
+CHAPAS = {MC15: 2}
 
 
 def dupla(it, nome, c, l, q, frente, tras, fita):

@@ -31,7 +31,8 @@ with contextlib.redirect_stdout(io.StringIO()):
     _s.loader.exec_module(_L)
 sys.path.remove(str(_D))
 
-CO = lambda e: f'MDF cor a definir {e}'
+# ⭐ [Jonathan 12/12/2026] "a cor a definir será um madeirado ... pode considerar um nogueira persa"
+CO = lambda e: f'MDF Nogueira Persa {e}'
 BR = {15: BR15, 18: BR18, 6: BR6}
 
 FORA = {('Gourmet', 'Armário complementar com portas de vidro'), ('Suíte', 'Painel liso da cabeceira'),
@@ -145,11 +146,20 @@ for m in _L.M:
 F(_its[('Escritório', 'Armário superior, bancada e armário inferior')],
   'Apoio metálico da ponta da mesa', 1, 'Apoio metálico da mesa')        # ⚠ chave nova
 
+# ⭐ [Jonathan 12/12/2026] "não deixe de considerar as ferragens em todos" — suspensores dos móveis suspensos.
+#   ⚠ PREMISSA: um par por metro de móvel suspenso (arredondado para cima).
+for (_a, _n), _p in {('Cozinha', 'Armário superior com portas de vidro'): 3,     # 283
+                     ('Jantar', 'Aparador suspenso'): 4,                         # 308
+                     ('Escritório', 'Armário superior, bancada e armário inferior'): 2,   # aéreo de 190
+                     ('Sala de TV', 'Rack de TV suspenso'): 4}.items():          # 400
+    F(_its[(_a, _n)], 'Suspensor de armário (par)', _p, 'Suspensor de armário')
+
 for (amb, nome), it in _its.items():
     it['medida'] = '—'
 
 PENDENTE = [
-    'Cores: "MDF nos padrões que serão definidos entre as partes" — a quebra por padrão sai quando as cores fecharem.',
+    'Cor: lançado em MDF Nogueira Persa [Jonathan 12/12] — o contrato ainda diz "padrões a definir entre as partes".',
+    'Suspensores: um par por metro de móvel suspenso (premissa).',
     'Hóspedes · painel liso (cortesia): sem medida — "fecha a medida na medição". Não lançado.',
     'LED: o escopo fala em "iluminação em LED embutida" e no ponto de alimentação da cozinha, mas nenhuma das 11 '
     'pranchas indica LED. Não lançado — definir onde vai e quantos metros.',

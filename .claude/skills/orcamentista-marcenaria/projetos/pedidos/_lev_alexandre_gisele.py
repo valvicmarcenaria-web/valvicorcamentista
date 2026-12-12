@@ -53,7 +53,7 @@ def gaveta(it, n, l, a, vao, prof, frente, nome, alt_caixa=None):
 
 def porta(it, nome, a, l, frente, dob_nome='Dobradiça Hettich'):
     P(it, nome, a, l, 1, frente, fita3(a, l))
-    F(it, f'{dob_nome} · {nome.lower()}', ndob(a), 'Dobradiça Hettich')
+    F(it, f'{dob_nome} · {nome.lower()}', ndob(a), dob_nome)
     perfil_cava(it, l, nome.lower())
 
 

@@ -16,6 +16,7 @@ import base
 CLIENTES = [('Raquel Franco', '_lev_raquel'), ('Sandra Duarte', '_lev_sandra'),
             ('Attos Henrique · Costa Laguna', '_lev_attos'), ('Alexandre e Gisele', '_lev_alexandre_gisele')]
 PENDENTE = {}
+CHAPAS_FIX = {}     # (cliente, material) → nº de chapas fixado pelo Jonathan
 
 
 def _duvidas(mod):
@@ -40,7 +41,17 @@ for cli, mod in CLIENTES:
     for it in base.ITENS[n0:]:
         it['cliente'] = cli
     PENDENTE[cli] = getattr(m, 'PENDENTE', None) or _duvidas(mod)
+    for k, n in getattr(m, 'CHAPAS', {}).items():
+        CHAPAS_FIX[(cli, k)] = n
 ITENS = base.ITENS
+
+# ⭐ [Jonathan 12/12/2026] tecido: arredonda para o metro cheio e mais 1 m de sobra por segurança (por cliente)
+for _cli in {i['cliente'] for i in ITENS}:
+    _its = [i for i in ITENS if i['cliente'] == _cli and any(k == 'Tecido do estofado' for *_x, k in i['ferr'])]
+    if _its:
+        _tot = sum(q for i in _its for _n, q, k in i['ferr'] if k == 'Tecido do estofado')
+        base.F(_its[-1], 'Tecido · arredondamento para o metro cheio + 1 m de sobra (m)',
+               round(math.ceil(round(_tot, 4)) + 1 - _tot, 2), 'Tecido do estofado')
 CLI = [c for c, _ in CLIENTES if any(i['cliente'] == c for i in ITENS)]
 
 AREA, APROV = 2.75 * 1.85, 0.80
@@ -85,7 +96,7 @@ def chapas(cli):
         for _n, c, l, q, k, fm in it['pecas']:
             m2[k] += c * l * q / 1e4
             fita[k] += fm * q * (1 + PERDA_FITA)
-    return {k: (v, math.ceil(round(v / UTIL, 4)), fita[k]) for k, v in m2.items()}
+    return {k: (v, CHAPAS_FIX.get((cli, k), math.ceil(round(v / UTIL, 4))), fita[k]) for k, v in m2.items()}
 
 
 def num(v, d=1):

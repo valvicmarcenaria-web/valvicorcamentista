@@ -110,7 +110,8 @@ mats = sorted({k for it in L.ITENS for *_x, k, _fm in it['pecas']},
 P_ = f"Peças!$A$2:$A${PEC_FIM}"; PM = f"Peças!$H$2:$H${PEC_FIM}"
 secao('Chapas MDF 275 × 185 (número cheio por cliente)')
 for k in mats:
-    linha(k, 'chapa', lambda c, k=k: f'=ROUNDUP(SUMIFS(Peças!$I$2:$I${PEC_FIM},{P_},{c}${H - 1},{PM},"{k}")/$C$5,0)', INT)
+    linha(k, 'chapa', lambda c, k=k: (L.CHAPAS_FIX[(CLI[ord(c) - 67], k)] if (CLI[ord(c) - 67], k) in L.CHAPAS_FIX else
+                                      f'=ROUNDUP(SUMIFS(Peças!$I$2:$I${PEC_FIM},{P_},{c}${H - 1},{PM},"{k}")/$C$5,0)'), INT)
 secao('Fita de borda (com perda)')
 for k in mats:
     if not any(fm for it in L.ITENS for *_x, kk, fm in it['pecas'] if kk == k): continue
@@ -121,6 +122,10 @@ A_ = f"'Por ambiente'!$A$2:$A${AMB_FIM}"; AD = f"'Por ambiente'!$D$2:$D${AMB_FIM
 for k, u in ins:
     linha(k, u, lambda c, k=k: f"=SUMIFS('Por ambiente'!$F$2:$F${AMB_FIM},{A_},{c}${H - 1},{AD},\"{k}\")",
           INT if u in ('un', 'par', 'conjunto', 'prateleira', 'jogo') else NUM)
+r += 1
+for (cli, k), n in L.CHAPAS_FIX.items():
+    c = res.cell(r, 1, f'{CURTO[cli]}: {k} fixado em {n} chapas pelo Jonathan (12/12), não pela área.')
+    c.font = f(size=9, italic=True, color='666666'); r += 1
 r += 1
 for cli in CLI:
     c = res.cell(r, 1, f'{CURTO[cli]}: {FONTE[cli]}'); c.font = f(size=9, italic=True, color='666666'); r += 1
