@@ -16,6 +16,22 @@ import base
 CLIENTES = [('Raquel Franco', '_lev_raquel'), ('Sandra Duarte', '_lev_sandra'),
             ('Attos Henrique · Costa Laguna', '_lev_attos'), ('Alexandre e Gisele', '_lev_alexandre_gisele')]
 PENDENTE = {}
+
+
+def _duvidas(mod):
+    """As dúvidas numeradas da leitura (_leitura-<cliente>.md, seção "## Dúvidas"), sem a marcação."""
+    import re
+    f = R / ('_leitura-' + mod[5:].replace('_', '-') + '.md')
+    if not f.exists(): return []
+    out, dentro = [], False
+    for ln in f.read_text().splitlines():
+        if ln.startswith('## '): dentro = ln.startswith('## Dúvidas'); continue
+        if not dentro: continue
+        if re.match(r'^\d+\.', ln): out.append(re.sub(r'^\d+\.\s*', '', ln))
+        elif ln.strip() and out and ln.startswith((' ', '\t')): out[-1] += ' ' + ln.strip()
+    return [x.replace('**', '') for x in out]
+
+
 for cli, mod in CLIENTES:
     if not (R / f'{mod}.py').exists():
         continue
@@ -23,7 +39,7 @@ for cli, mod in CLIENTES:
     m = __import__(mod)
     for it in base.ITENS[n0:]:
         it['cliente'] = cli
-    PENDENTE[cli] = getattr(m, 'PENDENTE', [])
+    PENDENTE[cli] = getattr(m, 'PENDENTE', None) or _duvidas(mod)
 ITENS = base.ITENS
 CLI = [c for c, _ in CLIENTES if any(i['cliente'] == c for i in ITENS)]
 
