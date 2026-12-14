@@ -164,6 +164,42 @@ nessa cor, juntar a compra tira esse peso daqui.**
 
 ---
 
+## 📄 A PROPOSTA — UMA folha [14/12/2026]
+
+> *"pode gerar a proposta de uma pagina · pagamento de 50% + 50% · entrega em
+> 90 dias"*
+
+`projetos/casa-rm/build-proposta.py` → `proposta-casa-rm.pdf`
+**1 folha A4 paisagem · R$ 8.270**
+
+| | |
+|---|---|
+| prazo | **90 dias corridos**, da aprovação do detalhamento |
+| pagamento | **50%** na assinatura · **50%** na entrega, instalado e vistoriado |
+| garantia | 5 anos de marcenaria · 2 anos de instalação e regulagem |
+
+⭐ **Uma folha não é o caderno da casa, e não finge que é.** O caderno da
+Karylen tem quinze folhas porque o projeto pede quinze; dois móveis cabem numa.
+O que se manteve é a **paleta**, a **tipografia** e os blocos que sobrevivem ao
+corte:
+
+| fica | vira |
+|---|---|
+| faixa escura de identificação | o cabeçalho, com prazo, data e total |
+| par de ambientes (`.duo`) | duas colunas com desenho, descrição e preço |
+| tabela de investimento | o total e as duas parcelas |
+| condições + assinatura (`.cond` + `.sign`) | a faixa de fechamento em três colunas |
+
+Mesmo caminho da proposta da **Sophia**, que saiu em duas folhas.
+
+⛔ **As imagens são desenho técnico**, não render — as duas pranchas da Casa RM
+não têm 3D. As caixas vão com `contain` sobre creme, como na Jaqueline.
+
+⭐ **O 50/50 ficou defensável dos dois lados** porque a segunda metade vence
+**com o móvel instalado e vistoriado**, não na entrega do material.
+
+---
+
 ## ⬜ ESTADO
 
 | | |
@@ -171,4 +207,4 @@ nessa cor, juntar a compra tira esse peso daqui.**
 | ✅ | as duas pranchas lidas peça a peça |
 | ✅ | quantitativo e preço em `projetos/casa-rm/itens.py` |
 | ⬜ | as premissas acima, com o Jonathan |
-| ⬜ | proposta, se for o caso |
+| ✅ | **proposta de uma folha** — 90 dias, 50% + 50% |
