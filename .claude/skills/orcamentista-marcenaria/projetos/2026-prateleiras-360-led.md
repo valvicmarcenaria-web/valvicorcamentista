@@ -103,6 +103,40 @@ No desenho eles são **escuros e finos**, o que sugere metal. Orçado em MDF:
 
 ---
 
+## ⛔⛔ O PREÇO DE VENDA — DECISÃO DO JONATHAN: R$ 7.900
+
+> *"considere a venda em 7.900 / gere a proposta com uma pagina / 60 dias de
+> entrega - 50% + 50% na entrega / validade 7 dias."* — 15/12/2026
+
+**O preço declarado não se mexe (regra 21/10). O que muda é a MC lida.**
+
+| cenário de LED | custo direto | preço | **MC** | margem |
+|---|--:|--:|--:|--:|
+| com perfil de alumínio (orçado) | 5.137 | 7.900 | **19,9 %** ⛔ | 1.568 |
+| só a cava, sem perfil | 4.469 | 7.900 | **28,3 %** ⛔ | 2.236 |
+
+**Ambas abaixo do piso de 35 % da casa.** O preço que daria MC 35 % seria
+**R$ 10.299**; a MC 40 %, **R$ 11.447**. R$ 7.900 é **−31 %** do calculado.
+
+A proposta foi montada **com perfil de alumínio** — é o que a folha promete
+e é o que mantém a luz difusa. Trocar para "só a cava" recupera 8,4 pontos
+de MC sem mexer no preço: é a alavanca mais barata que existe neste projeto.
+
+### A proposta — `prateleiras-360/build-proposta.py`
+
+Uma folha A4 paisagem no padrão da casa.
+
+| | |
+|---|---|
+| investimento | **R$ 7.900,00** |
+| pagamento | 50 % na assinatura · 50 % na entrega, instalado |
+| prazo | 60 dias corridos, contados da medição |
+| validade | 7 dias corridos |
+| garantia | 5 anos na marcenaria · 2 anos na instalação |
+| fora do preço | ponto de energia e interruptor · alvenaria e reforço de parede · frete |
+
+---
+
 ## ⛔ O QUE PRECISA SER DEFINIDO
 
 1. **De quem é o projeto?** Não há cliente, ambiente nem obra no desenho.
@@ -115,7 +149,8 @@ No desenho eles são **escuros e finos**, o que sugere metal. Orçado em MDF:
    preço. É a pergunta mais importante da lista.
 6. **A emenda atrás do montante do meio** — travar essa posição.
 7. **O LED**: com perfil ou só na cava?
-8. RT, prazo, pagamento, frete e montagem.
+8. **Frete e RT** — prazo (60 dias) e pagamento (50 % + 50 %) já estão
+   fechados na proposta; frete e RT seguem em aberto.
 
 ## ★ PREÇOS ARBITRADOS
 
