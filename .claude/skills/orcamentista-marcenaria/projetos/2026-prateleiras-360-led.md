@@ -1,0 +1,126 @@
+# TRÊS PRATELEIRAS DE 3,60 m COM LED
+
+**Recebido:** 15/12/2026 — desenho cotado + medidas por escrito
+**Cliente:** ⬜ **não informado**
+
+> *"Medidas de cada Prateleira: 3,60m comprimento · 30cm largura · 5cm
+> espessura. A prateleira terá fita de Led por baixo. Precisa de uma cava
+> embaixo pra encaixe da fita."*
+
+---
+
+## O CONJUNTO
+
+| | |
+|---|---|
+| **3 prateleiras** | 360 × 30 × 5 cada |
+| **3 montantes** verticais | a 51, 202 e 355 cm · larguras 3, 5 e 5 |
+| conjunto | 360 de largura × 79 de altura |
+| LED | fita por baixo de cada prateleira, em cava |
+
+### ⚠ AS COTAS DO DESENHO NÃO FECHAM
+
+| | soma das cotas | cota geral |
+|---|--:|--:|
+| horizontais | 51+3+148+5+148+5+5 = **365** | **360** |
+| verticais | 5+35+5+35+5 = **85** | **79** |
+
+Para fechar em 79, os vãos são de **32**, não de 35. **Adotadas as cotas
+gerais** (360 e 79), que são as que o cliente vê — a confirmar.
+
+---
+
+## ⭐⭐ O ACHADO: A EMENDA CAI ATRÁS DO MONTANTE DO MEIO
+
+A prateleira tem **3,60 m** e a chapa da casa tem **2,75 m**: a emenda é
+**obrigatória**. Das três posições de montante, só uma funciona:
+
+| emendar no montante de | peças | cabe na chapa? |
+|---|---|---|
+| 51 cm | 52,5 + 307,5 | ⛔ não |
+| **202 cm** | **204,5 + 155,5** | ✅ **sim** |
+| 355 cm | 357,5 + 2,5 | ⛔ não |
+
+⭐ **E a emenda fica escondida atrás do montante.** Isso não é detalhe de
+produção: o LED é **rasante por baixo**, e luz rasante denuncia emenda no meio
+do vão. Atrás do montante, ela some.
+
+⚠ **Se o montante do meio sair do lugar, o problema volta.** Vale travar essa
+posição com quem desenhou.
+
+---
+
+## 💰 O CUSTO — `projetos/prateleiras-360/itens.py`
+
+**MC 40% · sem RT · base 84,88% · custo direto R$ 5.137**
+
+# **R$ 11.450**
+
+*(R$ 3.817 por prateleira)*
+
+| | R$ |
+|---|--:|
+| chapa — 3 de Fosco 18 + 1 de Branco TX 15 | 2.060 |
+| **LED — 10,8 m a R$ 150/m** | **1.620** |
+| fita — 83,2 m | 458 |
+| ★ emendas — 6 a R$ 85 | 510 |
+| corte — 69 peças | 178 |
+| consumíveis e embalagem | 312 |
+
+⭐ **O LED é quase um terço do custo direto.** São 10,8 metros — a soma das
+três prateleiras. Num conjunto deste tamanho a luz não é acessório.
+
+### ⚠ O LED: com perfil ou só na cava?
+
+O pedido fala em **cava para encaixe da fita**. A Base de Custos cota o LED a
+R$ 150/m **com perfil de alumínio**, que é outra coisa.
+
+| | preço |
+|---|--:|
+| **com perfil de alumínio** (adotado) | **R$ 11.450** |
+| ★ só a cava, fita e fonte | R$ 9.960 (−13%) |
+
+⚠ **Sem perfil a fita fica exposta no rasgo:** pega poeira e o ponto de luz
+aparece quando se olha de baixo. Com 10,8 m de LED rasante, essa diferença se
+vê. **Recomendo o perfil** — e a diferença é de R$ 1.490.
+
+### Se os montantes forem metálicos
+
+No desenho eles são **escuros e finos**, o que sugere metal. Orçado em MDF:
+
+| | |
+|---|--:|
+| 3 montantes em MDF | R$ 240 de custo |
+| ★ em metalon 30×50 pintado | R$ 450 de custo |
+| **preço com montante metálico** | **R$ 11.960** (+4%) |
+
+### Sensibilidade
+
+| | MC 35% | MC 38% | MC 40% |
+|---|--:|--:|--:|
+| **sem RT (adotado)** | 10.300 | 10.960 | **11.450** |
+| com RT de 10% | 12.500 | 13.490 | 14.230 |
+
+---
+
+## ⛔ O QUE PRECISA SER DEFINIDO
+
+1. **De quem é o projeto?** Não há cliente, ambiente nem obra no desenho.
+2. **Os montantes são de MDF ou de metal?**
+3. **O acabamento do MDF** — orçado no Melamínico Fosco amadeirado, que é o
+   que a textura do desenho sugere.
+4. **As cotas não fecham** (365×360 e 85×79).
+5. **Como o conjunto se fixa?** Parede, piso-teto ou embutido? **Uma
+   prateleira de 3,60 m carregada pede âncora dimensionada**, e isso muda o
+   preço. É a pergunta mais importante da lista.
+6. **A emenda atrás do montante do meio** — travar essa posição.
+7. **O LED**: com perfil ou só na cava?
+8. RT, prazo, pagamento, frete e montagem.
+
+## ★ PREÇOS ARBITRADOS
+
+| ★ | R$ |
+|---|--:|
+| emenda de topo com encaixe e prensa, por emenda | 85 |
+| metalon 30×50 pintado com sapata, por metro | 190 |
+| LED sem perfil — fita, fonte e a cava, por metro | 90 |
