@@ -7,12 +7,18 @@
 ⛔⛔ O PREÇO É DECISÃO DO JONATHAN E ESTÁ ABAIXO DO PISO DA CASA.
    O levantamento fecha em R$ 11.450 com MC de 40%. A R$ 7.900:
 
-     LED com perfil (o que está orçado) .... MC 19,9%   margem R$ 1.568
-     LED só na cava ........................ MC 28,3%   margem R$ 2.236
+     LED com perfil ✅ ADOTADO ............. MC 19,9%   margem R$ 1.568
+     LED só na cava (oferecido, recusado) .. MC 28,3%   margem R$ 2.236
 
    O piso da casa é 35%, que pediria R$ 10.299. Está registrado aqui porque
    preço fechado não se mexe — o que muda é a MC lida, e ela precisa estar
    escrita em algum lugar.
+
+⭐ [Jonathan 15/12/2026] "Manter o perfil." Ofereci a troca para a cava seca,
+   que recuperaria 8,4 pontos de MC sem tocar no preço; ele optou pelo perfil
+   de alumínio, que é o que entrega luz difusa sem ponto aparente num vão de
+   3,60 m. A folha promete perfil e o preço o cobre. LEITURA FINAL:
+   R$ 7.900 · custo direto R$ 5.137 · MC 19,9% · margem R$ 1.568.
 
 Mesma estrutura de uma folha da proposta da Casa RM: paleta e tipografia da
 casa, faixa escura de identificação, o item, o investimento e as condições.

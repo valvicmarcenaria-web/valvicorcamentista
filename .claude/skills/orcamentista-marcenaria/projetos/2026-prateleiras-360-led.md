@@ -112,15 +112,28 @@ No desenho eles são **escuros e finos**, o que sugere metal. Orçado em MDF:
 
 | cenário de LED | custo direto | preço | **MC** | margem |
 |---|--:|--:|--:|--:|
-| com perfil de alumínio (orçado) | 5.137 | 7.900 | **19,9 %** ⛔ | 1.568 |
-| só a cava, sem perfil | 4.469 | 7.900 | **28,3 %** ⛔ | 2.236 |
+| ✅ **com perfil de alumínio — ADOTADO** | 5.137 | 7.900 | **19,9 %** ⛔ | 1.568 |
+| ~~só a cava, sem perfil~~ (recusado) | 4.469 | 7.900 | 28,3 % ⛔ | 2.236 |
 
 **Ambas abaixo do piso de 35 % da casa.** O preço que daria MC 35 % seria
 **R$ 10.299**; a MC 40 %, **R$ 11.447**. R$ 7.900 é **−31 %** do calculado.
 
-A proposta foi montada **com perfil de alumínio** — é o que a folha promete
-e é o que mantém a luz difusa. Trocar para "só a cava" recupera 8,4 pontos
-de MC sem mexer no preço: é a alavanca mais barata que existe neste projeto.
+### ✅ O LED FICA COM PERFIL DE ALUMÍNIO — decidido em 15/12/2026
+
+Ofereci a troca para "só a cava", que recuperaria **8,4 pontos de MC** sem
+tocar no preço — era a alavanca mais barata do projeto. **O Jonathan optou
+por manter o perfil.** A leitura final é, portanto:
+
+> **R$ 7.900 · custo direto R$ 5.137 · MC 19,9 % · margem R$ 1.568.**
+
+A razão é de produto, não de planilha: o perfil entrega **luz difusa, sem
+ponto aparente quando se olha de baixo**, e a cava não acumula poeira. Numa
+prateleira de 3,60 m com LED rasante, o ponto aparente seria visível no vão
+inteiro. **A folha da proposta promete perfil de alumínio e o preço o
+cobre** — não há nada a corrigir no que foi entregue ao cliente.
+
+⚠ **Esta MC não serve de referência para os próximos orçamentos.** É um
+preço decidido para este caso; o piso da casa continua sendo 35 %.
 
 ### A proposta — `prateleiras-360/build-proposta.py`
 
@@ -148,7 +161,8 @@ Uma folha A4 paisagem no padrão da casa.
    prateleira de 3,60 m carregada pede âncora dimensionada**, e isso muda o
    preço. É a pergunta mais importante da lista.
 6. **A emenda atrás do montante do meio** — travar essa posição.
-7. **O LED**: com perfil ou só na cava?
+7. ~~**O LED**: com perfil ou só na cava?~~ ✅ **Fechado: com perfil de
+   alumínio** (15/12/2026).
 8. **Frete e RT** — prazo (60 dias) e pagamento (50 % + 50 %) já estão
    fechados na proposta; frete e RT seguem em aberto.
 
