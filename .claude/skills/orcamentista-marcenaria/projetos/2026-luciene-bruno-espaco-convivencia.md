@@ -204,14 +204,134 @@ são sistema pronto.
 
 ---
 
+## ⭐⭐ REVISÃO 02 — AS PREMISSAS DO JONATHAN [16/12/2026]
+
+> *"escritorio, cozinha e gourmet suba 10% na mc"*
+> *"considere RT de 10% + 5% de vendedor"*
+> *"monte a proposta na padrão completo da empresa, apenas hafele."*
+> *"pagamento: 40% entrada + 3 parcelas de 20% (60/90/120) · prazo: 120 dias ·
+> validade da proposta 7 dias."*
+
+### Duas mudanças, e a segunda vem por cima da primeira
+
+**1 · A base caiu.** RT de 10% **mais comissão de vendedor de 5%** levam a base
+de encargos de **76,09% para 71,69%**. Sozinha, essa mudança já encareceria o
+projeto — é menos sobra para a margem dentro do mesmo preço.
+
+**2 · A MC subiu 10 pontos em três ambientes.** Escritório, cozinha e espaço
+gourmet passam de **40% para 50%**; depósito, lavabo e sala seguem nos 40%.
+
+| | R$ |
+|---|--:|
+| revisão 01 — RT 10%, sem vendedor, MC 40% em tudo | 47.960 |
+| mesma base nova (71,69%), MC 40% em tudo | 54.630 |
+| **adotado — MC 50% no escritório, cozinha e gourmet** | **72.490** |
+
+O acréscimo de MC sozinho vale **+32,7%** sobre a base nova.
+
+### ⚠ COMO EU LI "SUBA 10% NA MC"
+
+Li como **mais 10 PONTOS** (40 → 50), que é como a casa fala de MC em todo
+lugar: "MC 35%", "MC piso 35%", "8,4 pontos de MC". **Se era +10% relativo**
+(40 → 44), o total seria **R$ 60.220** em vez de R$ 72.490 — uma diferença de
+R$ 12.270. Basta uma palavra para refazer.
+
+### A grade final · ferragem Häfele/Hardt · base 71,69%
+
+| móvel | custo | MC | **preço** |
+|---|--:|--:|--:|
+| M02 · Mesa em L e gaveteiro do escritório | 3.282 | 50% | **15.130** |
+| M01 · Prateleiras do depósito | 3.400 | 40% | **10.730** |
+| M03 · Aéreos do escritório | 2.271 | 50% | **10.470** |
+| M06 · Balcão da cozinha | 2.049 | 50% | **9.450** |
+| M05 · Prateleiras sobre a bancada | 1.276 | 50% | **5.880** |
+| M11 · Balcão da ilha | 957 | 50% | **4.410** |
+| M04 · Prateleiras da ilha | 885 | 50% | **4.080** |
+| M07 · Balcão ripado do gourmet | 808 | 50% | **3.720** |
+| P2 · Porta de correr do lavabo | 1.135 | 40% | **3.580** |
+| M08 · Balcão da churrasqueira | 760 | 50% | **3.500** |
+| M10 · Prateleira do lavabo | 308 | 40% | **970** |
+| M09 · Prateleira da sala | 181 | 40% | **570** |
+| **TOTAL** | **17.310** | **47,8%** | **72.490** |
+
+| ambiente | MC | R$ | % |
+|---|--:|--:|--:|
+| Escritório | 50% | 25.600 | 35,3% |
+| Cozinha | 50% | 23.820 | 32,9% |
+| Depósito | 40% | 10.730 | 14,8% |
+| Espaço gourmet | 50% | 7.220 | 10,0% |
+| Lavabo | 40% | 4.550 | 6,3% |
+| Sala | 40% | 570 | 0,8% |
+
+**Sensibilidade:** em ferragem **Blum** o mesmo escopo iria a **R$ 90.580**
+(+25%). O Jonathan pediu **apenas Häfele**, e a proposta leva uma linha só.
+
+**Opcional das cremalheiras**, recalculado na base nova: **R$ 6.940**.
+
+---
+
+## 📄 A PROPOSTA — `luciene-bruno/build-proposta.py`
+
+**14 folhas A4 paisagem, no padrão completo da casa** — os mesmos blocos e a
+mesma ordem do caderno da Karylen, pelo caminho validado na Jaqueline e no
+[656] Ceará.
+
+| folha | bloco |
+|---|---|
+| 01 | capa `.cover` — a ilha da cozinha |
+| 02 | abertura com foto sangrada `.hero` — a sala de jantar |
+| 03 | a Valvic, quatro cartões `.cards` |
+| 04 | doze etapas `.steps` |
+| 05 | índice dos ambientes `.idx` |
+| 06–08 | **dois ambientes por folha** `.duo`, com render, nota e material |
+| 09 | a ferragem `.cols3` + `.strip dois` |
+| 10 | folha de produto Häfele `.prod` + `.faixa` |
+| 11 | investimento `.tbl.big` + `.strip` |
+| 12 | decisão e garantia `.cmp.una` |
+| 13 | condições `.cond` + `.sign` |
+| 14 | contracapa |
+
+**As imagens saíram do próprio caderno:** 15 renders das páginas 10 a 24, mais
+a elevação do depósito (folha 03/05) — o **único ambiente sem render**, que
+entra com a classe `.dw` sobre o creme da paleta, como o closet do Ceará.
+
+| | |
+|---|---|
+| investimento | **R$ 72.490,00** |
+| pagamento | 40% na assinatura (R$ 28.996) + 3 × 20% (R$ 14.498) em 60/90/120 dias |
+| prazo | 120 dias corridos, contados da aprovação do detalhamento |
+| validade | 7 dias corridos |
+| garantia | 5 anos na marcenaria · 2 anos na instalação |
+| ferragem | Häfele (dobradiça) · Hardt oculta com amortecimento (gaveta) · pistão amortecido (báscula) |
+
+### ⭐ Travas que o build carrega
+
+- **O conferidor de escopo** compara o quadro M01–M11 do orçamento com o da
+  proposta **pelo CÓDIGO**, não pelo nome por extenso — a prancha nomeia por
+  código, e a proposta escreve o nome para ser lido dentro da folha.
+- **O preço é recalculado no build**, explicitamente, para a proposta não
+  depender de qual foi a última constante mexida no `itens.py`. Mesma trava do
+  Ceará.
+- ⛔ **39 é o número de DOBRADIÇAS, não de portas.** São **19 portas** (porta
+  alta leva três dobradiças). O build conta as portas pelas peças de 18 mm, não
+  pela ferragem.
+
+### ⚠ O que a folha da ferragem NÃO diz
+
+A Häfele é alemã, familiar, fundada em **1923 em Nagold**, e tem estrutura
+própria no Brasil. **Não escrevi número de ciclos de ensaio nem anos de
+garantia de ferragem** — são dados que eu não tenho confirmados para a linha
+Häfele, e a folha do Ceará só pôde cravar "200.000 ciclos / 30 anos" porque a
+Blum publica esses números. Aqui a garantia da ferragem está escrita como *"a
+do fabricante, com a interlocução conosco"*.
+
+---
 ## ⛔ O QUE PRECISA SER DEFINIDO
 
-1. **TEM RT?** Há escritório de arquitetura com carimbo e CAU nas cinco
-   pranchas, e o caderno é executivo completo. **Adotei RT de 10%** — é o
-   cenário mais provável, mas não está confirmado, e RT não entra depois
-   sem mexer no preço. Sem RT, o total cai para **R$ 38.570**.
-2. **Marca de ferragem.** A prancha não especifica nenhuma. Adotei
-   Häfele/Hardt; a tabela abre o Blum (+R$ 10.880).
+1. ~~**TEM RT?**~~ ✅ **Fechado em 16/12: RT de 10% + comissão de vendedor
+   de 5%.** Base de encargos 71,69%.
+2. ~~**Marca de ferragem.**~~ ✅ **Fechado: Häfele**, linha única no projeto
+   inteiro. Em Blum o mesmo escopo iria a R$ 90.580.
 3. **MDF Freijó Puro Duratex** entra ao preço do Melamínico Fosco
    (300/500/600). O `chapas.md` o classifica como especial/nobre.
    **Confirmar o custo real de compra** — são 9 das 17 chapas.
@@ -223,9 +343,14 @@ são sistema pronto.
 7. **A serralheria do M02, M04 e M05** — ver o achado 2 acima.
 8. **A porta P2 é MDF Ultra** (resistente à umidade), que não tem linha na
    Base. Entrou ao preço do Fosco 18 — custa acima disso na prática.
-9. **MC alvo:** adotei 40%, o topo da faixa ideal da casa.
-10. **Frete, montagem e medição no local** não estão no preço.
-11. **Prazo e condição de pagamento** ainda não foram informados.
+9. ~~**MC alvo.**~~ ✅ **Fechado: 50% no escritório, cozinha e gourmet · 40%
+   no depósito, lavabo e sala.** ⚠ **Li "suba 10%" como +10 PONTOS.** Se era
+   +10% relativo (40 → 44), o total seria R$ 60.220.
+10. **Frete e montagem** não estão no preço. A **medição no local** está.
+11. ~~**Prazo e pagamento.**~~ ✅ **Fechado: 120 dias · 40% + 3 × 20% em
+   60/90/120 · validade de 7 dias.**
+12. **O OPCIONAL das cremalheiras (R$ 6.940)** está na proposta como linha
+   separada, abaixo do total. Decidir se entra.
 
 ## ★ PREÇOS ARBITRADOS
 

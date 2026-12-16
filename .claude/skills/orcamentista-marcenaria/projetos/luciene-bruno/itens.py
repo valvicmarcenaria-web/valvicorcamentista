@@ -395,13 +395,16 @@ def custos(fer_tab):
                 at=sum(area_ce.values()), CD=sum(cdi.values()))
 
 
-# ⚠ PREMISSAS AINDA NÃO FIXADAS PELO JONATHAN — adotadas as da casa:
-#     MC alvo 40% (faixa ideal 35 a 40%)
-#   ⭐⭐ HÁ ESCRITÓRIO DE ARQUITETURA NO PROJETO, com nome, CAU e carimbo em
-#     todas as cinco pranchas. O caderno é de projeto EXECUTIVO completo.
-#     RT de 10% É O CENÁRIO MAIS PROVÁVEL — mas não está confirmado, e RT
-#     não entra depois sem mexer no preço. O relatório abre os dois.
-RT_ON, VEND_ON = 0.10, False
+# ⭐⭐ PREMISSAS FIXADAS PELO JONATHAN [16/12/2026]
+#   > "escritorio, cozinha e gourmet suba 10% na mc"
+#   > "considere RT de 10% + 5% de vendedor"
+#   > "monte a proposta na padrão completo da empresa, apenas hafele"
+#
+#   RT de 10% e comissão de vendedor de 5% → base de encargos 71,69%.
+#   A MC sobe 10 PONTOS (40 → 50%) nos três ambientes que ele nomeou; os
+#   outros três seguem nos 40% da casa.
+RT_ON, VEND_ON = 0.10, 0.05
+MC_AMB = {'02 Escritório': 0.50, '05 Cozinha': 0.50, '06 Espaço gourmet': 0.50}
 BASE    = M.base(parcelas=0, rt=RT_ON, vendedor=VEND_ON)
 MC_ALVO = 0.40
 CEN = 'haf'
@@ -417,7 +420,8 @@ FER_TAB  = FER_BLU if CEN == 'blum' else FER_HAF
 NOME_CEN = 'BLUM' if CEN == 'blum' else 'HÄFELE / HARDT'
 C = custos(FER_TAB)
 preco = lambda custo, mc=None: round(custo/(BASE - (mc or MC_ALVO))/10)*10
-PV    = {k: preco(C['cdi'][k]) for k in MOVEIS}
+mc_de = lambda k: MC_AMB.get(AMB[k], MC_ALVO)
+PV    = {k: preco(C['cdi'][k], mc_de(k)) for k in MOVEIS}
 TOTAL = sum(PV.values())
 
 # ── OPCIONAL fora do quadro M01–M11 ─────────────────────────────────────────
@@ -433,7 +437,7 @@ def opcional_cremalheira():
     cor_ = m2/(CH_M2*APROV)*CORTE_CH + 12*CORTE_PC
     mat = (ch_ + fit_ + cor_)*(1 + CONS)
     cd  = (mat + 2*CREMALHEIRA)*(1 + M.EMBALAGEM)
-    return cd, preco(cd)
+    return cd, preco(cd, MC_ALVO)        # a sala ficou nos 40%
 
 
 if __name__ == '__main__':
@@ -443,7 +447,10 @@ if __name__ == '__main__':
     print('Caderno Técnico Rennan Reis · projeto executivo V.00 · 04/11/2026 ·'
           ' 5 pranchas A0')
     print(f'cenário de ferragem: {NOME_CEN} · base de encargos {BASE*100:.2f}% '
-          f'· RT {"10%" if RT_ON else "não"} · MC alvo {MC_ALVO:.0%}')
+          f'· RT {RT_ON:.0%} · vendedor {VEND_ON:.0%}')
+    print(f'MC: {MC_ALVO:.0%} na casa · '
+          + ' · '.join(f'{a.split(chr(32),1)[1]} {m:.0%}'
+                       for a, m in MC_AMB.items()))
     print('═'*W)
 
     print('\n■ CHAPA POR COR E ESPESSURA\n')
@@ -469,37 +476,41 @@ if __name__ == '__main__':
 
     print(f'\n■ MÓVEL A MÓVEL\n')
     print(f'  {"móvel":<42}{"chapa":>8}{"fita":>8}{"ferr.":>8}{"terc.":>9}'
-          f'{"CUSTO":>9}{"PREÇO":>10}')
-    print('  ' + '-'*(42+8+8+8+9+9+10))
+          f'{"CUSTO":>9}{"MC":>5}{"PREÇO":>10}')
+    print('  ' + '-'*(42+8+8+8+9+9+5+10))
     for k in MOVEIS:
         print(f'  {k[:41]:<42}{br(C["ch"][k]):>8}{br(C["fita"][k]):>8}'
               f'{br(C["fer"][k]):>8}{br(TER[k]):>9}{br(C["cdi"][k]):>9}'
-              f'{br(PV[k]):>10}')
-    print('  ' + '-'*(42+8+8+8+9+9+10))
+              f'{mc_de(k):>5.0%}{br(PV[k]):>10}')
+    print('  ' + '-'*(42+8+8+8+9+9+5+10))
     print(f'  {"TOTAL":<42}{br(sum(C["ch"].values())):>8}'
           f'{br(sum(C["fita"].values())):>8}{br(sum(C["fer"].values())):>8}'
-          f'{br(sum(TER.values())):>9}{br(C["CD"]):>9}{br(TOTAL):>10}')
+          f'{br(sum(TER.values())):>9}{br(C["CD"]):>9}'
+          f'{M.mc(TOTAL, C["CD"], 0, RT_ON, VEND_ON):>5.0%}{br(TOTAL):>10}')
 
     print(f'\n■ POR AMBIENTE\n')
     for amb in AMBS:
         ks = [k for k in MOVEIS if AMB[k] == amb]
         v  = sum(PV[k] for k in ks)
-        print(f'  {amb:<24}{len(ks)} móvel(is){"":>6}{br(v):>10}'
-              f'   {v/TOTAL:>5.1%}')
+        print(f'  {amb:<24}{len(ks)} móvel(is)   MC {MC_AMB.get(amb, MC_ALVO):.0%}'
+              f'{br(v):>10}   {v/TOTAL:>5.1%}')
     print(f'  {"TOTAL":<24}{len(MOVEIS)} móveis{"":>9}{br(TOTAL):>10}')
 
-    print(f'\n■ AS QUATRO COMBINAÇÕES — ferragem × RT\n')
-    print(f'  {"":<30}{"MC 35%":>12}{"MC 38%":>12}{"MC 40%":>12}')
-    print('  ' + '-'*(30+12+12+12))
-    for nome, tab in (('Häfele/Hardt', FER_HAF), ('Blum', FER_BLU)):
-        cc = custos(tab)
-        for rot, rt in (('com RT de 10%', 0.10), ('sem RT', False)):
-            b = M.base(parcelas=0, rt=rt, vendedor=False)
-            linha = [sum(round(cc['cdi'][k]/(b - m)/10)*10 for k in MOVEIS)
-                     for m in (0.35, 0.38, 0.40)]
-            marca = ' ←' if (tab is FER_HAF and rt == 0.10) else ''
-            print(f'  {nome + " · " + rot:<30}'
-                  + ''.join(f'{br(v):>12}' for v in linha) + marca)
+    print(f'\n■ O QUE O ACRÉSCIMO DE MC FEZ\n')
+    cc = custos(FER_HAF)
+    t40 = sum(round(cc['cdi'][k]/(BASE - 0.40)/10)*10 for k in MOVEIS)
+    print(f'  {"todos os ambientes a MC 40%":<44}{br(t40):>12}')
+    print(f'  {"escritório, cozinha e gourmet a MC 50%":<44}{br(TOTAL):>12}  ←')
+    print(f'  {"diferença":<44}{br(TOTAL-t40):>12}   {TOTAL/t40-1:>+5.1%}')
+    print(f'\n  ⚠ A base caiu de 76,09% (só RT) para {BASE*100:.2f}% com os 5% de')
+    print(f'    vendedor. Sozinho, isso já encareceria o projeto — o acréscimo')
+    print(f'    de MC vem POR CIMA disso.')
+
+    print(f'\n■ SENSIBILIDADE — e se a ferragem for Blum\n')
+    cb = custos(FER_BLU)
+    tb = sum(round(cb['cdi'][k]/(BASE - mc_de(k))/10)*10 for k in MOVEIS)
+    print(f'  {"Häfele/Hardt (adotado)":<44}{br(TOTAL):>12}  ←')
+    print(f'  {"Blum":<44}{br(tb):>12}   {tb/TOTAL-1:>+5.1%}')
 
     cd_op, pv_op = opcional_cremalheira()
     print(f'\n■ OPCIONAL — fora do quadro M01 a M11\n')
