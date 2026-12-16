@@ -40,7 +40,7 @@ HTML = f"""<!DOCTYPE html>
 body{{margin:0;font-family:'DM Sans','Liberation Sans',Arial,sans-serif;color:var(--ink);font-size:10pt;line-height:1.5;}}
 .page{{position:relative;width:210mm;height:297mm;padding:16mm 18mm 14mm;overflow:hidden;background:#fff;}}
 p{{margin:0;}}
-.hd{{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1.5px solid var(--ink);padding-bottom:6mm;margin-bottom:7mm;}}
+.hd{{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1.5px solid var(--ink);padding-bottom:5mm;margin-bottom:6mm;}}
 .brand{{font-size:15pt;font-weight:700;letter-spacing:.02em;}}
 .brand .dot{{color:var(--accent);}}
 .brand-sub{{font-size:7.6pt;letter-spacing:.3em;color:var(--mut);margin-top:2px;text-transform:uppercase;}}
@@ -51,26 +51,26 @@ p{{margin:0;}}
 .lead{{font-size:9.8pt;color:var(--soft);max-width:160mm;}}
 .spec{{display:inline-block;margin-top:3mm;font-size:8pt;letter-spacing:.12em;text-transform:uppercase;
   color:var(--ink);font-weight:700;border:1px solid var(--line);border-radius:4px;padding:1.2mm 3mm;}}
-.band{{display:flex;gap:2.5mm;height:74mm;margin:6mm 0 6mm;}}
+.band{{display:flex;gap:2.5mm;height:72mm;margin:5mm 0 5mm;}}
 .band .ph{{flex:1;min-width:0;border-radius:5px;overflow:hidden;}}
 .band img{{width:100%;height:100%;object-fit:cover;display:block;}}
-.scope{{display:flex;gap:7mm;margin-bottom:6mm;}}
+.scope{{display:flex;gap:7mm;margin-bottom:5mm;}}
 .scope .it{{flex:1;border-top:2px solid var(--ink);padding-top:3mm;}}
 .scope .it .k{{font-size:10.5pt;font-weight:700;}}
 .scope .it .d{{font-size:8.5pt;color:var(--soft);margin-top:1.5mm;line-height:1.5;}}
 .inv{{display:flex;gap:6mm;align-items:stretch;}}
-.inv-box{{flex:1.15;border:1.5px solid var(--ink);border-radius:8px;padding:5mm 7mm;}}
+.inv-box{{flex:1.15;border:1.5px solid var(--ink);border-radius:8px;padding:4.5mm 7mm;display:flex;flex-direction:column;justify-content:center;}}
 .inv-box .t{{font-size:7.6pt;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);font-weight:700;}}
-.inv-box .big{{font-size:28pt;font-weight:700;margin:2mm 0 1.5mm;}}
+.inv-box .big{{font-size:27pt;font-weight:700;margin:1.5mm 0 1mm;}}
 .inv-box .cap{{font-size:8.4pt;color:var(--soft);line-height:1.5;}}
-.terms{{flex:1;display:flex;flex-direction:column;gap:3mm;}}
-.term{{flex:1;border:1px solid var(--line);border-radius:6px;padding:2.6mm 4.4mm;}}
+.terms{{flex:1;display:flex;flex-direction:column;gap:2mm;}}
+.term{{flex:1;border:1px solid var(--line);border-radius:6px;padding:1.8mm 4mm;}}
 .term .k{{font-size:7.2pt;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:700;}}
-.term .v{{font-size:11.5pt;font-weight:700;margin-top:1px;}}
+.term .v{{font-size:10.5pt;font-weight:700;margin-top:1px;}}
 .term .s{{font-size:7.6pt;color:var(--soft);line-height:1.4;}}
-.note{{margin-top:5mm;padding-top:2.6mm;border-top:1px solid var(--line);font-size:8.2pt;color:var(--soft);line-height:1.55;}}
+.note{{margin-top:4mm;padding-top:2.6mm;border-top:1px solid var(--line);font-size:8.2pt;color:var(--soft);line-height:1.55;}}
 .note b{{color:var(--ink);}}
-.sig{{display:flex;gap:14mm;margin-top:9mm;}}
+.sig{{display:flex;gap:14mm;margin-top:11mm;}}
 .sig .ln{{flex:1;border-top:1px solid var(--ink);padding-top:1.6mm;font-size:7.8pt;color:var(--soft);}}
 .pfoot{{position:absolute;left:18mm;right:18mm;bottom:10mm;display:flex;justify-content:space-between;font-size:7.4pt;
   color:var(--mut);letter-spacing:.08em;padding-top:2.4mm;border-top:1px solid var(--line);}}
@@ -85,7 +85,7 @@ p{{margin:0;}}
  <div class="h1">Duas portas pivotantes,<br>do marco à instalação.</div>
  <p class="lead">Portas de passagem sob medida em MDF melamínico fosco, com marco no mesmo
   acabamento e puxador em cava usinado na própria folha: uma superfície limpa, sem ferragem
-  aparente, que gira sobre o eixo e some na parede quando fechada.</p>
+  aparente, que gira sobre o próprio eixo e fecha rente à parede.</p>
  <div class="spec">Duas folhas · 100 × 210 cm cada</div>
 
  <div class="band">{band}</div>
@@ -122,8 +122,6 @@ p{{margin:0;}}
  <div class="note"><b>Não incluso:</b> fechadura, arremates de obra civil, pintura e
   revestimento de parede. Medidas confirmadas na medição técnica.
   <b>Validade desta proposta:</b> {E(C['validade'])}.</div>
-
- <div class="sig"><div class="ln">Cliente</div><div class="ln">Valvic Marcenaria · Vargas Decor LTDA</div></div>
 
  <div class="pfoot"><span>valvic. marcenaria</span><span>Portas pivotantes · {E(C['data'])}</span></div>
 </div></body></html>"""
