@@ -421,7 +421,47 @@ NOME_CEN = 'BLUM' if CEN == 'blum' else 'HÄFELE / HARDT'
 C = custos(FER_TAB)
 preco = lambda custo, mc=None: round(custo/(BASE - (mc or MC_ALVO))/10)*10
 mc_de = lambda k: MC_AMB.get(AMB[k], MC_ALVO)
-PV    = {k: preco(C['cdi'][k], mc_de(k)) for k in MOVEIS}
+PV_MC = {k: preco(C['cdi'][k], mc_de(k)) for k in MOVEIS}
+
+# ⭐⭐ PREÇO DECLARADO POR AMBIENTE [Jonathan 16/12/2026]
+#   > "unifique a sala com espaço gourmet e aumente a sala para 2.500"
+#   > "reduza o deposito para 7.500 e destribua a diferenca entre
+#   >  escritorio e cozinha"
+#
+#   ⛔ PREÇO DECLARADO NÃO SE MEXE (regra 21/10). O que muda é a MC LIDA —
+#     e ela passa a ser saída, não entrada, nestes quatro ambientes.
+#
+#   A diferença do depósito (10.730 → 7.500 = R$ 3.230) foi distribuída
+#   entre escritório e cozinha PROPORCIONALMENTE ao peso de cada um:
+#     escritório 25.600 / 49.420 = 51,8%  →  +1.670  →  27.270
+#     cozinha    23.820 / 49.420 = 48,2%  →  +1.560  →  25.380
+#   O aumento da sala (570 → 2.500) NÃO é compensado: o total sobe R$ 1.930.
+PRECO_AMB = {
+    '04 Sala':       2500.0,
+    '01 Depósito':   7500.0,
+    '02 Escritório': 27270.0,
+    '05 Cozinha':    25380.0,
+}
+# ⭐ a sala sai na MESMA FOLHA e na MESMA LINHA do gourmet, na proposta.
+#   O levantamento mantém os dois ambientes separados — quem agrupa é a
+#   proposta, que é onde a decisão comercial mora.
+UNIFICA = {'04 Sala': '06 Espaço gourmet'}
+
+
+def _rateia(total, ks):
+    """distribui um preço declarado entre os móveis do ambiente, na
+    proporção do custo direto de cada um, arredondando à dezena."""
+    cd = {k: C['cdi'][k] for k in ks}
+    soma = sum(cd.values())
+    pv = {k: round(total*cd[k]/soma/10)*10 for k in ks}
+    maior = max(ks, key=lambda k: cd[k])
+    pv[maior] += total - sum(pv.values())      # o resto fica no maior
+    return pv
+
+
+PV = dict(PV_MC)
+for amb, alvo in PRECO_AMB.items():
+    PV.update(_rateia(alvo, [k for k in MOVEIS if AMB[k] == amb]))
 TOTAL = sum(PV.values())
 
 # ── OPCIONAL fora do quadro M01–M11 ─────────────────────────────────────────
@@ -495,6 +535,28 @@ if __name__ == '__main__':
         print(f'  {amb:<24}{len(ks)} móvel(is)   MC {MC_AMB.get(amb, MC_ALVO):.0%}'
               f'{br(v):>10}   {v/TOTAL:>5.1%}')
     print(f'  {"TOTAL":<24}{len(MOVEIS)} móveis{"":>9}{br(TOTAL):>10}')
+
+    print(f'\n■ ⛔ PREÇO DECLARADO PELO JONATHAN — a MC vira saída\n')
+    print(f'  {"ambiente":<26}{"pelo MC":>11}{"declarado":>12}{"custo":>9}'
+          f'{"MC lida":>10}')
+    print('  ' + '-'*(26+11+12+9+10))
+    for amb in AMBS:
+        ks = [k for k in MOVEIS if AMB[k] == amb]
+        pmc = sum(PV_MC[k] for k in ks); pde = sum(PV[k] for k in ks)
+        cdz = sum(C['cdi'][k] for k in ks)
+        mcl = BASE - cdz/pde
+        flag = ' ⛔' if mcl < M.MC_PISO else ''
+        print(f'  {amb:<26}{br(pmc):>11}{br(pde):>12}{br(cdz):>9}'
+              f'{mcl:>9.1%}{flag}')
+    print('  ' + '-'*(26+11+12+9+10))
+    print(f'  {"TOTAL":<26}{br(sum(PV_MC.values())):>11}{br(TOTAL):>12}'
+          f'{br(C["CD"]):>9}{M.mc(TOTAL, C["CD"], 0, RT_ON, VEND_ON):>9.1%}')
+    print(f'\n  ⚠ O DEPÓSITO A R$ 7.500 FICA COM MC DE '
+          f'{BASE - sum(C["cdi"][k] for k in MOVEIS if AMB[k]=="01 Depósito")/7500:.1%}, '
+          f'abaixo do piso de {M.MC_PISO:.0%}.')
+    print(f'    O preço é decisão do Jonathan; a MC lida é o que eu reporto.')
+    print(f'  ⚠ A sala sobe de 570 para 2.500 SEM compensação: o total vai de')
+    print(f'    {br(sum(PV_MC.values()))} para {br(TOTAL)} (+{br(TOTAL-sum(PV_MC.values()))}).')
 
     print(f'\n■ O QUE O ACRÉSCIMO DE MC FEZ\n')
     cc = custos(FER_HAF)

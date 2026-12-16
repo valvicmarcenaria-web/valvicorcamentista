@@ -326,6 +326,73 @@ Blum publica esses números. Aqui a garantia da ferragem está escrita como *"a
 do fabricante, com a interlocução conosco"*.
 
 ---
+## ⛔⛔ REVISÃO 03 — PREÇO DECLARADO POR AMBIENTE [16/12/2026]
+
+> *"unifique a sala com espaço gourmet e aumente a sala para 2.500"*
+> *"reduza o deposito para 7.500 e destribua a diferenca entre escritorio e
+> cozinha"*
+
+**Preço declarado não se mexe (regra 21/10). Nestes quatro ambientes a MC
+deixa de ser entrada e passa a ser LEITURA.**
+
+| ambiente | pelo MC | **declarado** | custo | **MC lida** |
+|---|--:|--:|--:|--:|
+| Escritório | 25.600 | **27.270** | 5.553 | 51,3% |
+| Cozinha | 23.820 | **25.380** | 5.167 | 51,3% |
+| Sala | 570 | **2.500** | 181 | 64,5% |
+| Depósito | 10.730 | **7.500** | 3.400 | **26,4%** ⛔ |
+| Espaço gourmet | 7.220 | 7.220 | 1.568 | 50,0% |
+| Lavabo | 4.550 | 4.550 | 1.443 | 40,0% |
+| **TOTAL** | **72.490** | **74.420** | **17.310** | **48,4%** |
+
+### Como distribuí a diferença do depósito
+
+O depósito cai R$ 3.230 (10.730 → 7.500). Rateei **proporcionalmente ao peso
+de cada um dos dois**, que é o critério que não privilegia nenhum:
+
+| | peso | acréscimo | novo |
+|---|--:|--:|--:|
+| Escritório | 25.600 / 49.420 = 51,8% | +1.670 | **27.270** |
+| Cozinha | 23.820 / 49.420 = 48,2% | +1.560 | **25.380** |
+
+### ⚠ DUAS COISAS PARA O JONATHAN SABER
+
+**1 · O total subiu R$ 1.930, de 72.490 para 74.420.** O movimento do
+depósito é neutro — sai de um lado e entra no outro. Mas o **aumento da sala
+(570 → 2.500) não foi compensado por ninguém**, então ele vai direto ao total.
+Se a intenção era manter os R$ 72.490, há R$ 1.930 a tirar de algum lugar.
+
+**2 · O depósito a R$ 7.500 fica com MC de 26,4%, abaixo do piso de 35%.**
+O custo direto dele é R$ 3.400 — é o terceiro maior custo do projeto, por
+causa dos 15,8 m de prateleira dupla e dos 40 suportes ocultos. **A alavanca
+continua sendo a construção**, não o preço: montante aparente no lugar do
+suporte oculto, ou 25 mm maciço no lugar do 15+15, e o custo cai o bastante
+para o preço declarado voltar à faixa.
+
+### Como ficou a proposta
+
+A sala **perdeu folha própria**: os três móveis (M07, M08 e M09) saem juntos
+numa folha `.solo` do padrão, chamada **"Sala e espaço gourmet"**, por
+**R$ 9.720**. Uma folha inteira para uma prateleira de R$ 2.500 não se
+sustentava ao lado de um escritório de R$ 27.270.
+
+As cinco folhas de ambiente ficaram assim:
+
+| folha | bloco | ambientes |
+|---|---|---|
+| 06 | `.duo` | Escritório · Cozinha |
+| 07 | `.solo` | **Sala e espaço gourmet** |
+| 08 | `.duo` | Depósito · Lavabo |
+
+**Pagamento recalculado:** entrada de 40% **R$ 29.768** + 3 × 20% de
+**R$ 14.884** em 60/90/120 dias.
+
+⭐ **O levantamento mantém os seis ambientes separados.** Quem agrupa é a
+proposta — é onde a decisão comercial mora. O `itens.py` guarda os preços
+declarados em `PRECO_AMB` e o mapa `UNIFICA`; o build confere que os dois
+chegam ao mesmo preço, móvel por móvel, e aborta se discordarem.
+
+---
 ## ⛔ O QUE PRECISA SER DEFINIDO
 
 1. ~~**TEM RT?**~~ ✅ **Fechado em 16/12: RT de 10% + comissão de vendedor

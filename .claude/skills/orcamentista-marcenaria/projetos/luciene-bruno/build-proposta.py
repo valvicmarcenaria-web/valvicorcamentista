@@ -59,11 +59,22 @@ RODAPE  = 'VALVIC · ESPAÇO DE CONVIVÊNCIA · LUCIENE E BRUNO'
 PRAZO   = '120 dias corridos'
 VALID   = '7 dias corridos'
 
-# ⭐ ordem da proposta: pelo peso do investimento, com o depósito ao lado do
-#   gourmet porque é a única folha com desenho técnico em vez de render.
+# ⭐ [Jonathan 16/12/2026] "unifique a sala com espaço gourmet". A sala
+#   deixa de ter folha própria: os três móveis saem juntos, num bloco .solo
+#   do padrão — uma folha inteira para uma prateleira não se sustentava ao
+#   lado de um escritório de R$ 27.270.
+#   A ordem é pelo peso do investimento. A folha do meio é a .solo; as
+#   outras quatro saem em dois .duo.
 ORDEM = ['02 Escritório', '05 Cozinha', '06 Espaço gourmet',
-         '01 Depósito', '03 Lavabo', '04 Sala']
+         '01 Depósito', '03 Lavabo']
+SOLO  = '06 Espaço gourmet'
 AMB   = txt.AMB
+# os móveis de cada folha: o ambiente unificado soma os do ambiente absorvido
+UNI = orc.UNIFICA                       # {'04 Sala': '06 Espaço gourmet'}
+def moveis_da_folha(a):
+    absorvidos = [x for x, destino in UNI.items() if destino == a]
+    return ([k for k in orc.MOVEIS if orc.AMB[k] == a]
+            + [k for x in absorvidos for k in orc.MOVEIS if orc.AMB[k] == x])
 
 CAPA, HERO, FIM = 'coz1', 'jan1', 'sup1'
 TIRA = [('esc2', 'ESCRITÓRIO'), ('gou1', 'ESPAÇO GOURMET'), ('sal1', 'SALA')]
@@ -75,22 +86,35 @@ TIRA = [('esc2', 'ESCRITÓRIO'), ('gou1', 'ESPAÇO GOURMET'), ('sal1', 'SALA')]
 #   escritório", que a folha já diz no título).
 cod = lambda s: s.split(' · ')[0].strip()
 for amb, d in AMB.items():
-    no_orc = [cod(k) for k in orc.MOVEIS if orc.AMB[k] == amb]
+    no_orc = [cod(k) for k in moveis_da_folha(amb)]
     no_txt = [cod(n) for n, _ in d['itens']]
     if no_orc != no_txt:
         raise SystemExit('⛔ %s\n   orçamento: %s\n   proposta : %s'
                          % (amb, no_orc, no_txt))
 if sorted(ORDEM) != sorted(AMB):
     raise SystemExit('⛔ ORDEM não cobre os ambientes: %s' % sorted(AMB))
+# nenhum móvel pode ficar de fora de alguma folha
+_cob = [k for a in ORDEM for k in moveis_da_folha(a)]
+if sorted(_cob) != sorted(orc.MOVEIS):
+    raise SystemExit('⛔ móvel sem folha: %s'
+                     % sorted(set(orc.MOVEIS) - set(_cob)))
 
 # ⛔ A PROPOSTA RECALCULA O PREÇO EXPLICITAMENTE, para não depender de qual
 #   foi a última constante mexida no itens.py. Mesma trava do Ceará.
+#   ⛔ E A PARTIR DE 16/12 QUATRO AMBIENTES TÊM PREÇO DECLARADO pelo
+#     Jonathan (sala, depósito, escritório e cozinha). Preço declarado não se
+#     recalcula: ele vem do motor, que o rateia entre os móveis do ambiente.
 BASE  = orc.M.base(parcelas=0, rt=0.10, vendedor=0.05)      # 71,69%
 MC    = {'02 Escritório': 0.50, '05 Cozinha': 0.50, '06 Espaço gourmet': 0.50}
 MC_PAD = 0.40
 C     = orc.custos(orc.FER_HAF)
 PV    = {k: round(C['cdi'][k]/(BASE - MC.get(orc.AMB[k], MC_PAD))/10)*10
          for k in orc.MOVEIS}
+for amb, alvo in orc.PRECO_AMB.items():
+    PV.update(orc._rateia(alvo, [k for k in orc.MOVEIS if orc.AMB[k] == amb]))
+if PV != orc.PV:
+    raise SystemExit('⛔ a proposta e o motor discordam do preço:\n   %s'
+                     % {k: (PV[k], orc.PV[k]) for k in PV if PV[k] != orc.PV[k]})
 TOTAL = sum(PV.values())
 
 PARCELAS = [('Entrada, na assinatura do contrato',  '40%', TOTAL*0.40),
@@ -108,7 +132,7 @@ N_PIS = sum(orc.FERR[k].get('pist', 0) for k in orc.MOVEIS)
 N_PORTAS = sum(q for k in orc.MOVEIS for esp, d, c, l, q, fc, cor in orc.PCS[k]
                if esp == 18 and ('orta' in d or 'áscula' in d)
                and 'Folha' not in d)
-N_CH  = sum(orc.chapas_total()) if hasattr(orc, 'chapas_total') else 0
+N_CHAPAS = int(round(sum(orc.custos(orc.FER_HAF)['chapas'].values())))
 OPC_CD, OPC_PV = orc.opcional_cremalheira()
 
 
@@ -229,6 +253,33 @@ p{font-size:10.5px;line-height:1.68;color:var(--muted)}
 .duo .pg{position:absolute;right:11mm;bottom:3mm;font-size:7.5px;letter-spacing:.2em;
      color:#A8A49C}
 
+/* um ambiente por folha — foto grande à esquerda, coluna à direita */
+.solo{display:flex;height:100%}
+.solo .ph{width:57%;background-size:cover;background-position:center;position:relative}
+.solo .ph .lbl{position:absolute;left:0;bottom:11mm;background:rgba(36,31,27,.88);color:#EDE7DC;
+     font-size:8px;letter-spacing:.2em;padding:7px 16px;font-weight:700}
+.solo .col{width:43%;padding:14mm 13mm 8mm 11mm;display:flex;flex-direction:column;
+     overflow:hidden;position:relative}
+.solo .num{font-family:Georgia,serif;font-size:21px;color:var(--gold);line-height:1}
+.solo h1{font-size:26px;margin:6px 0 4mm}
+.solo .cham{font-size:9px;line-height:1.5;color:var(--muted);margin-bottom:5mm;
+     font-style:italic}
+.solo ul{list-style:none;flex:1}
+.solo li{border-bottom:1px solid var(--line);padding:6px 0 6px 13px;position:relative;
+     font-size:8.6px;line-height:1.5;color:var(--muted)}
+.solo li:last-child{border-bottom:0}
+.solo li::before{content:"";position:absolute;left:0;top:11px;width:4px;height:4px;
+     background:var(--goldlt)}
+.solo li b{color:var(--ink);font-weight:700}
+.solo li .it{font-family:Georgia,serif;color:var(--goldlt);font-size:8.6px;margin-right:5px}
+.solo .note{margin-top:4mm;padding:10px 13px}
+.solo .note h4{font-size:7px;margin-bottom:5px}
+.solo .note p{font-size:7.8px;line-height:1.5}
+.solo .mat{font-size:6.6px;letter-spacing:.14em;color:#A8A49C;line-height:1.65;margin-top:5mm;
+     text-transform:uppercase}
+.solo .cfoot{display:flex;justify-content:space-between;font-size:7.5px;letter-spacing:.2em;
+     color:#A8A49C;margin-top:4mm;padding-top:3mm;border-top:1px solid var(--line)}
+
 table{border-collapse:collapse;width:100%}
 .tbl th{font-size:7.5px;letter-spacing:.2em;color:#8E8A82;font-weight:700;text-align:left;
         padding:0 0 7px;text-transform:uppercase}
@@ -317,7 +368,7 @@ P.append(page("""<div class="cover">
  <div class="txt">
   <div class="brand">VALVIC MARCENARIA</div>
   <h1>Luciene<br>e Bruno</h1>
-  <div class="sub">Seis ambientes de um projeto executivo,<br>do primeiro desenho ao dia da
+  <div class="sub">Doze móveis de um projeto executivo,<br>do primeiro desenho ao dia da
   instalação.</div>
   <div class="grid">
    <div><div class="k">PROJETO</div><div class="v">%s</div></div>
@@ -337,7 +388,7 @@ P.append(page(hero(HERO, 'SALA DE JANTAR · IMAGEM DO PROJETO EXECUTIVO') + """
  <h1 style="margin-top:8mm">Uma garagem vira a casa inteira.</h1>
  <p class="lead" style="margin-top:7mm;max-width:215mm">O caderno da %s transforma um porão de
  garagem em espaço de convivência: cozinha, sala de jantar, estar, escritório, lavabo, depósito e
- um gourmet sob pergolado. São <b>%d móveis em %d ambientes</b>, e entre eles mais ofícios do que
+ um gourmet sob pergolado. São <b>%d móveis</b>, e entre eles mais ofícios do que
  marcenaria de chapa — estrutura de metalon pintado, porta ripada com perfil interno, porta de
  correr em MDF e prateleira flutuante de 3,44 m. Uma só empresa respondendo por tudo o que está
  nestas folhas: um contrato, uma data, um nome para chamar.</p>
@@ -349,7 +400,7 @@ P.append(page(hero(HERO, 'SALA DE JANTAR · IMAGEM DO PROJETO EXECUTIVO') + """
   de fita e cada serviço de serralheria entrando pelo nome. São <b>%d chapas e %d peças</b>. É o
   detalhamento que está precificado aqui, e é ele que será executado.</p>
  </div>
-</div>""" % (ARQ, N_MOV, N_AMB, ARQ, 17, sum(C['npc'].values())), n='02'))
+</div>""" % (ARQ, N_MOV, ARQ, N_CHAPAS, sum(C['npc'].values())), n='02'))
 
 # 03 · a empresa ─────────────────────────────────────────────────────────────
 P.append(page("""<div class="pad">
@@ -383,10 +434,10 @@ P.append(page("""<div class="pad">
    isso que a fábrica executa.</p></div>
  </div>
  <div class="note" style="position:absolute;left:0;right:0;bottom:0">
-  <p>Seis ambientes, %d móveis, uma só empresa respondendo por tudo. Na próxima folha, o caminho
+  <p>Doze móveis, uma só empresa respondendo por tudo. Na próxima folha, o caminho
   que o projeto percorre — etapa por etapa, até o dia em que ele está em uso.</p>
  </div>
-</div>""" % (ARQ, N_MOV), n='03'))
+</div>""" % ARQ, n='03'))
 
 # 04 · as doze etapas ────────────────────────────────────────────────────────
 ETAPAS = [
@@ -452,8 +503,8 @@ for n, a in enumerate(ORDEM, 1):
 P.append(page("""<div class="pad">
  <div class="eyebrow ln">OS AMBIENTES</div>
  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:6mm">
-  <h1>Seis ambientes,<br>%d móveis.</h1>
-  <p style="max-width:118mm;text-align:right">Dois ambientes por folha, com o que a Valvic executa
+  <h1>Cinco ambientes,<br>%d móveis.</h1>
+  <p style="max-width:118mm;text-align:right">Uma folha por ambiente, com o que a Valvic executa
   ali e o que entra no mesmo contrato. Cada móvel foi levantado sobre a folha 05/05 do executivo.
   <b>A pedra, a churrasqueira, as esquadrias de alumínio e as instalações não entram no
   escopo</b> — a caixaria sai nivelada e pronta para recebê-las.</p>
@@ -462,8 +513,7 @@ P.append(page("""<div class="pad">
 </div>""" % (N_MOV, rows), n='05'))
 
 # 06 a 08 · DOIS ambientes por página ────────────────────────────────────────
-def bloco(n, a):
-    d = AMB[a]
+def _lista(d):
     lis = ''
     for nome, desc in d['itens']:
         num, _, mov = nome.partition(' · ')
@@ -471,7 +521,16 @@ def bloco(n, a):
         if m: tag = '<span class="it">%s</span>' % m.group(1)
         else: tag, mov = '', nome
         lis += '<li>%s<b>%s.</b> %s</li>' % (tag, mov, ' '.join(desc.split()))
-    nota = ('<div class="note"><h4>%s</h4><p>%s</p></div>' % d['nota']) if d.get('nota') else ''
+    return lis
+
+
+def _notas(d, chaves=('nota', 'nota2')):
+    return ''.join('<div class="note"><h4>%s</h4><p>%s</p></div>' % d[c]
+                   for c in chaves if d.get(c))
+
+
+def bloco(n, a):
+    d = AMB[a]
     return """<section>
  <div class="ph%s" style="background-image:url('%s')"><div class="lbl">%s</div></div>
  <div class="in">
@@ -482,14 +541,41 @@ def bloco(n, a):
   %s
   <div class="mat">%s</div>
  </div></section>""" % (' dw' if d.get('dw') else '', b64(d['img']), d['lbl'], n,
-                        d['nome'], d['chamada'], lis, nota, d['mat'])
+                        d['nome'], d['chamada'], _lista(d), _notas(d, ('nota',)),
+                        d['mat'])
 
 
-for i in range(0, len(ORDEM), 2):
-    pg = '%02d' % (6 + i // 2)
-    P.append(page('<div class="duo">%s</div>'
-                  % ''.join(bloco(i + j + 1, a) for j, a in enumerate(ORDEM[i:i + 2])),
-                  n=pg))
+def solo(n, a, pg):
+    """⭐ o bloco .solo do padrão: um ambiente ocupa a folha inteira."""
+    d = AMB[a]
+    return """<div class="solo">
+ <div class="ph%s" style="background-image:url('%s')"><div class="lbl">%s</div></div>
+ <div class="col">
+  <div class="num">%02d</div>
+  <h1>%s</h1>
+  <div class="cham">%s</div>
+  <ul>%s</ul>
+  %s
+  <div class="mat">%s</div>
+  <div class="cfoot"><span>%s</span><span>%s</span></div>
+ </div></div>""" % (' dw' if d.get('dw') else '', b64(d['img']), d['lbl'], n,
+                    d['nome'], d['chamada'], _lista(d), _notas(d), d['mat'],
+                    RODAPE, pg)
+
+
+# ⭐ cinco folhas de ambiente em três páginas: .duo · .solo · .duo
+FOLHAS, i, pg = [], 0, 6
+while i < len(ORDEM):
+    if ORDEM[i] == SOLO:
+        P.append(page(solo(i + 1, ORDEM[i], '%02d' % pg), foot=False))
+        i += 1
+    else:
+        par = [a for a in ORDEM[i:i + 2] if a != SOLO]
+        P.append(page('<div class="duo">%s</div>'
+                      % ''.join(bloco(i + j + 1, a) for j, a in enumerate(par)),
+                      n='%02d' % pg))
+        i += len(par)
+    pg += 1
 
 # 09 · a ferragem ────────────────────────────────────────────────────────────
 P.append(page("""<div class="pad">
@@ -609,7 +695,7 @@ TIRAHTML = ''.join('<div style="background-image:url(\'%s\')"><span>%s</span></d
                    % (b64(i), t) for i, t in TIRA)
 rows = ''
 for n, k in enumerate(ORDEM, 1):
-    itens = [m for m in orc.MOVEIS if orc.AMB[m] == k]
+    itens = moveis_da_folha(k)
     rows += ('<tr><td style="width:10mm;color:#A8A49C;font-family:Georgia,serif">%02d</td>'
              '<td><b>%s</b></td>'
              '<td class="r" style="background:none;font-weight:400;color:#9A968E;'

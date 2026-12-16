@@ -58,17 +58,26 @@ AMB = {
      'Freijó</b>, porque a ilha é vista dos dois lados.'),
    ]),
 
+ # ⭐ [Jonathan 16/12/2026] "unifique a sala com espaço gourmet". O
+ #   levantamento mantém os dois ambientes separados; a PROPOSTA junta os
+ #   três móveis numa folha só, porque uma folha inteira para uma prateleira
+ #   de R$ 2.500 não se sustenta ao lado de um escritório de R$ 27.270.
  '06 Espaço gourmet': dict(
-   nome='Espaço gourmet', img='gou1', img2='gou2',
+   nome='Sala e espaço gourmet', img='gou1', img2='gou2',
    lbl='ESPAÇO GOURMET · SOB O PERGOLADO',
-   chamada='Dois balcões: o da churrasqueira e o ripado, que fica à vista do pátio.',
+   chamada='Os dois balcões do pátio e a prateleira da sala.',
    nota=('O RIPADO É UMA PEÇA DE FACHADA, NÃO DE ARMÁRIO',
      'A porta ripada do M07 fica <b>virada para o pátio</b>, sob o pergolado: é a primeira coisa '
      'que se vê ao descer a escada. Ripa a ripa, ela leva <b>filetagem em todos os lados</b> e '
      '<b>dois perfis de metalon por dentro, contra empeno</b> — a folha ripada é a que mais '
      'trabalha com a variação de umidade de uma área semiaberta.'),
+   nota2=('O QUE A SALA TEM DE MARCENARIA — E O QUE NÃO TEM',
+     'A folha de marcenaria traz <b>uma prateleira</b> na sala. As cremalheiras com prateleiras '
+     'em Freijó, que aparecem nos renders, estão na <b>lista de especificação</b> da folha 01/05, '
+     'junto com as cadeiras e o cooktop — não no quadro de marcenaria. Elas podem entrar: há um '
+     '<b>opcional orçado</b> na folha de investimento.'),
    mat='MDF FREIJÓ PURO · DURATEX · INTERIOR EM MDF BRANCO TX · PORTA RIPADA COM PERFIL DE '
-       'METALON INTERNO · PUXADOR EM CAVA METÁLICA DE 45°',
+       'METALON INTERNO · PUXADOR EM CAVA METÁLICA DE 45° · PRATELEIRA DE 3 cm COM SUPORTE OCULTO',
    itens=[
     ('M07 · Balcão ripado',
      'Balcão de 95 cm com <b>uma porta ripada</b> e uma porta lisa com prateleira interna. '
@@ -76,6 +85,9 @@ AMB = {
     ('M08 · Balcão da churrasqueira',
      'Balcão de 1,27 m com <b>três portas</b>, ao lado da churrasqueira. A churrasqueira '
      'pré-moldada e o revestimento dela são de outro fornecedor.'),
+    ('M09 · Prateleira da sala',
+     'Prateleira de <b>87 cm por 26 de profundidade</b>, 3 cm de espessura, na sala. '
+     'Mesmo MDF e mesmo suporte oculto das demais.'),
    ]),
 
  '01 Depósito': dict(
@@ -114,18 +126,4 @@ AMB = {
      'embutida, com amortecimento no fim do curso.'),
    ]),
 
- '04 Sala': dict(
-   nome='Sala', img='sal1', img2='sal2',
-   lbl='SALA · ESTAR E JANTAR',
-   chamada='Uma prateleira. O resto da sala é mobiliário solto.',
-   nota=('O QUE A SALA TEM DE MARCENARIA — E O QUE NÃO TEM',
-     'A folha de marcenaria traz <b>uma prateleira</b> na sala. As cremalheiras com prateleiras '
-     'em Freijó, que aparecem nos renders, estão na <b>lista de especificação</b> da folha 01/05, '
-     'junto com as cadeiras e o cooktop — não no quadro de marcenaria. Elas podem entrar: há '
-     'um <b>opcional orçado</b> na folha de investimento.'),
-   mat='MDF FREIJÓ PURO · DURATEX · PRATELEIRA DE 3 cm · SUPORTE OCULTO',
-   itens=[
-    ('M09 · Prateleira',
-     'Prateleira de <b>87 cm por 26 de profundidade</b>, 3 cm de espessura.'),
-   ]),
 }
