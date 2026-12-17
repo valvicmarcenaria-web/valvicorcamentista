@@ -45,7 +45,7 @@ K_HALL = 'Sapateira suspensa do hall'
 PV     = dict(orc.PV)
 PV.pop('Troca das frentes e dos gavetões')          # a lavanderia saiu [17/12]
 K_ESP  = 'Espelho do hall'
-PV[K_ESP] = 1950.0                                  # [Jonathan 17/12] valor fixo
+PV[K_ESP] = 1950.0     # [Jonathan 17/12] preço de VENDA, confirmado por ele
 # ⛔ A sapateira fica no preço aprovado em 14/12. O motor_mc.py deste branch ainda
 #   usa embalagem de 2% (o certo é 3%, fixado em 19/11) e a recalcularia a R$ 6.310.
 PV[K_HALL] = 6370.0
