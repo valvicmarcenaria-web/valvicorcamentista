@@ -31,6 +31,7 @@ Preços de referência: Valvic · Base de Custos (preço de COMPRA).
   · comissões de gestão: projetista Lucas (Projeto 1%), gestão Bruna (Gestão de
     projetos 0,5%), gestão Deivison (Coordenação 1%) — sobre o líquido 2; no
     Calcme entram × 0,905 (sem RT e sem vendedor).
+    [Jonathan 18/12] "só as de gestão": Produção 2,5% e Montagem 2,5% NÃO entram.
 
 uso: python3 calcme_hall.py   → calcme/*.xlsx
 """
@@ -130,8 +131,6 @@ PEND = [
   'Tingir ou aceitar o miolo cru?'),
  ('Puxador das básculas', 'A prancha pede cava usinada. Com os frisos vazados, a pega pode ser no próprio '
   'friso. Confirmar se ainda há cava.'),
- ('Comissões de produção', 'Na Base também existem Produção 2,5% e Montagem 2,5% sobre o líquido 2. '
-  'Lancei só as três de gestão pedidas. Entram também?'),
  ('Dobradiça da báscula', 'Lancei Sensys também nas básculas (3 por porta). A báscula de sapateira gira '
   'pela base: conferir se é dobradiça de caneco ou dobradiça específica de báscula.'),
  ('Fora desta lista', 'A porta de passagem com marco, o banco e o quadro vermelho do 3D não fazem parte '
