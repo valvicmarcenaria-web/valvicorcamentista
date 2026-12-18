@@ -20,6 +20,18 @@ metro fechado e só 22/35/100 mm, consumíveis 6% de chapa + fita, embalagem 2%
 do custo direto, unidade igual à do cadastro (MDF em "un").
 Preços de referência: Valvic · Base de Custos (preço de COMPRA).
 
+⭐ [Jonathan 18/12/2026, segunda leva]
+  · "suspensor de armário não temos, usamos cantoneira de fixação com capinha"
+    → cantoneira reforçada 3 furos com capa: pacote de 12 a R$ 37,91 no varejo
+      (Magazine Luiza) = R$ 3,16 a unidade. 4 na sapateira + 4 na caixa do espelho.
+  · "Dobradiças vamos gastar 3 para cada báscula e porta de espelho" → 9 Sensys.
+  · Articulador Verso D/450: R$ 155 a 210 a unidade no varejo (Mercado Livre,
+    Magazine Luiza) → R$ 160 de referência; 2 por báscula (um de cada lado, 15 kg cada).
+  · "considere custo logístico de 600,00" → Outros custos, no item da sapateira.
+  · comissões de gestão: projetista Lucas (Projeto 1%), gestão Bruna (Gestão de
+    projetos 0,5%), gestão Deivison (Coordenação 1%) — sobre o líquido 2; no
+    Calcme entram × 0,905 (sem RT e sem vendedor).
+
 uso: python3 calcme_hall.py   → calcme/*.xlsx
 """
 import math, pathlib
@@ -68,24 +80,40 @@ fita_m = {k: math.ceil(v*1.10) for k, v in fita.items()}
 
 # ── a lista para importar (nome do catálogo · qtd · unidade do cadastro) + preço de referência
 #   ★ = não tem Código Valvic ou não existe no Calcme: cadastrar ou vincular (Parte 4)
-L = [  # grupo, nome no Calcme, qtd, un, R$ ref (compra), origem do preço, Valvic?, onde
- ('MDF e chapas', ERVA,  chapas[ERVA],  'un', 700.0, 'Base: Melamínico Fosco 18', 'sim', 'Sapateira'),
- ('MDF e chapas', NOG,   chapas[NOG],   'un', 700.0, 'Base: Melamínico Fosco 18', 'não', 'Sapateira · tampo'),
- ('MDF e chapas', BTX15, chapas[BTX15], 'un', 350.0, 'Base: Branco TX 15', 'sim', 'Esqueleto da curva · caixa e porta do espelho'),
- ('MDF e chapas', FLEX,  chapas[FLEX],  'un', None,  'A COTAR', 'não', 'Pele das duas curvas'),
- ('Fita de borda', 'FITA Erva Mate 22mm',       fita_m['Erva Mate'],       'm', 3.0, 'Base: fita cor 22', 'não', 'Sapateira'),
- ('Fita de borda', 'FITA Nogueira Caiena 22mm', fita_m['Nogueira Caiena'], 'm', 3.0, 'Base: fita cor 22', 'não', 'Tampo'),
- ('Fita de borda', 'FITA Branco Tx 22mm',       fita_m['Branco Tx'],       'm', 2.0, 'Base: fita Branco TX 22', 'não', 'Caixa e porta do espelho'),
- ('Ferragens', 'Articulador Verso D/450 Aço Niquelado Bigfer (par)', 2, 'un', None, 'A COTAR', 'não', '1 par por báscula'),
- ('Ferragens', 'Dobradiça Hettich Sensys 110° reta com amortecimento', 3, 'un', 50.0, 'Base: Hettich Sensys', 'não', 'Porta do espelho'),
- ('Ferragens', 'Suspensor de armário (par)', 1, 'un', None, 'conferir no catálogo', 'não', 'Sapateira suspensa'),
- ('Vidros e espelhos', 'Espelho Prata 4mm', 0.67, 'm²', 600.0, 'Base: Espelho prata', 'não', 'Espelho com cantos arredondados'),
+L = [  # item, grupo, nome no Calcme, qtd, un, R$ ref (compra), origem do preço, Valvic?, onde
+ (S, 'MDF e chapas', ERVA,  chapas[ERVA],  'un', 700.0, 'Base: Melamínico Fosco 18', 'sim', 'corpo, frentes, bolsos e fundo'),
+ (S, 'MDF e chapas', NOG,   chapas[NOG],   'un', 700.0, 'Base: Melamínico Fosco 18', 'não', 'tampo'),
+ (S, 'MDF e chapas', BTX15, 1,             'un', 350.0, 'Base: Branco TX 15', 'sim', 'esqueleto da curva · a mesma chapa serve o espelho'),
+ (S, 'MDF e chapas', FLEX,  chapas[FLEX],  'un', None,  'A COTAR', 'não', 'pele das duas curvas'),
+ (S, 'Fita de borda', 'FITA Erva Mate 22mm',       fita_m['Erva Mate'],       'm', 3.0, 'Base: fita cor 22', 'não', 'sapateira'),
+ (S, 'Fita de borda', 'FITA Nogueira Caiena 22mm', fita_m['Nogueira Caiena'], 'm', 3.0, 'Base: fita cor 22', 'não', 'tampo'),
+ (S, 'Ferragens', 'Articulador Verso D/450 Aço Niquelado Bigfer', 4, 'un', 160.0, 'varejo, 18/12/2026: R$ 155 a 210', 'não', '2 por báscula'),
+ (S, 'Ferragens', 'Dobradiça Hettich Sensys 110° reta com amortecimento', 6, 'un', 50.0, 'Base: Hettich Sensys', 'não', '3 por báscula'),
+ (S, 'Ferragens', 'Cantoneira reforçada 3 furos com capa', 4, 'un', 3.16, 'varejo: pacote de 12 a R$ 37,91', 'não', 'fixação da sapateira na parede'),
+ (E, 'MDF e chapas', BTX15, 0,             'un', 350.0, 'Base: Branco TX 15', 'sim', 'sai da chapa lançada na sapateira'),
+ (E, 'Fita de borda', 'FITA Branco Tx 22mm',       fita_m['Branco Tx'],       'm', 2.0, 'Base: fita Branco TX 22', 'não', 'caixa e porta do espelho'),
+ (E, 'Ferragens', 'Dobradiça Hettich Sensys 110° reta com amortecimento', 3, 'un', 50.0, 'Base: Hettich Sensys', 'não', 'porta do espelho'),
+ (E, 'Ferragens', 'Cantoneira reforçada 3 furos com capa', 4, 'un', 3.16, 'varejo: pacote de 12 a R$ 37,91', 'não', 'fixação da caixa na parede'),
+ (E, 'Vidros e espelhos', 'Espelho Prata 4mm', 0.67, 'm²', 600.0, 'Base: Espelho prata', 'não', 'espelho com cantos arredondados'),
 ]
+L = [x for x in L if x[3]]          # a linha de chapa zerada do espelho só documenta
+PRECO = {S: 6370.0, E: 1950.0}       # preços declarados na proposta
+LOGIST = {S: 600.0, E: 0.0}          # [Jonathan 18/12] R$ 600, uma entrega só
+COM = [('Projeto · Lucas (projetista)', 0.010), ('Gestão de projetos · Bruna', 0.005),
+       ('Coordenação · Deivison', 0.010)]
+FATOR = 1 - 0.095                    # líquido 2 sem RT e sem vendedor = preço × 0,905
 
-conhecido = sum(q*p for g, n, q, u, p, *_ in L if p and g in ('MDF e chapas', 'Fita de borda'))
-CONS = 0.06 * conhecido
-DIRETO = sum(q*p for g, n, q, u, p, *_ in L if p) + CONS
-EMB = 0.02 * DIRETO
+CUSTO = {}
+for it in (S, E):
+    cf = sum(q*p for i, g, n, q, u, p, *_ in L if i == it and p and g in ('MDF e chapas', 'Fita de borda'))
+    mat = sum(q*p for i, g, n, q, u, p, *_ in L if i == it and p)
+    cons = 0.06*cf
+    emb = 0.02*(mat + cons + LOGIST[it])
+    tot = mat + cons + emb + LOGIST[it]
+    pv = PRECO[it]
+    com = sum(pct for _, pct in COM)*FATOR*pv
+    mc = (pv - tot - 0.095*pv - com)/pv
+    CUSTO[it] = dict(mat=mat, cons=cons, emb=emb, log=LOGIST[it], tot=tot, pv=pv, com=com, mc=mc)
 
 PEND = [
  ('Revestimento das curvas', 'O compensado flexível é o miolo. A face de fora precisa de acabamento '
@@ -102,6 +130,10 @@ PEND = [
   'Tingir ou aceitar o miolo cru?'),
  ('Puxador das básculas', 'A prancha pede cava usinada. Com os frisos vazados, a pega pode ser no próprio '
   'friso. Confirmar se ainda há cava.'),
+ ('Comissões de produção', 'Na Base também existem Produção 2,5% e Montagem 2,5% sobre o líquido 2. '
+  'Lancei só as três de gestão pedidas. Entram também?'),
+ ('Dobradiça da báscula', 'Lancei Sensys também nas básculas (3 por porta). A báscula de sapateira gira '
+  'pela base: conferir se é dobradiça de caneco ou dobradiça específica de báscula.'),
  ('Fora desta lista', 'A porta de passagem com marco, o banco e o quadro vermelho do 3D não fazem parte '
   'da prancha nem do orçamento.'),
 ]
@@ -110,13 +142,17 @@ COMENT = ('Prancha DET_MOB-HALL-R00-01 com as decisões do Jonathan em 18/12/202
  'conforme o 3D; frisos em usinagem vazada (CNC própria); articulador Verso D/450 Bigfer; espelho colado '
  'em porta de MDF Branco TX 15 com 3 dobradiças Hettich Sensys, sobre caixa de MDF que contorna o quadro '
  'de luz. Esqueleto das curvas em Branco TX 15 + compensado flexível em 2 camadas. '
+ '3 Sensys por báscula e 3 na porta do espelho (9). Fixação com cantoneira reforçada com capa. '
+ 'Logística R$ 600 lançada no item da sapateira. Comissões: Lucas (projeto), Bruna (gestão de projetos), '
+ 'Deivison (coordenação). '
  'Fora do padrão Valvic: Nogueira Caiena (tampo pedido no detalhamento), Hettich Sensys (pedido do '
  'Jonathan; padrão é Novisys), Bigfer Verso (pedido do Jonathan), compensado flexível.')
 
 MEX = ('Orçar só o hall: sapateira suspensa e espelho. Considerar 2 portas básculas em vez de 4, conforme o 3D. '
  'Frisos das portas em usinagem vazada. Articulador da báscula: Verso D/450 Aço Niquelado Bigfer. '
  'Espelho colado em painel de MDF Branco TX 15 com 3 dobradiças Hettich Sensys, preso numa caixa de MDF '
- 'Branco TX 15 em volta do quadro de luz. Esqueleto das curvas em MDF Branco TX 15 e compensado flexível '
+ 'Branco TX 15 em volta do quadro de luz, presa com cantoneiras com capa. 3 dobradiças Hettich Sensys por báscula. '
+ 'Fixação da sapateira com cantoneira reforçada com capa (não usamos suspensor). Esqueleto das curvas em MDF Branco TX 15 e compensado flexível '
  'nas curvas. Corpo e frentes em MDF Erva Mate 18; tampo em MDF Nogueira Caiena 18.')
 
 # ── planilhas ──────────────────────────────────────────────────────────────────
@@ -128,29 +164,56 @@ def cab(ws, cols, larg):
         c.font, c.fill = H, HF
         ws.column_dimensions[c.column_letter].width = larg[i-1]
 
-# 1 · a de importar: três colunas, nada mais (Parte 2.4 do dossiê)
-wb = Workbook(); ws = wb.active; ws.title = 'Materiais'
-cab(ws, ['Material/Descrição', 'Quantidade', 'Unidade'], [58, 12, 10])
-for g, n, q, u, *_ in L: ws.append([n, q, u])
-wb.save(OUT / 'casa-rm-hall-importar-calcme.xlsx')
+# 1 · as de importar: três colunas, nada mais (Parte 2.4 do dossiê) — uma por item do Calcme
+for it, arq in ((S, 'sapateira'), (E, 'espelho')):
+    wb = Workbook(); ws = wb.active; ws.title = 'Materiais'
+    cab(ws, ['Material/Descrição', 'Quantidade', 'Unidade'], [58, 12, 10])
+    for i, g, n, q, u, *_ in L:
+        if i == it: ws.append([n, q, u])
+    wb.save(OUT / f'casa-rm-hall-{arq}-importar-calcme.xlsx')
+(OUT / 'casa-rm-hall-importar-calcme.xlsx').unlink(missing_ok=True)
 
 # 2 · a lista completa
 wb = Workbook(); ws = wb.active; ws.title = 'Lista de material'
-cab(ws, ['Grupo', 'Material (nome no Calcme)', 'Qtd', 'Un', 'R$ unit. ref.', 'R$ total ref.',
-         'Origem do preço', 'Código Valvic?', 'Onde vai'], [16, 52, 7, 6, 13, 13, 26, 14, 42])
-for g, n, q, u, p, o, v, w in L:
-    ws.append([g, n, q, u, p, None, o, v, w]); r = ws.max_row
-    ws.cell(r, 6).value = f'=IF(E{r}="","A COTAR",C{r}*E{r})'
-for c in ('E', 'F'):
+cab(ws, ['Item no Calcme', 'Grupo', 'Material (nome no Calcme)', 'Qtd', 'Un', 'R$ unit. ref.', 'R$ total ref.',
+         'Origem do preço', 'Código Valvic?', 'Onde vai'], [20, 16, 50, 7, 6, 13, 13, 30, 14, 40])
+for i, g, n, q, u, p, o, v, w in L:
+    ws.append([i, g, n, q, u, p, None, o, v, w]); r = ws.max_row
+    ws.cell(r, 7).value = f'=IF(F{r}="","A COTAR",D{r}*F{r})'
+for c in ('F', 'G'):
     for cell in ws[c][1:]: cell.number_format = 'R$ #,##0.00'
 
 ws = wb.create_sheet('Outros custos')
-cab(ws, ['Descrição', 'Qtd', 'Un', 'Custo unit.', 'Observação'], [58, 6, 9, 14, 60])
-ws.append(['Consumíveis (cola, lixa, parafuso, cavilha, tapa-furo, bucha) · 6% de chapa e fita', 1, 'serviço',
-           round(CONS, 2), 'sem o compensado flexível, que está a cotar: somar 6% dele'])
-ws.append(['Embalagem · 2% do custo direto', 1, 'serviço', round(EMB, 2),
-           'sobre o que já tem preço; recalcular quando entrarem os itens a cotar'])
-for cell in ws['D'][1:]: cell.number_format = 'R$ #,##0.00'
+cab(ws, ['Item no Calcme', 'Descrição', 'Terceirizado', 'Qtd', 'Un', 'Custo unit.', 'Observação'],
+    [20, 60, 12, 6, 9, 14, 56])
+for it in (S, E):
+    C = CUSTO[it]
+    ws.append([it, 'Consumíveis (cola, lixa, parafuso, cavilha, tapa-furo, bucha, cola de espelho) · 6% de chapa e fita',
+               'não', 1, 'serviço', round(C['cons'], 2), 'sem o compensado flexível, que está a cotar' if it == S else ''])
+    if C['log']:
+        ws.append([it, 'Logística · transporte e entrega', 'sim', 1, 'serviço', C['log'], 'Jonathan, 18/12/2026 · uma entrega para o hall inteiro'])
+    ws.append([it, 'Embalagem · 2% do custo direto', 'não', 1, 'serviço', round(C['emb'], 2), 'recalcular quando entrarem os itens a cotar'])
+for cell in ws['F'][1:]: cell.number_format = 'R$ #,##0.00'
+
+ws = wb.create_sheet('Comissões')
+cab(ws, ['Comissão', '% da Base (sobre o líquido 2)', '% a lançar no Calcme (× 0,905)',
+         'R$ na sapateira', 'R$ no espelho', 'R$ no hall'], [34, 26, 28, 16, 16, 14])
+for n, pct in COM:
+    v = [round(pct*FATOR*CUSTO[it]['pv'], 2) for it in (S, E)]
+    ws.append([n, f'{pct*100:.1f}%'.replace('.', ','), f'{pct*FATOR*100:.4f}%'.replace('.', ','), *v, round(sum(v), 2)])
+ws.append([]); ws.append(['Fator 0,905 = preço − nota fiscal de 9,5%, sem RT e sem vendedor. Com RT de 10%, o fator cai para 0,8145.'])
+for c in ('D', 'E', 'F'):
+    for cell in ws[c][1:4]: cell.number_format = 'R$ #,##0.00'
+
+ws = wb.create_sheet('Margem')
+cab(ws, ['Item', 'Material com preço', 'Consumíveis', 'Logística', 'Embalagem', 'Custo direto',
+         'Preço declarado', 'Comissões', 'MC estimada'], [20, 16, 13, 11, 12, 14, 15, 12, 12])
+for it in (S, E):
+    C = CUSTO[it]
+    ws.append([it, C['mat'], C['cons'], C['log'], C['emb'], C['tot'], C['pv'], C['com'], C['mc']])
+    for col in 'BCDEFGH': ws[f'{col}{ws.max_row}'].number_format = 'R$ #,##0.00'
+    ws[f'I{ws.max_row}'].number_format = '0.0%'
+ws.append([]); ws.append(['Sem o compensado flexível (a cotar). Nota fiscal 9,5%; sem RT e sem vendedor.'])
 
 ws = wb.create_sheet('Peças')
 cab(ws, ['Item', 'Material', 'Peça', 'Comp. (cm)', 'Larg. (cm)', 'Qtd', 'm²', 'Fita (m)', 'Cor da fita'],
@@ -160,6 +223,7 @@ for it, mat, d, c, l, q, f, cf in P:
 ws.append([])
 for m, a in area.items():
     ws.append(['', m, f'área {a:.2f} m² → {chapas[m]} chapa(s)'])
+ws.append(['', '', 'Branco Tx 15: a sapateira e o espelho somam 1,25 m² e saem da mesma chapa, lançada na sapateira.'])
 
 ws = wb.create_sheet('Cadastrar no Calcme')
 cab(ws, ['Nome', 'Tipo de saída', 'Categoria fixa', 'Medida por 1 unidade', 'Não fracionar', 'Preço', 'Observação'],
@@ -169,7 +233,8 @@ CAD = [
  (FLEX, 'Unidade', 'MDF e Chapas', '3,52 m² (1600 × 2200)', 'sim', 'A COTAR', 'Medida diferente da chapa de MDF'),
  ('FITA Erva Mate 22mm', 'Metro', 'Fita de Borda', '1 m', 'não', 'R$ 3,00 (ref.)', 'Só se ainda não existir'),
  ('FITA Nogueira Caiena 22mm', 'Metro', 'Fita de Borda', '1 m', 'não', 'R$ 3,00 (ref.)', 'Só se ainda não existir'),
- ('Articulador Verso D/450 Aço Niquelado Bigfer (par)', 'Unidade', 'Ferragens', '1 par', 'sim', 'A COTAR', 'Preço do par'),
+ ('Articulador Verso D/450 Aço Niquelado Bigfer', 'Unidade', 'Ferragens', '1 un', 'sim', 'R$ 160 (varejo)', 'Varejo de R$ 155 a 210; cotar no distribuidor'),
+ ('Cantoneira reforçada 3 furos com capa', 'Unidade', 'Ferragens', '1 un', 'não', 'R$ 3,16 (varejo)', 'Pacote de 12 a R$ 37,91'),
  ('Dobradiça Hettich Sensys 110° reta com amortecimento', 'Unidade', 'Ferragens', '1 un', 'sim', 'R$ 50 (Base)', 'Só se ainda não existir'),
 ]
 for c in CAD: ws.append(list(c))
@@ -187,6 +252,6 @@ for w in wb.worksheets:
         for c in row: c.alignment = Alignment(wrap_text=True, vertical='top')
 wb.save(OUT / 'casa-rm-hall-lista-de-material.xlsx')
 
-print('áreas:', {m: round(a, 2) for m, a in area.items()})
-print('chapas:', chapas); print('fita:', {k: round(v, 2) for k, v in fita.items()}, '→', fita_m)
-print(f'consumíveis R$ {CONS:.2f} · embalagem R$ {EMB:.2f} · direto conhecido R$ {DIRETO:.2f}')
+print('chapas:', chapas, '· fita:', fita_m)
+for it, C in CUSTO.items():
+    print(f"{it}: custo direto R$ {C['tot']:.2f} · comissões R$ {C['com']:.2f} · preço R$ {C['pv']:.0f} · MC {C['mc']*100:.1f}%")
