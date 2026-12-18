@@ -32,6 +32,12 @@ Preços de referência: Valvic · Base de Custos (preço de COMPRA).
     projetos 0,5%), gestão Deivison (Coordenação 1%) — sobre o líquido 2; no
     Calcme entram × 0,905 (sem RT e sem vendedor).
     [Jonathan 18/12] "só as de gestão": Produção 2,5% e Montagem 2,5% NÃO entram.
+  · [Jonathan 18/12] "terá RT de arquiteta sim" → RT de 10% sobre o líquido
+    (preço − NF 9,5%) para a arquiteta Fernanda, autora do detalhamento. No Calcme
+    a RT entra a 9,05% do preço, e as de gestão passam a ×0,8145 (líquido 2 já
+    sem a RT). O cadastro dela não foi achado no Drive nem no Gmail; WhatsApp e
+    Calcme não estão ao alcance desta sessão — a aba 'Cadastro da arquiteta'
+    fica com nome completo e telefone a preencher.
 
 uso: python3 calcme_hall.py   → calcme/*.xlsx
 """
@@ -100,9 +106,13 @@ L = [  # item, grupo, nome no Calcme, qtd, un, R$ ref (compra), origem do preço
 L = [x for x in L if x[3]]          # a linha de chapa zerada do espelho só documenta
 PRECO = {S: 6370.0, E: 1950.0}       # preços declarados na proposta
 LOGIST = {S: 600.0, E: 0.0}          # [Jonathan 18/12] R$ 600, uma entrega só
-COM = [('Projeto · Lucas (projetista)', 0.010), ('Gestão de projetos · Bruna', 0.005),
-       ('Coordenação · Deivison', 0.010)]
-FATOR = 1 - 0.095                    # líquido 2 sem RT e sem vendedor = preço × 0,905
+RT = 0.10                            # [Jonathan 18/12] tem RT de arquiteta
+LIQ = 1 - 0.095                      # líquido = preço − nota fiscal
+LIQ2 = LIQ*(1 - RT)                  # líquido 2 = líquido − RT (sem vendedor)
+COM = [('RT · Fernanda (arquiteta parceira)', RT, LIQ),
+       ('Projeto · Lucas (projetista)', 0.010, LIQ2),
+       ('Gestão técnica · Bruna', 0.005, LIQ2),
+       ('Coordenação · Deivison', 0.010, LIQ2)]
 
 CUSTO = {}
 for it in (S, E):
@@ -112,9 +122,11 @@ for it in (S, E):
     emb = 0.02*(mat + cons + LOGIST[it])
     tot = mat + cons + emb + LOGIST[it]
     pv = PRECO[it]
-    com = sum(pct for _, pct in COM)*FATOR*pv
-    mc = (pv - tot - 0.095*pv - com)/pv
-    CUSTO[it] = dict(mat=mat, cons=cons, emb=emb, log=LOGIST[it], tot=tot, pv=pv, com=com, mc=mc)
+    enc = 0.095 + sum(pct*f for _, pct, f in COM)          # fração do preço que sai em NF e comissões
+    com = (enc - 0.095)*pv
+    mc = (pv - tot - enc*pv)/pv
+    pv40 = tot/(1 - enc - 0.40)                            # preço que daria MC 40%
+    CUSTO[it] = dict(mat=mat, cons=cons, emb=emb, log=LOGIST[it], tot=tot, pv=pv, com=com, mc=mc, pv40=pv40)
 
 PEND = [
  ('Revestimento das curvas', 'O compensado flexível é o miolo. A face de fora precisa de acabamento '
@@ -142,7 +154,8 @@ COMENT = ('Prancha DET_MOB-HALL-R00-01 com as decisões do Jonathan em 18/12/202
  'em porta de MDF Branco TX 15 com 3 dobradiças Hettich Sensys, sobre caixa de MDF que contorna o quadro '
  'de luz. Esqueleto das curvas em Branco TX 15 + compensado flexível em 2 camadas. '
  '3 Sensys por báscula e 3 na porta do espelho (9). Fixação com cantoneira reforçada com capa. '
- 'Logística R$ 600 lançada no item da sapateira. Comissões: Lucas (projeto), Bruna (gestão de projetos), '
+ 'Logística R$ 600 lançada no item da sapateira. RT 10% sobre o líquido para a arquiteta Fernanda '
+ '(9,05% do preço). Comissões de gestão sobre o líquido 2: Lucas (projeto), Bruna (gestão técnica), '
  'Deivison (coordenação). '
  'Fora do padrão Valvic: Nogueira Caiena (tampo pedido no detalhamento), Hettich Sensys (pedido do '
  'Jonathan; padrão é Novisys), Bigfer Verso (pedido do Jonathan), compensado flexível.')
@@ -195,24 +208,41 @@ for it in (S, E):
 for cell in ws['F'][1:]: cell.number_format = 'R$ #,##0.00'
 
 ws = wb.create_sheet('Comissões')
-cab(ws, ['Comissão', '% da Base (sobre o líquido 2)', '% a lançar no Calcme (× 0,905)',
-         'R$ na sapateira', 'R$ no espelho', 'R$ no hall'], [34, 26, 28, 16, 16, 14])
-for n, pct in COM:
-    v = [round(pct*FATOR*CUSTO[it]['pv'], 2) for it in (S, E)]
-    ws.append([n, f'{pct*100:.1f}%'.replace('.', ','), f'{pct*FATOR*100:.4f}%'.replace('.', ','), *v, round(sum(v), 2)])
-ws.append([]); ws.append(['Fator 0,905 = preço − nota fiscal de 9,5%, sem RT e sem vendedor. Com RT de 10%, o fator cai para 0,8145.'])
-for c in ('D', 'E', 'F'):
-    for cell in ws[c][1:4]: cell.number_format = 'R$ #,##0.00'
+cab(ws, ['Comissão', '% da Base', 'Sobre', '% a lançar no Calcme (sobre o preço)',
+         'R$ na sapateira', 'R$ no espelho', 'R$ no hall'], [36, 10, 30, 30, 16, 16, 14])
+for n, pct, f in COM:
+    v = [round(pct*f*CUSTO[it]['pv'], 2) for it in (S, E)]
+    sobre = 'o líquido (preço − NF 9,5%)' if f == LIQ else 'o líquido 2 (líquido − RT)'
+    ws.append([n, f'{pct*100:.1f}%'.replace('.', ','), sobre, f'{pct*f*100:.4f}%'.replace('.', ','),
+               *v, round(sum(v), 2)])
+ws.append([]); ws.append(['Fatores: líquido = preço × 0,905 · líquido 2 = preço × 0,8145 (com RT, sem vendedor). '
+                          'Produção e Montagem não entram [Jonathan 18/12].'])
+for c in ('E', 'F', 'G'):
+    for cell in ws[c][1:len(COM)+1]: cell.number_format = 'R$ #,##0.00'
+
+ws = wb.create_sheet('Cadastro da arquiteta')
+cab(ws, ['Campo', 'Valor', 'Observação'], [26, 40, 70])
+for lin in [
+ ('Nome', 'Fernanda ⛔ sobrenome a preencher', 'Na prancha aparece só "Fernanda" (desenhista do detalhamento)'),
+ ('Telefone / WhatsApp', '⛔ a preencher', 'O contato está no WhatsApp, que esta sessão não alcança'),
+ ('Escritório', '⛔ a preencher', 'Carimbo do detalhamento DET_MOB-HALL-R00-01'),
+ ('Tipo', 'Arquiteta parceira (especificadora)', 'Canal "Arquiteto parceiro" da lista da N.GESTAO 2'),
+ ('RT', '10% sobre o líquido', 'Base de Custos › Comissões · líquido = preço − NF 9,5% → 9,05% do preço'),
+ ('Projeto relacionado', 'Casa RM · hall (sapateira e espelho)', 'RT no hall: R$ %s' % f"{sum(RT*LIQ*CUSTO[i]['pv'] for i in (S, E)):.2f}".replace('.', ',')),
+ ('Situação do cadastro', 'NÃO encontrado', 'Buscado no Drive (planilhas de comissão, N.GESTAO 1 e 2) e no Gmail em 18/12/2026; Calcme não consultado'),
+]: ws.append(list(lin))
 
 ws = wb.create_sheet('Margem')
 cab(ws, ['Item', 'Material com preço', 'Consumíveis', 'Logística', 'Embalagem', 'Custo direto',
-         'Preço declarado', 'Comissões', 'MC estimada'], [20, 16, 13, 11, 12, 14, 15, 12, 12])
+         'Preço declarado', 'NF + comissões + RT', 'MC estimada', 'Preço para MC 40%'],
+    [20, 16, 13, 11, 12, 14, 15, 18, 12, 17])
 for it in (S, E):
     C = CUSTO[it]
-    ws.append([it, C['mat'], C['cons'], C['log'], C['emb'], C['tot'], C['pv'], C['com'], C['mc']])
-    for col in 'BCDEFGH': ws[f'{col}{ws.max_row}'].number_format = 'R$ #,##0.00'
+    ws.append([it, C['mat'], C['cons'], C['log'], C['emb'], C['tot'], C['pv'], C['com'] + 0.095*C['pv'],
+               C['mc'], round(C['pv40'], -1)])
+    for col in 'BCDEFGHJ': ws[f'{col}{ws.max_row}'].number_format = 'R$ #,##0.00'
     ws[f'I{ws.max_row}'].number_format = '0.0%'
-ws.append([]); ws.append(['Sem o compensado flexível (a cotar). Nota fiscal 9,5%; sem RT e sem vendedor.'])
+ws.append([]); ws.append(['Sem o compensado flexível (a cotar). NF 9,5%; RT 10% sobre o líquido; gestão sobre o líquido 2; sem vendedor.'])
 
 ws = wb.create_sheet('Peças')
 cab(ws, ['Item', 'Material', 'Peça', 'Comp. (cm)', 'Larg. (cm)', 'Qtd', 'm²', 'Fita (m)', 'Cor da fita'],
@@ -253,4 +283,6 @@ wb.save(OUT / 'casa-rm-hall-lista-de-material.xlsx')
 
 print('chapas:', chapas, '· fita:', fita_m)
 for it, C in CUSTO.items():
-    print(f"{it}: custo direto R$ {C['tot']:.2f} · comissões R$ {C['com']:.2f} · preço R$ {C['pv']:.0f} · MC {C['mc']*100:.1f}%")
+    print(f"{it}: custo direto R$ {C['tot']:.2f} · comissões+RT R$ {C['com']:.2f} · preço R$ {C['pv']:.0f} · MC {C['mc']*100:.1f}% · p/ 40% R$ {C['pv40']:.0f}")
+T = {k: sum(C[k] for C in CUSTO.values()) for k in ('tot', 'pv', 'com', 'pv40')}
+print(f"hall: MC {(T['pv'] - T['tot'] - T['com'] - 0.095*T['pv'])/T['pv']*100:.1f}% · p/ 40% R$ {T['pv40']:.0f}")
