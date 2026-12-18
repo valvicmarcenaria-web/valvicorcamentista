@@ -10,7 +10,7 @@ Valvic Marcenaria · Vargas Decor LTDA · preparado em 18/12/2026 para execuçã
 
 - **Não envia** nada à cliente nem à arquiteta. Nada de e-mail, WhatsApp ou PDF.
 - **Não aprova** o orçamento e não o converte em pedido.
-- **Não muda preço por conta própria.** A decisão de preço está na seção 6. Se o Jonathan não marcou uma opção ali, **pare antes de calcular o preço final e pergunte**.
+- **Não muda preço.** O preço é o da proposta: R$ 6.370 (sapateira) + R$ 1.950 (espelho) = R$ 8.320 (seção 6.3).
 - **Não digita preço dentro do orçamento.** Preço que falta entra no **cadastro do material**.
 - **Não cria material duplicado.** Antes de cadastrar, busque de três formas: pelo nome, por um trecho do nome e por "Valvic".
 - **Não decide as pendências técnicas da seção 8.** Elas vão para os Comentários internos.
@@ -31,13 +31,13 @@ As duas planilhas de importação têm três colunas (Material/Descrição, Quan
 
 ## 2. Dados da cliente
 
-⛔ Os dados pessoais ficam só na versão deste briefing que está no Drive (https://docs.google.com/document/d/1-KbtRwAf59idYO0PRZWqxuVj365JD_TnRytmbNoEeqY/edit), na pasta do lançamento: https://drive.google.com/drive/folders/1I8TBuoIieMBbcrwOtmtsWWXy4_ZFdkJ2 . Eles não vão para o repositório, que é público.
+⛔ Os dados pessoais ficam só na versão deste briefing que está no Drive (https://docs.google.com/document/d/1O6fzZkzyP-rA9AUf3gR-jiiG7VHEqf-nP4Q9XRTnO8Y/edit), na pasta do lançamento: https://drive.google.com/drive/folders/1I8TBuoIieMBbcrwOtmtsWWXy4_ZFdkJ2 . Eles não vão para o repositório, que é público.
 
 **Antes de cadastrar:** busque a cliente no Calcme pelo nome e pelo CPF. Se ela já existir, confira e complete os dados. Se não existir, cadastre com os dados acima.
 
 ## 3. Dados da arquiteta parceira
 
-⛔ Os dados pessoais ficam só na versão deste briefing que está no Drive (https://docs.google.com/document/d/1-KbtRwAf59idYO0PRZWqxuVj365JD_TnRytmbNoEeqY/edit), na pasta do lançamento: https://drive.google.com/drive/folders/1I8TBuoIieMBbcrwOtmtsWWXy4_ZFdkJ2 . Eles não vão para o repositório, que é público.
+⛔ Os dados pessoais ficam só na versão deste briefing que está no Drive (https://docs.google.com/document/d/1O6fzZkzyP-rA9AUf3gR-jiiG7VHEqf-nP4Q9XRTnO8Y/edit), na pasta do lançamento: https://drive.google.com/drive/folders/1I8TBuoIieMBbcrwOtmtsWWXy4_ZFdkJ2 . Eles não vão para o repositório, que é público.
 
 - **Papel:** autora do detalhamento de marcenaria (prancha DET_MOB-HALL-R00-01).
 - **RT:** **10% sobre o líquido**, conforme a Base de Custos › Comissões. Líquido = preço − nota fiscal de 9,5%. Na prática, **9,05% do preço**.
@@ -145,7 +145,7 @@ Lance os percentuais **sobre o preço** que estão na última coluna. O fator j�
 
 ### 6.3 Preço · decisão do Jonathan
 
-Antes de mandar para o Cowork, escreva **ESCOLHIDA** ao lado de UMA opção.
+✅ **Decidido pelo Jonathan em 18/12/2026: opção A, manter o preço da proposta.**
 
 O preço que já está na proposta foi fechado **sem RT** e com uma sapateira de 4 básculas. Com a composição nova e a RT, a margem cai. Estimativa ainda **sem o compensado flexível**:
 
@@ -155,11 +155,10 @@ O preço que já está na proposta foi fechado **sem RT** e com uma sapateira de
 | Espelho | R$ 1.950 | 49,1% | ~R$ 1.500 |
 | **Hall** | **R$ 8.320** | **29,8%** | **~R$ 10.470** |
 
-- **A · manter o preço da proposta.** Em cada ambiente, use **Manter Valor Total** com R$ 6.370 (sapateira) e R$ 1.950 (espelho), e registre a MC final que o Calcme mostrar.
-- **B · recalcular a MC 40%.** Coloque a margem em 40% nos dois ambientes, clique em **Calcular Preço Final** e registre o preço que sair.
-- **C · outro valor:** ______________________
+- ✅ **ESCOLHIDA · A · manter o preço da proposta.** Em cada ambiente, use **Manter Valor Total** com R$ 6.370 (sapateira) e R$ 1.950 (espelho), e registre a MC final que o Calcme mostrar.
+- ~~B · recalcular a MC 40%.~~ Coloque a margem em 40% nos dois ambientes, clique em **Calcular Preço Final** e registre o preço que sair.
 
-⛔ **Nenhuma opção marcada?** Faça tudo até a seção 6.2, **não salve preço final** e pergunte ao Jonathan.
+➡ Use **Manter Valor Total**: Sapateira **R$ 6.370,00** · Espelho **R$ 1.950,00** · total **R$ 8.320,00**. A margem final vai sair perto de 30% no hall (abaixo do piso de 35%): isso é esperado e foi aceito pelo Jonathan. Registre no relatório a MC final de cada ambiente exatamente como o Calcme mostrar, e escreva nos Comentários internos: "Preço da proposta mantido por decisão do Jonathan em 18/12/2026, com RT de 10%."
 
 ## 7. Cabeçalho, descrição e anexos
 
@@ -212,7 +211,7 @@ Se você não tiver esses arquivos, liste no relatório o que faltou.
 - [ ] Impostos 9,5% e as quatro comissões da seção 6.2 nos dois ambientes.
 - [ ] Descrição detalhada e comentários internos colados.
 - [ ] Anexos nos dois ambientes.
-- [ ] Preço conforme a opção marcada na seção 6.3.
+- [ ] Preço mantido com Manter Valor Total: R$ 6.370 e R$ 1.950.
 - [ ] **Salvar Item** em cada ambiente. O orçamento ainda não é pedido aprovado, então isso não cria versão.
 
 ## 10. Relatório para o Jonathan
